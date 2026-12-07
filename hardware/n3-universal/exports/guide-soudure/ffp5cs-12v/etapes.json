@@ -2305,7 +2305,7 @@
    "orientation": {
     "type": "boîtier TO-220",
     "pad1": "G",
-    "marque": "languette métallique côté trait épais de la sérigraphie ; broches G D S"
+    "marque": "languette métallique du côté de la bande étroite du rectangle sérigraphié (double trait) ; broches G D S"
    },
    "nets_pastilles": {
     "1": "GATE_G",
@@ -2353,7 +2353,7 @@
    "orientation": {
     "type": "boîtier TO-220",
     "pad1": "G",
-    "marque": "languette métallique côté trait épais de la sérigraphie ; broches G D S"
+    "marque": "languette métallique du côté de la bande étroite du rectangle sérigraphié (double trait) ; broches G D S"
    },
    "nets_pastilles": {
     "1": "QP_G",
@@ -2377,7 +2377,7 @@
    "orientation": {
     "type": "boîtier TO-220",
     "pad1": "G",
-    "marque": "languette métallique côté trait épais de la sérigraphie ; broches G D S"
+    "marque": "languette métallique du côté de la bande étroite du rectangle sérigraphié (double trait) ; broches G D S"
    },
    "nets_pastilles": {
     "1": "Q12_G",
@@ -3368,7 +3368,7 @@
    "orientation": {
     "type": "boîtier TO-220",
     "pad1": "GND",
-    "marque": "languette métallique côté trait épais de la sérigraphie ; broches GND OUT IN"
+    "marque": "languette métallique du côté de la bande étroite du rectangle sérigraphié (double trait) ; broches GND OUT IN"
    },
    "nets_pastilles": {
     "1": "GND",
