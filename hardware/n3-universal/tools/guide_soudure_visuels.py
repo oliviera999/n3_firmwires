@@ -755,6 +755,21 @@ def polarity_marks(draw, mapper, ref, scale=1.0):
                 badge(draw, (x, yy), nm, size=int(s * 0.75), bg=ORANGE if i == 1 else (40, 40, 40, 255))
 
 
+def draw_jumpers(draw, mapper, prof, labels=True):
+    """Cavaliers posés du profil (JUMPER_STATE) : capuchon dessiné sur les deux broches."""
+    for jp, pos in inv.JUMPER_STATE[prof].items():
+        pads = fps()[jp]["pads"]
+        a, b = pos.split("-")
+        if a not in pads or b not in pads:
+            continue
+        (x0, y0), (x1, y1) = mapper.pt(*pads[a]), mapper.pt(*pads[b])
+        r = 1.3 * mapper.sx
+        draw.rounded_rectangle((min(x0, x1) - r, min(y0, y1) - r, max(x0, x1) + r, max(y0, y1) + r),
+                               radius=int(r * 0.6), fill=(25, 60, 160, 235), outline=(255, 255, 255, 255), width=2)
+        if labels:
+            label(draw, ((x0 + x1) / 2, max(y0, y1) + r + 14), f"{jp} {pos}", size=16, fill=(25, 60, 160, 255))
+
+
 def header(img, title, subtitle, legend=None):
     """Bandeau de titre au-dessus et légende en dessous ; fond blanc."""
     from PIL import Image, ImageDraw
@@ -843,6 +858,9 @@ def render_profile(prof, R: Renderer, only_steps=None, outdir=None, glb=True):
         for r in refs:
             rect = mapper.rect(box(r), 0.6)
             label(dr, ((rect[0] + rect[2]) / 2, rect[1] - 12), r, size=18)
+        if n == max(STEPS):
+            draw_jumpers(dr, mapper, prof)
+            legend.append(((25, 60, 160, 255), "cavalier posé (broches indiquées) ; embase sans capuchon = laissée libre", "fill"))
         if st["polarisees"]:
             kinds = {polarity(r, inv.bom[r]["fp"])["type"] for r in st["polarisees"]}
             what = []
@@ -892,9 +910,10 @@ def render_profile(prof, R: Renderer, only_steps=None, outdir=None, glb=True):
     save_png(img, d / "etape-0-ouverture.png")
     save_png(controls_image(prof, R, mapper, full), d / "controles.png")
     # carte terminée, DevKit enfiché
-    fin = R.render(full, final=True)
+    fin = R.render(full, final=True).copy()
+    draw_jumpers(ImageDraw.Draw(fin), mapper, prof, labels=False)
     img, _ = crop_board(fin, mapper)
-    save_png(header(img, f"Carte terminée — {lab}", "DevKit enfiché dans ses supports (modèle simplifié) ; cavaliers non dessinés"), d / "carte-terminee-dessus.png")
+    save_png(header(img, f"Carte terminée — {lab}", "DevKit enfiché dans ses supports (modèle simplifié) ; cavaliers du profil en bleu"), d / "carte-terminee-dessus.png")
     iso = R.render(full, final=True, rotate="-50,0,0", perspective=True, zoom=1.4, w=2400, h=1100)
     bb = iso.getchannel("A").getbbox()
     iso = iso.crop((max(0, bb[0] - 30), max(0, bb[1] - 30), min(iso.width, bb[2] + 30), min(iso.height, bb[3] + 30)))
