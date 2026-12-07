@@ -539,6 +539,17 @@ def pcb_for(present, mdir, final=False):
     head, *parts = re.split(r"\n\t\(footprint ", s)
     out = [head]
     for part in parts:
+        # la dernière empreinte est suivie du reste du fichier (pistes, zones) : on la borne
+        depth, end = 1, None
+        for i, ch in enumerate(part):
+            if ch == "(":
+                depth += 1
+            elif ch == ")":
+                depth -= 1
+                if depth == 0:
+                    end = i
+                    break
+        part, tail = part[:end + 1], part[end + 1:]
         ref = re.search(r'\(property "Reference" "([^"]+)"', part).group(1)
         fpname = re.match(r'"([^"]+)"', part).group(1)
         part = strip_models(part)
@@ -551,7 +562,7 @@ def pcb_for(present, mdir, final=False):
             # le bloc model se place avant la parenthèse fermante de l'empreinte
             k = part.rfind("\n\t)")
             part = part[:k] + blocks + part[k:]
-        out.append(part)
+        out.append(part + tail)
     return "\n\t(footprint ".join(out)
 
 
@@ -594,7 +605,12 @@ class Renderer:
             cmd.insert(3, "--perspective")
         if kw.get("floor"):
             cmd.insert(3, "--floor")
-        subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        for essai in range(3):        # kicad-cli rend parfois 3 sans cause reproductible : on réessaie
+            r = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
+            if r.returncode == 0 and png.exists():
+                break
+        else:
+            raise RuntimeError(f"kicad-cli pcb render : code {r.returncode}\n{r.stderr[-2000:]}")
         RENDER_CACHE.mkdir(parents=True, exist_ok=True)
         shutil.copy(png, cached)
         im = Image.open(png).convert("RGBA")
