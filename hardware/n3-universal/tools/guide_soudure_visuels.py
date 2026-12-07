@@ -468,8 +468,14 @@ def devkit_wrl(path: Path):
     """DevKitC 38 broches simplifié [estimé] : carte 28,3 × 54,4 mm posée sur les supports
     (8,5 mm) + broches mâles, module WROOM blindé, prise USB. Origine = broche 1 (haut gauche)."""
     def boxw(cx, cy, cz, sx, sy, sz, rgb):
-        return (f"Transform {{ translation {cx:.3f} {cy:.3f} {cz:.3f} children Shape {{ appearance Appearance {{ material Material {{ diffuseColor {rgb} }} }} "
-                f"geometry Box {{ size {sx:.3f} {sy:.3f} {sz:.3f} }} }} }}\n")
+        # IndexedFaceSet (le lecteur VRML de KiCad ne prend pas le nœud Box)
+        x0, x1, y0, y1, z0, z1 = cx - sx / 2, cx + sx / 2, cy - sy / 2, cy + sy / 2, cz - sz / 2, cz + sz / 2
+        pts = [(x0, y0, z0), (x1, y0, z0), (x1, y1, z0), (x0, y1, z0), (x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)]
+        faces = "0,3,2,1,-1,4,5,6,7,-1,0,1,5,4,-1,1,2,6,5,-1,2,3,7,6,-1,3,0,4,7,-1"
+        coords = ",".join(f"{a:.4f} {b:.4f} {c:.4f}" for a, b, c in pts)
+        return ("Shape {\n  appearance Appearance { material Material { diffuseColor " + rgb + " } }\n"
+                "  geometry IndexedFaceSet {\n    coord Coordinate { point [" + coords + "] }\n"
+                "    coordIndex [" + faces + "]\n  }\n}\n")
     # unités VRML KiCad : 1 = 0,1 pouce (2,54 mm) ; y vers le haut de l'écran = -y KiCad
     u = 1 / 2.54
     w, h, z0 = 28.3, 54.4, 8.5 + 2.5
@@ -549,6 +555,9 @@ def pcb_for(present, mdir, final=False):
     return "\n\t(footprint ".join(out)
 
 
+RENDER_CACHE = Path(os.environ.get("N3U_RENDER_CACHE", Path.home() / ".cache" / "n3u-guide-rendus"))
+
+
 class Renderer:
     W, H, ZOOM = 3200, 1100, 3.05     # ~11 px/mm sur 278 mm
 
@@ -563,9 +572,18 @@ class Renderer:
         if key in self.cache:
             return self.cache[key]
         from PIL import Image
+        import hashlib
+        text = pcb_for(present, self.mdir, final)
+        # cache disque : même PCB, mêmes réglages -> même image (retouches des repères sans rendu)
+        h = hashlib.sha256((text + repr(sorted(kw.items())) + self.quality + str((self.W, self.H, self.ZOOM))).encode()).hexdigest()[:20]
+        cached = RENDER_CACHE / f"{h}.png"
+        if cached.exists():
+            im = Image.open(cached).convert("RGBA")
+            self.cache[key] = im
+            return im
         self.n += 1
         pcb = self.work / "n3u.kicad_pcb"
-        pcb.write_text(pcb_for(present, self.mdir, final), encoding="utf-8")
+        pcb.write_text(text, encoding="utf-8")
         png = self.work / f"r{self.n}.png"
         cmd = ["kicad-cli", "pcb", "render", "--side", kw.get("side", "top"), "--background", "transparent",
                "--quality", self.quality, "--zoom", str(kw.get("zoom", self.ZOOM)),
@@ -577,6 +595,8 @@ class Renderer:
         if kw.get("floor"):
             cmd.insert(3, "--floor")
         subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        RENDER_CACHE.mkdir(parents=True, exist_ok=True)
+        shutil.copy(png, cached)
         im = Image.open(png).convert("RGBA")
         self.cache[key] = im
         return im
@@ -726,9 +746,13 @@ def polarity_marks(draw, mapper, ref, scale=1.0):
         badge(draw, (p1[0], p1[1]), "K", size=s)
     elif t.startswith("transistor") or t.startswith("boîtier"):
         names = pol["marque"].split("broches ")[-1].split()
+        bottom = mapper.rect(box(ref))[3]
         for i, nm in enumerate(names, start=1):
             if str(i) in pads:
-                badge(draw, mapper.pt(*pads[str(i)]), nm, size=int(s * 0.8), bg=ORANGE if i == 1 else (40, 40, 40, 255))
+                x, y = mapper.pt(*pads[str(i)])
+                yy = bottom + s * (0.9 + 1.25 * ((i - 1) % 2))      # quinconce : noms lisibles au pas de 2,54 mm
+                draw.line((x, y, x, yy), fill=ORANGE if i == 1 else (40, 40, 40, 255), width=2)
+                badge(draw, (x, yy), nm, size=int(s * 0.75), bg=ORANGE if i == 1 else (40, 40, 40, 255))
 
 
 def header(img, title, subtitle, legend=None):
@@ -786,6 +810,8 @@ def render_profile(prof, R: Renderer, only_steps=None, outdir=None, glb=True):
     mapper = Mapper(R.render(set()))
     lab = PROFILE_LABEL[prof]
     steps = [s for s in meta["etapes"] if not only_steps or s["etape"] in only_steps]
+    if only_steps == {0}:          # --steps 0 : images de profil seulement
+        steps, only_steps = [], None
     for st in steps:
         n, refs = st["etape"], st["refs"]
         a, b = R.render(S[n]), R.render(S[n - 1])
@@ -818,7 +844,15 @@ def render_profile(prof, R: Renderer, only_steps=None, outdir=None, glb=True):
             rect = mapper.rect(box(r), 0.6)
             label(dr, ((rect[0] + rect[2]) / 2, rect[1] - 12), r, size=18)
         if st["polarisees"]:
-            legend.append((ORANGE, "pièce polarisée : sens imposé (K = cathode, + = pastille +)", "frame"))
+            kinds = {polarity(r, inv.bom[r]["fp"])["type"] for r in st["polarisees"]}
+            what = []
+            if "diode" in kinds or "LED" in kinds:
+                what.append("K = cathode (bague, méplat)")
+            if "condensateur polarisé" in kinds:
+                what.append("+ = pastille positive, − = bande du boîtier")
+            if any(k.startswith(("transistor", "boîtier")) for k in kinds):
+                what.append("broche 1 en orange")
+            legend.append((ORANGE, "pièce polarisée, sens imposé : " + " ; ".join(what), "frame"))
         if not legend:
             legend.append(((30, 110, 220, 255), "pièces de cette étape", "frame"))
         img, _ = crop_board(img, mapper)
@@ -861,16 +895,20 @@ def render_profile(prof, R: Renderer, only_steps=None, outdir=None, glb=True):
     fin = R.render(full, final=True)
     img, _ = crop_board(fin, mapper)
     save_png(header(img, f"Carte terminée — {lab}", "DevKit enfiché dans ses supports (modèle simplifié) ; cavaliers non dessinés"), d / "carte-terminee-dessus.png")
-    iso = R.render(full, final=True, rotate="-45,0,0", perspective=True, zoom=2.4, w=2400, h=1400)
+    iso = R.render(full, final=True, rotate="-50,0,0", perspective=True, zoom=1.4, w=2400, h=1100)
     bb = iso.getchannel("A").getbbox()
     iso = iso.crop((max(0, bb[0] - 30), max(0, bb[1] - 30), min(iso.width, bb[2] + 30), min(iso.height, bb[3] + 30)))
     save_png(header(iso, f"Carte terminée — {lab}", "vue en perspective ; DevKit en modèle simplifié"), d / "carte-terminee.png")
     if glb:
         pcb = R.work / "glb.kicad_pcb"
         pcb.write_text(pcb_for(full, R.mdir, final=True), encoding="utf-8")
-        subprocess.run(["kicad-cli", "pcb", "export", "glb", "--force", "--include-tracks", "--include-pads",
-                        "--include-silkscreen", "--include-soldermask", "-o", str(d / f"n3u-{PROFILE_DIR[prof]}.glb"), str(pcb)],
-                       check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        # sérigraphie et vernis gardés (repères lisibles) ; pistes et pastilles omises : 7,6 Mo
+        # au lieu de 27 Mo pour msp1 [mesuré]. kicad-cli rend 2 sur un simple avertissement.
+        glb = d / f"n3u-{PROFILE_DIR[prof]}.glb"
+        subprocess.run(["kicad-cli", "pcb", "export", "glb", "--force", "--include-silkscreen", "--include-soldermask",
+                        "-o", str(glb), str(pcb)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        if not glb.exists() or glb.stat().st_size < 100_000:
+            raise RuntimeError(f"export GLB raté : {glb}")
 
 
 def polarity_sheet(prof, st, R, mapper):
@@ -1007,7 +1045,7 @@ def main():
     ap.add_argument("--check", action="store_true", help="garde CI : métadonnées à jour, images présentes")
     ap.add_argument("--render", action="store_true", help="produit aussi les images et les GLB (KiCad 10)")
     ap.add_argument("--profile", choices=list(PROFILE_DIR), action="append")
-    ap.add_argument("--steps", help="étapes à rendre (ex. 1,7) ; images de profil sautées")
+    ap.add_argument("--steps", help="étapes à rendre (ex. 1,7) ; images de profil sautées ; 0 = images de profil seulement")
     ap.add_argument("--out", type=Path, help="dossier de sortie des images (défaut exports/guide-soudure)")
     ap.add_argument("--quality", default="high", choices=["basic", "high"])
     ap.add_argument("--no-glb", action="store_true")
