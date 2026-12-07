@@ -399,6 +399,14 @@ les fentes, textes serrés), sans effet électrique. Détail et tableau : audit 
   ffp5cs 12 V) : carte à l'échelle depuis le PCB routé (posé / non posé, cavaliers, modules relais)
   + périphériques et alimentation du profil reliés aux bons borniers ; aperçus PNG ;
   `python3 fritzing/generate_fritzing.py` (`--check` en CI). Voir `fritzing/README.md`.
+- `exports/guide-soudure/` — **visuels des guides de soudure, par profil** (2026-12-07) : une image
+  3D par étape (pièces de l'étape en couleur, le reste en gris, cadre orange et marque des pièces
+  polarisées), une vue « à reprendre » par étape (emplacements en pointillé), planches de polarité,
+  ouverture, contrôles, carte terminée, modèle 3D GLB ; listes de pièces par étape `etapes.json` /
+  `etapes.csv` tirées de `achats/inventaire.py` (`POP`), index `INDEX.md`, vignettes d'Olu (`olu/`).
+  Généré par `python3 tools/guide_soudure_visuels.py` (`--render` : KiCad 10 ; `--check` en CI).
+  Les modèles 3D sont corrigés dans la copie du script seulement (voir l'en-tête du script) : le
+  PCB source garde ses liens `${KICAD8_3DMODEL_DIR}/….wrl`, que KiCad 10 seul ne résout pas.
 
 ### Propagation des changements (règle)
 

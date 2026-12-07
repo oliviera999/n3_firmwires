@@ -35,6 +35,11 @@
    vérifier à l'œil les deux sites A1/A2 (un module enfiché à la fois, antennes vers
    l'extérieur), la rangée de borniers du bas et les six borniers de commande du haut
    (ouvertures vers le bord).
+   ⚠️ (2026-12-07) `exports/pcb-3d-dessus.png` et la vue Alt+3 d'un KiCad 10 seul ne montrent
+   **aucun corps de composant** : les liens 3D du PCB visent la bibliothèque KiCad 8 en `.wrl`
+   (absente de KiCad 10) et un modèle de bornier qui n'existe dans aucune bibliothèque. Vues 3D
+   complètes, par profil : `exports/guide-soudure/<profil>/carte-terminee*.png`
+   (`tools/guide_soudure_visuels.py --render`).
 4. Vérifier au récapitulatif de commande : **1 oz**, **LeadFree HASL**, **278 × 91 mm**,
    « Mark on PCB : Remove Mark ».
 5. **Devis PCB Maroc** (§4) : la carte n'a plus de fentes internes, ce qui levait l'objection

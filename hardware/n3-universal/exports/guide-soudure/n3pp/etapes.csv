@@ -1,0 +1,79 @@
+etape;titre;ref;valeur;empreinte;polarise;marque;touche_alimentation;hauteur_mm_estimee;poser_avant;reprise_genee_par;modele_3d;role
+1;Résistances et diodes;D5;1N5822;D_DO-201AD_P15.24mm_Horizontal;oui;"bague (cathode) côté pastille 1 (carrée) ; repère K sérigraphié";oui;5,5;;;bibliothèque KiCad 10.0.8 (.step);Schottky anti-retour vers VIN du DevKit
+1;Résistances et diodes;D11;BAT85;D_DO-35_SOD-123_Dual_P7.62mm;oui;"bague (cathode) côté pastille 1 (carrée à coins arrondis) ; repère K sérigraphié";non;2,0;C13;C13;"variante traversante DO-35 (modèle D_DO-35_SOD27 de KiCad) ; la variante CMS SOD-123 n'est pas dessinée";Clamp ADC_VBAT sur +3V3
+1;Résistances et diodes;D12;1.5KE6.8A;D_DO-201AD_P15.24mm_Horizontal;oui;"bague (cathode) côté pastille 1 (carrée) ; repère K sérigraphié";oui;5,5;C1;C1;bibliothèque KiCad 10.0.8 (.step);TVS 6,8V sur le rail +5V : surtension / inversion résiduelle
+1;Résistances et diodes;R1;470;R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal;non;;non;2,5;J39;J39;bibliothèque KiCad 10.0.8 (.step);Série commande K1
+1;Résistances et diodes;R5;10k;R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal;non;;non;2,5;J39;J39;bibliothèque KiCad 10.0.8 (.step);Rappel à la masse de la commande K1
+1;Résistances et diodes;R23;10k;R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal;non;;non;2,5;C3;C3;bibliothèque KiCad 10.0.8 (.step);Pull-up data DHT11
+1;Résistances et diodes;R25;4.7k;R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal;non;;non;2,5;JP15 JP21;JP15 JP21;bibliothèque KiCad 10.0.8 (.step);Pull-up I2C SDA
+1;Résistances et diodes;R26;4.7k;R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal;non;;non;2,5;JP21;JP21;bibliothèque KiCad 10.0.8 (.step);Pull-up I2C SCL
+1;Résistances et diodes;R27;10k;R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal;non;;non;2,5;JP19 JP20;JP19 JP20;bibliothèque KiCad 10.0.8 (.step);Bas de pont LDR sur ADC_E
+1;Résistances et diodes;R34;1k;R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal;non;;oui;2,5;C3 Q8;C3 Q8;bibliothèque KiCad 10.0.8 (.step);Base commande gate
+1;Résistances et diodes;R35;100k;R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal;non;;oui;2,5;JP1 JP15 JP21 Q7;JP1 JP15 JP21 Q7;bibliothèque KiCad 10.0.8 (.step);Pull-up grille P-MOSFET vers +5V
+1;Résistances et diodes;R38;100k;R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal;non;;non;2,5;JP12 JP13;JP12 JP13;bibliothèque KiCad 10.0.8 (.step);Haut du pont VBAT
+1;Résistances et diodes;R39;18k;R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal;non;;non;2,5;JP13 JP14;JP13 JP14;bibliothèque KiCad 10.0.8 (.step);Bas du pont VBAT profil bus 12V : 100k/18k
+1;Résistances et diodes;R48;10k;R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal;non;;oui;2,5;JP1 JP21 U1;JP1 JP21 U1;bibliothèque KiCad 10.0.8 (.step);Pull-down base Q8
+1;Résistances et diodes;R49;1k;R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal;non;;non;2,5;C13;C13;bibliothèque KiCad 10.0.8 (.step);Série ADC_VBAT
+1;Résistances et diodes;R50;1k;R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal;non;;non;2,5;C6 JP16;C6 JP16;bibliothèque KiCad 10.0.8 (.step);Série ADC_A
+1;Résistances et diodes;R51;1k;R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal;non;;non;2,5;C7 JP16 JP17;C7 JP16 JP17;bibliothèque KiCad 10.0.8 (.step);Série ADC_B
+1;Résistances et diodes;R52;1k;R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal;non;;non;2,5;C8 JP17 JP18;C8 JP17 JP18;bibliothèque KiCad 10.0.8 (.step);Série ADC_C
+1;Résistances et diodes;R53;1k;R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal;non;;non;2,5;C9 JP18 JP19;C9 JP18 JP19;bibliothèque KiCad 10.0.8 (.step);Série ADC_D
+1;Résistances et diodes;R54;1k;R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal;non;;non;2,5;C10 JP19 JP20;C10 JP19 JP20;bibliothèque KiCad 10.0.8 (.step);Série ADC_E
+1;Résistances et diodes;R57;100k;R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal;non;;oui;2,5;D5 D12 Q12;Q12;bibliothèque KiCad 10.0.8 (.step);Grille de Q12 vers GND
+1;Résistances et diodes;R58;100k;R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal;non;;non;2,5;JP14 JP15;JP14 JP15;bibliothèque KiCad 10.0.8 (.step);Bas du pont VBAT profil 1S : 100k/100k
+2;Condensateurs céramiques 100 nF;C3;100n;C_Disc_D5.0mm_W2.5mm_P5.00mm;non;;non;7,0;;;bibliothèque KiCad 10.0.8 (.step);Découplage 3V3 capteurs
+2;Condensateurs céramiques 100 nF;C4;100n;C_Disc_D5.0mm_W2.5mm_P5.00mm;non;;non;7,0;;;bibliothèque KiCad 10.0.8 (.step);Découplage 3V3 I2C
+2;Condensateurs céramiques 100 nF;C6;100n;C_Disc_D5.0mm_W2.5mm_P5.00mm;non;;non;7,0;;;bibliothèque KiCad 10.0.8 (.step);Filtre ADC ADC_A
+2;Condensateurs céramiques 100 nF;C7;100n;C_Disc_D5.0mm_W2.5mm_P5.00mm;non;;non;7,0;;;bibliothèque KiCad 10.0.8 (.step);Filtre ADC ADC_B
+2;Condensateurs céramiques 100 nF;C8;100n;C_Disc_D5.0mm_W2.5mm_P5.00mm;non;;non;7,0;;;bibliothèque KiCad 10.0.8 (.step);Filtre ADC ADC_C
+2;Condensateurs céramiques 100 nF;C9;100n;C_Disc_D5.0mm_W2.5mm_P5.00mm;non;;non;7,0;;;bibliothèque KiCad 10.0.8 (.step);Filtre ADC ADC_D
+2;Condensateurs céramiques 100 nF;C10;100n;C_Disc_D5.0mm_W2.5mm_P5.00mm;non;;non;7,0;;;bibliothèque KiCad 10.0.8 (.step);Filtre ADC_E
+2;Condensateurs céramiques 100 nF;C13;100n;C_Disc_D5.0mm_W2.5mm_P5.00mm;non;;non;7,0;;;bibliothèque KiCad 10.0.8 (.step);Filtre ADC_VBAT
+3;Barrettes, embases de cavaliers et supports femelles;J13;Support OLED;PinSocket_1x04_P2.54mm_Vertical;non;;non;8,5;;;bibliothèque KiCad 10.0.8 (.step);OLED SSD1306 128x64 I2C 0x3C
+3;Barrettes, embases de cavaliers et supports femelles;J17;Header service;PinHeader_1x06_P2.54mm_Vertical;non;;non;8,5;;;bibliothèque KiCad 10.0.8 (.step);Header service
+3;Barrettes, embases de cavaliers et supports femelles;J20;Header alim;PinHeader_1x06_P2.54mm_Vertical;non;;non;8,5;;;bibliothèque KiCad 10.0.8 (.step);Rail Dupont
+3;Barrettes, embases de cavaliers et supports femelles;J21;Support I2C libre;PinSocket_1x04_P2.54mm_Vertical;non;;non;8,5;;;bibliothèque KiCad 10.0.8 (.step);Port I2C libre 2
+3;Barrettes, embases de cavaliers et supports femelles;JP1;Jumper BYPASS;PinHeader_1x03_P2.54mm_Vertical;non;;oui;8,5;Q7 U1;Q7 U1;bibliothèque KiCad 10.0.8 (.step);BYPASS gate : cavalier 1-2 FERME par défaut
+3;Barrettes, embases de cavaliers et supports femelles;JP5;Jumper ON/OFF;PinHeader_1x03_P2.54mm_Vertical;non;;non;8,5;;;bibliothèque KiCad 10.0.8 (.step);Sélecteur K1 : SANS cavalier = AUTO
+3;Barrettes, embases de cavaliers et supports femelles;JP12;Jumper profil;PinHeader_1x03_P2.54mm_Vertical;non;;non;8,5;;;bibliothèque KiCad 10.0.8 (.step);Ratio VBAT : 1-2 = 18k
+3;Barrettes, embases de cavaliers et supports femelles;JP13;Jumper profil;PinHeader_1x02_P2.54mm_Vertical;non;;non;8,5;;;bibliothèque KiCad 10.0.8 (.step);Profil : FERMÉ = pont écho AQUA actif
+3;Barrettes, embases de cavaliers et supports femelles;JP14;Jumper profil;PinHeader_1x02_P2.54mm_Vertical;non;;non;8,5;;;bibliothèque KiCad 10.0.8 (.step);Profil : FERMÉ = pont écho TANK actif
+3;Barrettes, embases de cavaliers et supports femelles;JP15;Jumper profil;PinHeader_1x02_P2.54mm_Vertical;non;;non;8,5;;;bibliothèque KiCad 10.0.8 (.step);Profil : FERMÉ = pont écho POTA actif
+3;Barrettes, embases de cavaliers et supports femelles;JP16;Jumper profil;PinHeader_1x02_P2.54mm_Vertical;non;;non;8,5;;;bibliothèque KiCad 10.0.8 (.step);Profil : FERMÉ = LDR tracker msp sur J31
+3;Barrettes, embases de cavaliers et supports femelles;JP17;Jumper profil;PinHeader_1x02_P2.54mm_Vertical;non;;non;8,5;;;bibliothèque KiCad 10.0.8 (.step);Profil : FERMÉ = LDR tracker msp sur J32
+3;Barrettes, embases de cavaliers et supports femelles;JP18;Jumper profil;PinHeader_1x02_P2.54mm_Vertical;non;;non;8,5;;;bibliothèque KiCad 10.0.8 (.step);Profil : FERMÉ = LDR tracker msp sur J33
+3;Barrettes, embases de cavaliers et supports femelles;JP19;Jumper profil;PinHeader_1x02_P2.54mm_Vertical;non;;non;8,5;;;bibliothèque KiCad 10.0.8 (.step);Profil : FERMÉ = LDR tracker msp sur J34
+3;Barrettes, embases de cavaliers et supports femelles;JP20;Jumper profil;PinHeader_1x02_P2.54mm_Vertical;non;;non;8,5;;;bibliothèque KiCad 10.0.8 (.step);Profil : FERMÉ = LDR sur J12
+3;Barrettes, embases de cavaliers et supports femelles;JP21;Jumper profil;PinHeader_1x02_P2.54mm_Vertical;non;;non;8,5;;;bibliothèque KiCad 10.0.8 (.step);Profil : FERMÉ = pull-up DHT externe sur J30
+3;Barrettes, embases de cavaliers et supports femelles;JP22;Jumper USB SEUL;PinHeader_1x02_P2.54mm_Vertical;non;;oui;8,5;;;bibliothèque KiCad 10.0.8 (.step);Court-circuit de D5 : OTE = carte seule ou carte + USB
+4;Transistor Q8 et points de test;Q8;BC337-40;TO-92_Inline_Wide_CBE;oui;"face plate imprimée vers la sérigraphie ; broches C B E de gauche à droite";oui;7,5;;;bibliothèque KiCad 10.0.8 (.step);Driver gate
+4;Transistor Q8 et points de test;TP1;GND;TestPoint_THTPad_D2.0mm_Drill1.0mm;non;;oui;3,0;;;aucun modèle (boucle de fil / trou);Point de test GND
+4;Transistor Q8 et points de test;TP2;+5V;TestPoint_THTPad_D2.0mm_Drill1.0mm;non;;oui;3,0;;;aucun modèle (boucle de fil / trou);Point de test +5V
+4;Transistor Q8 et points de test;TP3;+3V3_SW;TestPoint_THTPad_D2.0mm_Drill1.0mm;non;;oui;3,0;;;aucun modèle (boucle de fil / trou);Point de test +3V3_SW
+4;Transistor Q8 et points de test;TP4;+3V3;TestPoint_THTPad_D2.0mm_Drill1.0mm;non;;oui;3,0;;;aucun modèle (boucle de fil / trou);Point de test +3V3
+5;Borniers à vis;J1;Bornier_5.08;TerminalBlock_bornier-2_P5.08mm;non;entrée des fils vers le bord de la carte;non;10,0;;;substitut : bornier Phoenix MKDS-1,5 au pas de 5,08 mm (aucun modèle KF301/KF128 dans KiCad) — forme approchée [à vérifier sur pièce];Entrée 5V alternative
+5;Borniers à vis;J2;Jack 5.5/2.1;BarrelJack_Horizontal;non;entrée des fils vers le bord de la carte;oui;11,0;;;bibliothèque KiCad 10.0.8 (.step);Entrée 5V
+5;Borniers à vis;J10;Bornier_5.08;TerminalBlock_bornier-3_P5.08mm;non;entrée des fils vers le bord de la carte;non;10,0;;;substitut : bornier Phoenix MKDS-1,5 au pas de 5,08 mm (aucun modèle KF301/KF128 dans KiCad) — forme approchée [à vérifier sur pièce];DHT11/DHT22
+5;Borniers à vis;J12;Bornier_5.08;TerminalBlock_bornier-2_P5.08mm;non;entrée des fils vers le bord de la carte;non;10,0;;;substitut : bornier Phoenix MKDS-1,5 au pas de 5,08 mm (aucun modèle KF301/KF128 dans KiCad) — forme approchée [à vérifier sur pièce];LDR déportée entre 3V3 et l'ADC
+5;Borniers à vis;J18;Bornier_5.08;TerminalBlock_bornier-2_P5.08mm;non;entrée des fils vers le bord de la carte;non;10,0;;;substitut : bornier Phoenix MKDS-1,5 au pas de 5,08 mm (aucun modèle KF301/KF128 dans KiCad) — forme approchée [à vérifier sur pièce];Distribution 5V
+5;Borniers à vis;J19;Bornier_5.08;TerminalBlock_bornier-2_P5.08mm;non;entrée des fils vers le bord de la carte;non;10,0;;;substitut : bornier Phoenix MKDS-1,5 au pas de 5,08 mm (aucun modèle KF301/KF128 dans KiCad) — forme approchée [à vérifier sur pièce];Distribution 3V3 capteurs
+5;Borniers à vis;J25;Bornier_5.08;TerminalBlock_bornier-2_P5.08mm;non;entrée des fils vers le bord de la carte;non;10,0;;;substitut : bornier Phoenix MKDS-1,5 au pas de 5,08 mm (aucun modèle KF301/KF128 dans KiCad) — forme approchée [à vérifier sur pièce];Sonde batterie
+5;Borniers à vis;J31;Bornier_5.08;TerminalBlock_bornier-3_P5.08mm;non;entrée des fils vers le bord de la carte;non;10,0;;;substitut : bornier Phoenix MKDS-1,5 au pas de 5,08 mm (aucun modèle KF301/KF128 dans KiCad) — forme approchée [à vérifier sur pièce];Entrée analogique ADC_A
+5;Borniers à vis;J32;Bornier_5.08;TerminalBlock_bornier-3_P5.08mm;non;entrée des fils vers le bord de la carte;non;10,0;;;substitut : bornier Phoenix MKDS-1,5 au pas de 5,08 mm (aucun modèle KF301/KF128 dans KiCad) — forme approchée [à vérifier sur pièce];Entrée analogique ADC_B
+5;Borniers à vis;J33;Bornier_5.08;TerminalBlock_bornier-3_P5.08mm;non;entrée des fils vers le bord de la carte;non;10,0;;;substitut : bornier Phoenix MKDS-1,5 au pas de 5,08 mm (aucun modèle KF301/KF128 dans KiCad) — forme approchée [à vérifier sur pièce];Entrée analogique ADC_C
+5;Borniers à vis;J34;Bornier_5.08;TerminalBlock_bornier-3_P5.08mm;non;entrée des fils vers le bord de la carte;non;10,0;;;substitut : bornier Phoenix MKDS-1,5 au pas de 5,08 mm (aucun modèle KF301/KF128 dans KiCad) — forme approchée [à vérifier sur pièce];Entrée analogique ADC_D
+5;Borniers à vis;J39;Bornier_5.08;TerminalBlock_bornier-3_P5.08mm;non;entrée des fils vers le bord de la carte;non;10,0;;;substitut : bornier Phoenix MKDS-1,5 au pas de 5,08 mm (aucun modèle KF301/KF128 dans KiCad) — forme approchée [à vérifier sur pièce];Commande du module relais K1
+6;Q7, Q12, U1 (boîtiers TO-220);Q7;IRF4905;TO-220-3_Vertical_GDS;oui;"languette métallique côté trait épais de la sérigraphie ; broches G D S";oui;19,0;;;bibliothèque KiCad 10.0.8 (.step);P-MOSFET commutation 5V du LDO capteurs
+6;Q7, Q12, U1 (boîtiers TO-220);Q12;IRF4905;TO-220-3_Vertical_GDS;oui;"languette métallique côté trait épais de la sérigraphie ; broches G D S";oui;19,0;;;bibliothèque KiCad 10.0.8 (.step);Anti-inversion entrée 5V (P-MOSFET 55V, VGS = -5V
+6;Q7, Q12, U1 (boîtiers TO-220);U1;LD1117V33;TO-220-3_Vertical_LDO;oui;"languette métallique côté trait épais de la sérigraphie ; broches GND OUT IN";oui;19,0;;;bibliothèque KiCad 10.0.8 (.step);Régulateur 3,3V 800mA du rail capteurs (1=GND 2=OUT 3=IN
+7;Condensateurs électrolytiques;C1;1000u/16V;CP_Radial_D10.0mm_P5.00mm;oui;"bande « − » du boîtier côté pastille 2 (ronde) ; pastille 1 = + (carrée, « + » sérigraphié)";oui;16,0;;;bibliothèque KiCad 10.0.8 (.step);Réservoir rail 5V
+7;Condensateurs électrolytiques;C11;10u/25V;CP_Radial_D5.0mm_P2.50mm;oui;"bande « − » du boîtier côté pastille 2 (ronde) ; pastille 1 = + (carrée à coins arrondis, « + » sérigraphié)";oui;11,0;;;bibliothèque KiCad 10.0.8 (.step);Entrée LDO
+7;Condensateurs électrolytiques;C12;100u/16V;CP_Radial_D6.3mm_P2.50mm;oui;"bande « − » du boîtier côté pastille 2 (ronde) ; pastille 1 = + (carrée à coins arrondis, « + » sérigraphié)";oui;11,0;;;bibliothèque KiCad 10.0.8 (.step);Sortie LDO
+7;Condensateurs électrolytiques;C14;220u/16V;CP_Radial_D8.0mm_P3.50mm;oui;"bande « − » du boîtier côté pastille 2 (ronde) ; pastille 1 = + (carrée, « + » sérigraphié)";oui;11,5;;;bibliothèque KiCad 10.0.8 (.step);Réservoir de VIN_5V derrière D5
+8;Supports du DevKit, cavaliers, entretoises;A1;ESP32 DevKitC 38 broches;ESP32_DevKitC_38pin;non;DevKit : antenne vers le haut, USB vers le bas (sérigraphie);non;8,5;;;"supports 1×19 de la bibliothèque KiCad ; DevKit en modèle simplifié (boîte) sur la vue finale";Module ESP32-WROOM-32 DevKitC 38 broches, sur 2 supports 1x19
+8;Supports du DevKit, cavaliers, entretoises;H1;M3;MountingHole_3.2mm_M3;non;;non;0,0;;;aucun modèle (boucle de fil / trou);Trou de fixation M3
+8;Supports du DevKit, cavaliers, entretoises;H2;M3;MountingHole_3.2mm_M3;non;;non;0,0;;;aucun modèle (boucle de fil / trou);Trou de fixation M3
+8;Supports du DevKit, cavaliers, entretoises;H3;M3;MountingHole_3.2mm_M3;non;;non;0,0;;;aucun modèle (boucle de fil / trou);Trou de fixation M3
+8;Supports du DevKit, cavaliers, entretoises;H4;M3;MountingHole_3.2mm_M3;non;;non;0,0;;;aucun modèle (boucle de fil / trou);Trou de fixation M3
+8;Supports du DevKit, cavaliers, entretoises;H6;M3;MountingHole_3.2mm_M3;non;;non;0,0;;;aucun modèle (boucle de fil / trou);Trou de fixation M3
+8;Supports du DevKit, cavaliers, entretoises;H7;M3;MountingHole_3.2mm_M3;non;;non;0,0;;;aucun modèle (boucle de fil / trou);Trou de fixation M3
