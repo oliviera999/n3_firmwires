@@ -594,7 +594,12 @@ class Renderer:
             cmd.insert(3, "--perspective")
         if kw.get("floor"):
             cmd.insert(3, "--floor")
-        subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        for essai in range(3):        # kicad-cli rend parfois 3 sans cause reproductible : on réessaie
+            r = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
+            if r.returncode == 0 and png.exists():
+                break
+        else:
+            raise RuntimeError(f"kicad-cli pcb render : code {r.returncode}\n{r.stderr[-2000:]}")
         RENDER_CACHE.mkdir(parents=True, exist_ok=True)
         shutil.copy(png, cached)
         im = Image.open(png).convert("RGBA")
