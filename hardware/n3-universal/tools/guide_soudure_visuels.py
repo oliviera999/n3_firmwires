@@ -701,12 +701,27 @@ def polarity_marks(draw, mapper, ref, scale=1.0):
     if not pol or "1" not in pads:
         return
     p1 = mapper.pt(*pads["1"])
+    # badge décalé hors de la pastille, vers l'extérieur de la pièce (la pastille reste visible)
+    if "2" in pads and pol["type"] in ("condensateur polarisé", "diode", "LED"):
+        p2 = mapper.pt(*pads["2"])
+        dx, dy = p1[0] - p2[0], p1[1] - p2[1]
+        L = max(1e-6, (dx * dx + dy * dy) ** 0.5)
+        k = 2.3 * mapper.sx
+        if pol["type"] == "condensateur polarisé":   # pastilles proches : décalage perpendiculaire (au-dessus)
+            p1 = (p1[0], p1[1] - k)
+            off2 = (0, -k)
+        else:
+            p1 = (p1[0] + dx / L * k, p1[1] + dy / L * k - 0.2 * k)
+            off2 = (0, 0)
+    else:
+        off2 = (0, 0)
     s = int(22 * scale)
     t = pol["type"]
     if t == "condensateur polarisé":
         badge(draw, (p1[0], p1[1]), "+", size=s)
         if "2" in pads:
-            badge(draw, mapper.pt(*pads["2"]), "−", bg=(40, 40, 40, 255), size=s)
+            q = mapper.pt(*pads["2"])
+            badge(draw, (q[0] + off2[0], q[1] + off2[1]), "−", bg=(40, 40, 40, 255), size=s)
     elif t in ("diode", "LED"):
         badge(draw, (p1[0], p1[1]), "K", size=s)
     elif t.startswith("transistor") or t.startswith("boîtier"):
