@@ -155,7 +155,7 @@ def polarity(ref, fp):
     if name.startswith("TO-220"):
         pins = "GND OUT IN" if ref.startswith("U") else "G D S"
         return dict(type="boîtier TO-220", pad1=pins.split()[0],
-                    marque=f"languette métallique côté trait épais de la sérigraphie ; broches {pins}")
+                    marque=f"languette métallique du côté de la bande étroite du rectangle sérigraphié (double trait) ; broches {pins}")
     if name.startswith("TerminalBlock") or name.startswith("BarrelJack"):
         return dict(type="orientation", pad1="1", marque="entrée des fils vers le bord de la carte")
     if p == "A":
@@ -935,8 +935,13 @@ def render_profile(prof, R: Renderer, only_steps=None, outdir=None, glb=True):
     iso = iso.crop((max(0, bb[0] - 30), max(0, bb[1] - 30), min(iso.width, bb[2] + 30), min(iso.height, bb[3] + 30)))
     save_png(header(iso, f"Carte terminée — {lab}", "vue en perspective ; DevKit en modèle simplifié"), d / "carte-terminee.png")
     if glb:
+        import hashlib
+        text = pcb_for(full, R.mdir, final=True)
+        mark = RENDER_CACHE / ("glb-" + hashlib.sha256(text.encode()).hexdigest()[:20])
+        if mark.exists() and (d / f"n3u-{PROFILE_DIR[prof]}.glb").exists():
+            return          # même PCB : GLB inchangé (l'export n'est pas reproductible octet pour octet)
         pcb = R.work / "glb.kicad_pcb"
-        pcb.write_text(pcb_for(full, R.mdir, final=True), encoding="utf-8")
+        pcb.write_text(text, encoding="utf-8")
         # sérigraphie et vernis gardés (repères lisibles) ; pistes et pastilles omises : 7,6 Mo
         # au lieu de 27 Mo pour msp1 [mesuré]. kicad-cli rend 2 sur un simple avertissement.
         glb = d / f"n3u-{PROFILE_DIR[prof]}.glb"
@@ -944,6 +949,8 @@ def render_profile(prof, R: Renderer, only_steps=None, outdir=None, glb=True):
                         "-o", str(glb), str(pcb)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         if not glb.exists() or glb.stat().st_size < 100_000:
             raise RuntimeError(f"export GLB raté : {glb}")
+        RENDER_CACHE.mkdir(parents=True, exist_ok=True)
+        mark.touch()
 
 
 def polarity_sheet(prof, st, R, mapper):
