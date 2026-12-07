@@ -1,0 +1,2890 @@
+{
+ "profil": "ffp_230",
+ "titre": "ffp5cs — aquaponie 230 V (bloc 5 V externe, modules relais)",
+ "source": "achats/inventaire.py (POP, VALUE_BY_PROFILE, JUMPER_STATE) + kicad/n3-universal.kicad_pcb",
+ "revision_carte": "0.3.0",
+ "quantite_totale": 96,
+ "non_poses": [
+  "A2",
+  "C5",
+  "C6",
+  "C7",
+  "C8",
+  "C9",
+  "C13",
+  "D8",
+  "D9",
+  "D11",
+  "J21",
+  "J22",
+  "J25",
+  "J26",
+  "J28",
+  "J29",
+  "J30",
+  "J31",
+  "J32",
+  "J33",
+  "J34",
+  "J35",
+  "J36",
+  "J37",
+  "JP2",
+  "JP3",
+  "JP4",
+  "JP11",
+  "JP12",
+  "Q11",
+  "R38",
+  "R39",
+  "R40",
+  "R43",
+  "R44",
+  "R45",
+  "R46",
+  "R47",
+  "R49",
+  "R50",
+  "R51",
+  "R52",
+  "R53",
+  "R58"
+ ],
+ "note_alimentation": "J1 ou J2 : seulement celle des deux qui reçoit le bloc 5 V",
+ "ordre_a_verifier": [],
+ "images_profil": {
+  "ouverture": "etape-0-ouverture.png",
+  "controles": "controles.png",
+  "carte_terminee": "carte-terminee.png",
+  "carte_terminee_dessus": "carte-terminee-dessus.png",
+  "modele_3d": "n3u-ffp5cs-230v.glb"
+ },
+ "etapes": [
+  {
+   "etape": 1,
+   "slug": "resistances-diodes",
+   "titre": "Résistances et diodes",
+   "quantite": 33,
+   "refs": [
+    "D5",
+    "D12",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "R13",
+    "R14",
+    "R15",
+    "R16",
+    "R17",
+    "R18",
+    "R19",
+    "R20",
+    "R21",
+    "R23",
+    "R24",
+    "R25",
+    "R26",
+    "R27",
+    "R28",
+    "R29",
+    "R31",
+    "R32",
+    "R34",
+    "R35",
+    "R48",
+    "R54",
+    "R57"
+   ],
+   "lignes": [
+    {
+     "valeur": "1N5822",
+     "empreinte": "D_DO-201AD_P15.24mm_Horizontal",
+     "quantite": 1,
+     "refs": [
+      "D5"
+     ]
+    },
+    {
+     "valeur": "1.5KE6.8A",
+     "empreinte": "D_DO-201AD_P15.24mm_Horizontal",
+     "quantite": 1,
+     "refs": [
+      "D12"
+     ]
+    },
+    {
+     "valeur": "470",
+     "empreinte": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+     "quantite": 6,
+     "refs": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R28",
+      "R31"
+     ]
+    },
+    {
+     "valeur": "10k",
+     "empreinte": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+     "quantite": 9,
+     "refs": [
+      "R5",
+      "R6",
+      "R7",
+      "R8",
+      "R23",
+      "R27",
+      "R29",
+      "R32",
+      "R48"
+     ]
+    },
+    {
+     "valeur": "1k",
+     "empreinte": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+     "quantite": 6,
+     "refs": [
+      "R13",
+      "R14",
+      "R15",
+      "R16",
+      "R34",
+      "R54"
+     ]
+    },
+    {
+     "valeur": "2k",
+     "empreinte": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+     "quantite": 3,
+     "refs": [
+      "R17",
+      "R18",
+      "R19"
+     ]
+    },
+    {
+     "valeur": "220",
+     "empreinte": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+     "quantite": 2,
+     "refs": [
+      "R20",
+      "R21"
+     ]
+    },
+    {
+     "valeur": "4.7k",
+     "empreinte": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+     "quantite": 3,
+     "refs": [
+      "R24",
+      "R25",
+      "R26"
+     ]
+    },
+    {
+     "valeur": "100k",
+     "empreinte": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+     "quantite": 2,
+     "refs": [
+      "R35",
+      "R57"
+     ]
+    }
+   ],
+   "polarisees": [
+    "D5",
+    "D12"
+   ],
+   "touche_alimentation": [
+    "D5",
+    "D12",
+    "R34",
+    "R35",
+    "R48",
+    "R57"
+   ],
+   "images": {
+    "etape": "etape-1-resistances-diodes.png",
+    "a_reprendre": "etape-1-a-reprendre.png",
+    "polarite": "etape-1-polarite.png"
+   }
+  },
+  {
+   "etape": 2,
+   "slug": "condensateurs-ceramiques",
+   "titre": "Condensateurs céramiques 100 nF",
+   "quantite": 3,
+   "refs": [
+    "C3",
+    "C4",
+    "C10"
+   ],
+   "lignes": [
+    {
+     "valeur": "100n",
+     "empreinte": "C_Disc_D5.0mm_W2.5mm_P5.00mm",
+     "quantite": 3,
+     "refs": [
+      "C3",
+      "C4",
+      "C10"
+     ]
+    }
+   ],
+   "polarisees": [],
+   "touche_alimentation": [],
+   "images": {
+    "etape": "etape-2-condensateurs-ceramiques.png",
+    "a_reprendre": "etape-2-a-reprendre.png"
+   }
+  },
+  {
+   "etape": 3,
+   "slug": "barrettes",
+   "titre": "Barrettes, embases de cavaliers et supports femelles",
+   "quantite": 23,
+   "refs": [
+    "J13",
+    "J14",
+    "J15",
+    "J16",
+    "J17",
+    "J20",
+    "JP1",
+    "JP5",
+    "JP6",
+    "JP7",
+    "JP8",
+    "JP9",
+    "JP10",
+    "JP13",
+    "JP14",
+    "JP15",
+    "JP16",
+    "JP17",
+    "JP18",
+    "JP19",
+    "JP20",
+    "JP21",
+    "JP22"
+   ],
+   "lignes": [
+    {
+     "valeur": "Support OLED",
+     "empreinte": "PinSocket_1x04_P2.54mm_Vertical",
+     "quantite": 1,
+     "refs": [
+      "J13"
+     ]
+    },
+    {
+     "valeur": "Support I2C ext",
+     "empreinte": "PinSocket_1x04_P2.54mm_Vertical",
+     "quantite": 1,
+     "refs": [
+      "J14"
+     ]
+    },
+    {
+     "valeur": "Header servo",
+     "empreinte": "PinHeader_1x03_P2.54mm_Vertical",
+     "quantite": 2,
+     "refs": [
+      "J15",
+      "J16"
+     ]
+    },
+    {
+     "valeur": "Header service",
+     "empreinte": "PinHeader_1x06_P2.54mm_Vertical",
+     "quantite": 1,
+     "refs": [
+      "J17"
+     ]
+    },
+    {
+     "valeur": "Header alim",
+     "empreinte": "PinHeader_1x06_P2.54mm_Vertical",
+     "quantite": 1,
+     "refs": [
+      "J20"
+     ]
+    },
+    {
+     "valeur": "Jumper BYPASS",
+     "empreinte": "PinHeader_1x03_P2.54mm_Vertical",
+     "quantite": 1,
+     "refs": [
+      "JP1"
+     ]
+    },
+    {
+     "valeur": "Jumper ON/OFF",
+     "empreinte": "PinHeader_1x03_P2.54mm_Vertical",
+     "quantite": 6,
+     "refs": [
+      "JP5",
+      "JP6",
+      "JP7",
+      "JP8",
+      "JP9",
+      "JP10"
+     ]
+    },
+    {
+     "valeur": "Jumper profil",
+     "empreinte": "PinHeader_1x02_P2.54mm_Vertical",
+     "quantite": 9,
+     "refs": [
+      "JP13",
+      "JP14",
+      "JP15",
+      "JP16",
+      "JP17",
+      "JP18",
+      "JP19",
+      "JP20",
+      "JP21"
+     ]
+    },
+    {
+     "valeur": "Jumper USB SEUL",
+     "empreinte": "PinHeader_1x02_P2.54mm_Vertical",
+     "quantite": 1,
+     "refs": [
+      "JP22"
+     ]
+    }
+   ],
+   "polarisees": [],
+   "touche_alimentation": [
+    "JP1",
+    "JP22"
+   ],
+   "images": {
+    "etape": "etape-3-barrettes.png",
+    "a_reprendre": "etape-3-a-reprendre.png"
+   }
+  },
+  {
+   "etape": 4,
+   "slug": "q8-points-de-test",
+   "titre": "Transistor Q8 et points de test",
+   "quantite": 6,
+   "refs": [
+    "LED5",
+    "Q8",
+    "TP1",
+    "TP2",
+    "TP3",
+    "TP4"
+   ],
+   "lignes": [
+    {
+     "valeur": "verte",
+     "empreinte": "LED_D5.0mm",
+     "quantite": 1,
+     "refs": [
+      "LED5"
+     ]
+    },
+    {
+     "valeur": "BC337-40",
+     "empreinte": "TO-92_Inline_Wide_CBE",
+     "quantite": 1,
+     "refs": [
+      "Q8"
+     ]
+    },
+    {
+     "valeur": "GND",
+     "empreinte": "TestPoint_THTPad_D2.0mm_Drill1.0mm",
+     "quantite": 1,
+     "refs": [
+      "TP1"
+     ]
+    },
+    {
+     "valeur": "+5V",
+     "empreinte": "TestPoint_THTPad_D2.0mm_Drill1.0mm",
+     "quantite": 1,
+     "refs": [
+      "TP2"
+     ]
+    },
+    {
+     "valeur": "+3V3_SW",
+     "empreinte": "TestPoint_THTPad_D2.0mm_Drill1.0mm",
+     "quantite": 1,
+     "refs": [
+      "TP3"
+     ]
+    },
+    {
+     "valeur": "+3V3",
+     "empreinte": "TestPoint_THTPad_D2.0mm_Drill1.0mm",
+     "quantite": 1,
+     "refs": [
+      "TP4"
+     ]
+    }
+   ],
+   "polarisees": [
+    "LED5",
+    "Q8"
+   ],
+   "touche_alimentation": [
+    "Q8",
+    "TP1",
+    "TP2",
+    "TP3",
+    "TP4"
+   ],
+   "images": {
+    "etape": "etape-4-q8-points-de-test.png",
+    "a_reprendre": "etape-4-a-reprendre.png",
+    "polarite": "etape-4-polarite.png"
+   }
+  },
+  {
+   "etape": 5,
+   "slug": "borniers",
+   "titre": "Borniers à vis",
+   "quantite": 16,
+   "refs": [
+    "J1",
+    "J2",
+    "J7",
+    "J8",
+    "J9",
+    "J10",
+    "J11",
+    "J12",
+    "J18",
+    "J19",
+    "J39",
+    "J40",
+    "J41",
+    "J42",
+    "J43",
+    "J44"
+   ],
+   "lignes": [
+    {
+     "valeur": "Bornier_5.08",
+     "empreinte": "TerminalBlock_bornier-2_P5.08mm",
+     "quantite": 4,
+     "refs": [
+      "J1",
+      "J12",
+      "J18",
+      "J19"
+     ]
+    },
+    {
+     "valeur": "Jack 5.5/2.1",
+     "empreinte": "BarrelJack_Horizontal",
+     "quantite": 1,
+     "refs": [
+      "J2"
+     ]
+    },
+    {
+     "valeur": "Bornier_5.08",
+     "empreinte": "TerminalBlock_bornier-4_P5.08mm",
+     "quantite": 3,
+     "refs": [
+      "J7",
+      "J8",
+      "J9"
+     ]
+    },
+    {
+     "valeur": "Bornier_5.08",
+     "empreinte": "TerminalBlock_bornier-3_P5.08mm",
+     "quantite": 8,
+     "refs": [
+      "J10",
+      "J11",
+      "J39",
+      "J40",
+      "J41",
+      "J42",
+      "J43",
+      "J44"
+     ]
+    }
+   ],
+   "polarisees": [],
+   "touche_alimentation": [
+    "J1",
+    "J2"
+   ],
+   "images": {
+    "etape": "etape-5-borniers.png",
+    "a_reprendre": "etape-5-a-reprendre.png"
+   }
+  },
+  {
+   "etape": 6,
+   "slug": "to220",
+   "titre": "Q7, Q12, U1 (boîtiers TO-220)",
+   "quantite": 3,
+   "refs": [
+    "Q7",
+    "Q12",
+    "U1"
+   ],
+   "lignes": [
+    {
+     "valeur": "IRF4905",
+     "empreinte": "TO-220-3_Vertical_GDS",
+     "quantite": 2,
+     "refs": [
+      "Q7",
+      "Q12"
+     ]
+    },
+    {
+     "valeur": "LD1117V33",
+     "empreinte": "TO-220-3_Vertical_LDO",
+     "quantite": 1,
+     "refs": [
+      "U1"
+     ]
+    }
+   ],
+   "polarisees": [
+    "Q7",
+    "Q12",
+    "U1"
+   ],
+   "touche_alimentation": [
+    "Q7",
+    "Q12",
+    "U1"
+   ],
+   "images": {
+    "etape": "etape-6-to220.png",
+    "a_reprendre": "etape-6-a-reprendre.png",
+    "polarite": "etape-6-polarite.png"
+   }
+  },
+  {
+   "etape": 7,
+   "slug": "electrolytiques",
+   "titre": "Condensateurs électrolytiques",
+   "quantite": 5,
+   "refs": [
+    "C1",
+    "C2",
+    "C11",
+    "C12",
+    "C14"
+   ],
+   "lignes": [
+    {
+     "valeur": "1000u/16V",
+     "empreinte": "CP_Radial_D10.0mm_P5.00mm",
+     "quantite": 1,
+     "refs": [
+      "C1"
+     ]
+    },
+    {
+     "valeur": "470u/16V",
+     "empreinte": "CP_Radial_D8.0mm_P3.50mm",
+     "quantite": 1,
+     "refs": [
+      "C2"
+     ]
+    },
+    {
+     "valeur": "10u/25V",
+     "empreinte": "CP_Radial_D5.0mm_P2.50mm",
+     "quantite": 1,
+     "refs": [
+      "C11"
+     ]
+    },
+    {
+     "valeur": "100u/16V",
+     "empreinte": "CP_Radial_D6.3mm_P2.50mm",
+     "quantite": 1,
+     "refs": [
+      "C12"
+     ]
+    },
+    {
+     "valeur": "220u/16V",
+     "empreinte": "CP_Radial_D8.0mm_P3.50mm",
+     "quantite": 1,
+     "refs": [
+      "C14"
+     ]
+    }
+   ],
+   "polarisees": [
+    "C1",
+    "C2",
+    "C11",
+    "C12",
+    "C14"
+   ],
+   "touche_alimentation": [
+    "C1",
+    "C11",
+    "C12",
+    "C14"
+   ],
+   "images": {
+    "etape": "etape-7-electrolytiques.png",
+    "a_reprendre": "etape-7-a-reprendre.png",
+    "polarite": "etape-7-polarite.png"
+   }
+  },
+  {
+   "etape": 8,
+   "slug": "devkit-cavaliers-entretoises",
+   "titre": "Supports du DevKit, cavaliers, entretoises",
+   "quantite": 7,
+   "refs": [
+    "A1",
+    "H1",
+    "H2",
+    "H3",
+    "H4",
+    "H6",
+    "H7"
+   ],
+   "lignes": [
+    {
+     "valeur": "ESP32 DevKitC 38 broches",
+     "empreinte": "ESP32_DevKitC_38pin",
+     "quantite": 1,
+     "refs": [
+      "A1"
+     ]
+    },
+    {
+     "valeur": "M3",
+     "empreinte": "MountingHole_3.2mm_M3",
+     "quantite": 6,
+     "refs": [
+      "H1",
+      "H2",
+      "H3",
+      "H4",
+      "H6",
+      "H7"
+     ]
+    }
+   ],
+   "polarisees": [],
+   "touche_alimentation": [],
+   "images": {
+    "etape": "etape-8-devkit-cavaliers-entretoises.png",
+    "a_reprendre": "etape-8-a-reprendre.png"
+   },
+   "cavaliers": {
+    "JP1": "1-2",
+    "JP13": "1-2",
+    "JP14": "1-2",
+    "JP15": "1-2",
+    "JP20": "1-2"
+   }
+  }
+ ],
+ "pieces": [
+  {
+   "ref": "A1",
+   "etape": 8,
+   "valeur": "ESP32 DevKitC 38 broches",
+   "empreinte": "ESP32_DevKitC_38pin",
+   "role": "Module ESP32-WROOM-32 DevKitC 38 broches, sur 2 supports 1x19",
+   "polarise": false,
+   "orientation": {
+    "type": "orientation",
+    "pad1": "1",
+    "marque": "DevKit : antenne vers le haut, USB vers le bas (sérigraphie)"
+   },
+   "nets_pastilles": {
+    "1": "+3V3",
+    "2": "EN",
+    "3": "ADC_E",
+    "4": "ADC_VBAT",
+    "5": "ADC_C",
+    "6": "ADC_D",
+    "7": "ADC_A",
+    "8": "ADC_B",
+    "9": "K6",
+    "10": "SERVO1",
+    "11": "SERVO2",
+    "12": "US3",
+    "13": "SD_MISO_W",
+    "14": "GND",
+    "15": "GATE",
+    "16": "unconnected-(A1-SD2_GPIO9-Pad16)",
+    "17": "unconnected-(A1-SD3_GPIO10-Pad17)",
+    "18": "unconnected-(A1-CMD_GPIO11-Pad18)",
+    "19": "VIN_5V",
+    "20": "GND",
+    "21": "K5",
+    "22": "I2C_SCL",
+    "23": "SPARE_TX0",
+    "24": "SPARE_RX0",
+    "25": "I2C_SDA",
+    "26": "GND",
+    "27": "K4",
+    "28": "K3",
+    "29": "US2",
+    "30": "K2",
+    "31": "K1",
+    "32": "US1",
+    "33": "unconnected-(A1-GPIO0-Pad33)",
+    "34": "ONEWIRE",
+    "35": "DHT_INT",
+    "36": "unconnected-(A1-SD1_GPIO8-Pad36)",
+    "37": "unconnected-(A1-SD0_GPIO7-Pad37)",
+    "38": "unconnected-(A1-CLK_GPIO6-Pad38)"
+   },
+   "hauteur_mm_estimee": 8.5,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": false,
+   "modele_3d": "supports 1×19 de la bibliothèque KiCad ; DevKit en modèle simplifié (boîte) sur la vue finale",
+   "remarque": ""
+  },
+  {
+   "ref": "C1",
+   "etape": 7,
+   "valeur": "1000u/16V",
+   "empreinte": "CP_Radial_D10.0mm_P5.00mm",
+   "role": "Réservoir rail 5V",
+   "polarise": true,
+   "orientation": {
+    "type": "condensateur polarisé",
+    "pad1": "+",
+    "marque": "bande « − » du boîtier côté pastille 2 (ronde) ; pastille 1 = + (carrée, « + » sérigraphié)"
+   },
+   "nets_pastilles": {
+    "1": "+5V",
+    "2": "GND"
+   },
+   "hauteur_mm_estimee": 16.0,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": true,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "C2",
+   "etape": 7,
+   "valeur": "470u/16V",
+   "empreinte": "CP_Radial_D8.0mm_P3.50mm",
+   "role": "Réservoir du rail 5 V commuté LDO_IN côté servos",
+   "polarise": true,
+   "orientation": {
+    "type": "condensateur polarisé",
+    "pad1": "+",
+    "marque": "bande « − » du boîtier côté pastille 2 (ronde) ; pastille 1 = + (carrée, « + » sérigraphié)"
+   },
+   "nets_pastilles": {
+    "1": "LDO_IN",
+    "2": "GND"
+   },
+   "hauteur_mm_estimee": 11.5,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": false,
+   "modele_3d": "bibliothèque KiCad 10.0.8 ; boîtier de 8 mm dessiné (la pièce de 100 µF est souvent plus petite) [à vérifier]",
+   "remarque": ""
+  },
+  {
+   "ref": "C3",
+   "etape": 2,
+   "valeur": "100n",
+   "empreinte": "C_Disc_D5.0mm_W2.5mm_P5.00mm",
+   "role": "Découplage 3V3 capteurs",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {
+    "1": "+3V3_SW",
+    "2": "GND"
+   },
+   "hauteur_mm_estimee": 7.0,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": false,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "C4",
+   "etape": 2,
+   "valeur": "100n",
+   "empreinte": "C_Disc_D5.0mm_W2.5mm_P5.00mm",
+   "role": "Découplage 3V3 I2C",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {
+    "1": "+3V3_SW",
+    "2": "GND"
+   },
+   "hauteur_mm_estimee": 7.0,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": false,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "C10",
+   "etape": 2,
+   "valeur": "100n",
+   "empreinte": "C_Disc_D5.0mm_W2.5mm_P5.00mm",
+   "role": "Filtre ADC_E",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {
+    "1": "ADC_E",
+    "2": "GND"
+   },
+   "hauteur_mm_estimee": 7.0,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": false,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "C11",
+   "etape": 7,
+   "valeur": "10u/25V",
+   "empreinte": "CP_Radial_D5.0mm_P2.50mm",
+   "role": "Entrée LDO",
+   "polarise": true,
+   "orientation": {
+    "type": "condensateur polarisé",
+    "pad1": "+",
+    "marque": "bande « − » du boîtier côté pastille 2 (ronde) ; pastille 1 = + (carrée à coins arrondis, « + » sérigraphié)"
+   },
+   "nets_pastilles": {
+    "1": "LDO_IN",
+    "2": "GND"
+   },
+   "hauteur_mm_estimee": 11.0,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": true,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "C12",
+   "etape": 7,
+   "valeur": "100u/16V",
+   "empreinte": "CP_Radial_D6.3mm_P2.50mm",
+   "role": "Sortie LDO",
+   "polarise": true,
+   "orientation": {
+    "type": "condensateur polarisé",
+    "pad1": "+",
+    "marque": "bande « − » du boîtier côté pastille 2 (ronde) ; pastille 1 = + (carrée à coins arrondis, « + » sérigraphié)"
+   },
+   "nets_pastilles": {
+    "1": "+3V3_SW",
+    "2": "GND"
+   },
+   "hauteur_mm_estimee": 11.0,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": true,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "C14",
+   "etape": 7,
+   "valeur": "220u/16V",
+   "empreinte": "CP_Radial_D8.0mm_P3.50mm",
+   "role": "Réservoir de VIN_5V derrière D5",
+   "polarise": true,
+   "orientation": {
+    "type": "condensateur polarisé",
+    "pad1": "+",
+    "marque": "bande « − » du boîtier côté pastille 2 (ronde) ; pastille 1 = + (carrée, « + » sérigraphié)"
+   },
+   "nets_pastilles": {
+    "1": "VIN_5V",
+    "2": "GND"
+   },
+   "hauteur_mm_estimee": 11.5,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": true,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "D5",
+   "etape": 1,
+   "valeur": "1N5822",
+   "empreinte": "D_DO-201AD_P15.24mm_Horizontal",
+   "role": "Schottky anti-retour vers VIN du DevKit",
+   "polarise": true,
+   "orientation": {
+    "type": "diode",
+    "pad1": "K",
+    "marque": "bague (cathode) côté pastille 1 (carrée) ; repère K sérigraphié"
+   },
+   "nets_pastilles": {
+    "1": "VIN_5V",
+    "2": "+5V"
+   },
+   "hauteur_mm_estimee": 5.5,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": true,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "D12",
+   "etape": 1,
+   "valeur": "1.5KE6.8A",
+   "empreinte": "D_DO-201AD_P15.24mm_Horizontal",
+   "role": "TVS 6,8V sur le rail +5V : surtension / inversion résiduelle",
+   "polarise": true,
+   "orientation": {
+    "type": "diode",
+    "pad1": "K",
+    "marque": "bague (cathode) côté pastille 1 (carrée) ; repère K sérigraphié"
+   },
+   "nets_pastilles": {
+    "1": "+5V",
+    "2": "GND"
+   },
+   "hauteur_mm_estimee": 5.5,
+   "poser_avant": [
+    "C1"
+   ],
+   "reprise_genee_par": [
+    "C1"
+   ],
+   "touche_alimentation": true,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "H1",
+   "etape": 8,
+   "valeur": "M3",
+   "empreinte": "MountingHole_3.2mm_M3",
+   "role": "Trou de fixation M3",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {},
+   "hauteur_mm_estimee": 0.0,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": false,
+   "modele_3d": "aucun modèle (boucle de fil / trou)",
+   "remarque": ""
+  },
+  {
+   "ref": "H2",
+   "etape": 8,
+   "valeur": "M3",
+   "empreinte": "MountingHole_3.2mm_M3",
+   "role": "Trou de fixation M3",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {},
+   "hauteur_mm_estimee": 0.0,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": false,
+   "modele_3d": "aucun modèle (boucle de fil / trou)",
+   "remarque": ""
+  },
+  {
+   "ref": "H3",
+   "etape": 8,
+   "valeur": "M3",
+   "empreinte": "MountingHole_3.2mm_M3",
+   "role": "Trou de fixation M3",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {},
+   "hauteur_mm_estimee": 0.0,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": false,
+   "modele_3d": "aucun modèle (boucle de fil / trou)",
+   "remarque": ""
+  },
+  {
+   "ref": "H4",
+   "etape": 8,
+   "valeur": "M3",
+   "empreinte": "MountingHole_3.2mm_M3",
+   "role": "Trou de fixation M3",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {},
+   "hauteur_mm_estimee": 0.0,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": false,
+   "modele_3d": "aucun modèle (boucle de fil / trou)",
+   "remarque": ""
+  },
+  {
+   "ref": "H6",
+   "etape": 8,
+   "valeur": "M3",
+   "empreinte": "MountingHole_3.2mm_M3",
+   "role": "Trou de fixation M3",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {},
+   "hauteur_mm_estimee": 0.0,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": false,
+   "modele_3d": "aucun modèle (boucle de fil / trou)",
+   "remarque": ""
+  },
+  {
+   "ref": "H7",
+   "etape": 8,
+   "valeur": "M3",
+   "empreinte": "MountingHole_3.2mm_M3",
+   "role": "Trou de fixation M3",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {},
+   "hauteur_mm_estimee": 0.0,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": false,
+   "modele_3d": "aucun modèle (boucle de fil / trou)",
+   "remarque": ""
+  },
+  {
+   "ref": "J1",
+   "etape": 5,
+   "valeur": "Bornier_5.08",
+   "empreinte": "TerminalBlock_bornier-2_P5.08mm",
+   "role": "Entrée 5V alternative",
+   "polarise": false,
+   "orientation": {
+    "type": "orientation",
+    "pad1": "1",
+    "marque": "entrée des fils vers le bord de la carte"
+   },
+   "nets_pastilles": {
+    "1": "VIN_RAW",
+    "2": "GND"
+   },
+   "hauteur_mm_estimee": 10.0,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": true,
+   "modele_3d": "substitut : bornier Phoenix MKDS-1,5 au pas de 5,08 mm (aucun modèle KF301/KF128 dans KiCad) — forme approchée [à vérifier sur pièce]",
+   "remarque": ""
+  },
+  {
+   "ref": "J2",
+   "etape": 5,
+   "valeur": "Jack 5.5/2.1",
+   "empreinte": "BarrelJack_Horizontal",
+   "role": "Entrée 5V",
+   "polarise": false,
+   "orientation": {
+    "type": "orientation",
+    "pad1": "1",
+    "marque": "entrée des fils vers le bord de la carte"
+   },
+   "nets_pastilles": {
+    "1": "VIN_RAW",
+    "2": "GND",
+    "3": "GND"
+   },
+   "hauteur_mm_estimee": 11.0,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": true,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": "étape 5 (avec les borniers) — à confirmer par les guides n3pp / ffp5cs 230 V"
+  },
+  {
+   "ref": "J7",
+   "etape": 5,
+   "valeur": "Bornier_5.08",
+   "empreinte": "TerminalBlock_bornier-4_P5.08mm",
+   "role": "HC-SR04 AQUA",
+   "polarise": false,
+   "orientation": {
+    "type": "orientation",
+    "pad1": "1",
+    "marque": "entrée des fils vers le bord de la carte"
+   },
+   "nets_pastilles": {
+    "1": "+5V",
+    "2": "US1",
+    "3": "US_AQUA_ECHO",
+    "4": "GND"
+   },
+   "hauteur_mm_estimee": 10.0,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": false,
+   "modele_3d": "substitut : bornier Phoenix MKDS-1,5 au pas de 5,08 mm (aucun modèle KF301/KF128 dans KiCad) — forme approchée [à vérifier sur pièce]",
+   "remarque": ""
+  },
+  {
+   "ref": "J8",
+   "etape": 5,
+   "valeur": "Bornier_5.08",
+   "empreinte": "TerminalBlock_bornier-4_P5.08mm",
+   "role": "HC-SR04 TANK",
+   "polarise": false,
+   "orientation": {
+    "type": "orientation",
+    "pad1": "1",
+    "marque": "entrée des fils vers le bord de la carte"
+   },
+   "nets_pastilles": {
+    "1": "+5V",
+    "2": "US2",
+    "3": "US_TANK_ECHO",
+    "4": "GND"
+   },
+   "hauteur_mm_estimee": 10.0,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": false,
+   "modele_3d": "substitut : bornier Phoenix MKDS-1,5 au pas de 5,08 mm (aucun modèle KF301/KF128 dans KiCad) — forme approchée [à vérifier sur pièce]",
+   "remarque": ""
+  },
+  {
+   "ref": "J9",
+   "etape": 5,
+   "valeur": "Bornier_5.08",
+   "empreinte": "TerminalBlock_bornier-4_P5.08mm",
+   "role": "HC-SR04 POTA",
+   "polarise": false,
+   "orientation": {
+    "type": "orientation",
+    "pad1": "1",
+    "marque": "entrée des fils vers le bord de la carte"
+   },
+   "nets_pastilles": {
+    "1": "+5V",
+    "2": "US3",
+    "3": "US_POTA_ECHO",
+    "4": "GND"
+   },
+   "hauteur_mm_estimee": 10.0,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": false,
+   "modele_3d": "substitut : bornier Phoenix MKDS-1,5 au pas de 5,08 mm (aucun modèle KF301/KF128 dans KiCad) — forme approchée [à vérifier sur pièce]",
+   "remarque": ""
+  },
+  {
+   "ref": "J10",
+   "etape": 5,
+   "valeur": "Bornier_5.08",
+   "empreinte": "TerminalBlock_bornier-3_P5.08mm",
+   "role": "DHT11/DHT22",
+   "polarise": false,
+   "orientation": {
+    "type": "orientation",
+    "pad1": "1",
+    "marque": "entrée des fils vers le bord de la carte"
+   },
+   "nets_pastilles": {
+    "1": "+3V3_SW",
+    "2": "DHT_INT",
+    "3": "GND"
+   },
+   "hauteur_mm_estimee": 10.0,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": false,
+   "modele_3d": "substitut : bornier Phoenix MKDS-1,5 au pas de 5,08 mm (aucun modèle KF301/KF128 dans KiCad) — forme approchée [à vérifier sur pièce]",
+   "remarque": ""
+  },
+  {
+   "ref": "J11",
+   "etape": 5,
+   "valeur": "Bornier_5.08",
+   "empreinte": "TerminalBlock_bornier-3_P5.08mm",
+   "role": "Sonde DS18B20 étanche",
+   "polarise": false,
+   "orientation": {
+    "type": "orientation",
+    "pad1": "1",
+    "marque": "entrée des fils vers le bord de la carte"
+   },
+   "nets_pastilles": {
+    "1": "+3V3_SW",
+    "2": "ONEWIRE",
+    "3": "GND"
+   },
+   "hauteur_mm_estimee": 10.0,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": false,
+   "modele_3d": "substitut : bornier Phoenix MKDS-1,5 au pas de 5,08 mm (aucun modèle KF301/KF128 dans KiCad) — forme approchée [à vérifier sur pièce]",
+   "remarque": ""
+  },
+  {
+   "ref": "J12",
+   "etape": 5,
+   "valeur": "Bornier_5.08",
+   "empreinte": "TerminalBlock_bornier-2_P5.08mm",
+   "role": "LDR déportée entre 3V3 et l'ADC",
+   "polarise": false,
+   "orientation": {
+    "type": "orientation",
+    "pad1": "1",
+    "marque": "entrée des fils vers le bord de la carte"
+   },
+   "nets_pastilles": {
+    "1": "+3V3_SW",
+    "2": "ADC_E_IN"
+   },
+   "hauteur_mm_estimee": 10.0,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": false,
+   "modele_3d": "substitut : bornier Phoenix MKDS-1,5 au pas de 5,08 mm (aucun modèle KF301/KF128 dans KiCad) — forme approchée [à vérifier sur pièce]",
+   "remarque": ""
+  },
+  {
+   "ref": "J13",
+   "etape": 3,
+   "valeur": "Support OLED",
+   "empreinte": "PinSocket_1x04_P2.54mm_Vertical",
+   "role": "OLED SSD1306 128x64 I2C 0x3C",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {
+    "1": "GND",
+    "2": "+3V3_SW",
+    "3": "I2C_SCL",
+    "4": "I2C_SDA"
+   },
+   "hauteur_mm_estimee": 8.5,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": false,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "J14",
+   "etape": 3,
+   "valeur": "Support I2C ext",
+   "empreinte": "PinSocket_1x04_P2.54mm_Vertical",
+   "role": "Extension I2C",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {
+    "1": "GND",
+    "2": "+3V3_SW",
+    "3": "I2C_SCL",
+    "4": "I2C_SDA"
+   },
+   "hauteur_mm_estimee": 8.5,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": false,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "J15",
+   "etape": 3,
+   "valeur": "Header servo",
+   "empreinte": "PinHeader_1x03_P2.54mm_Vertical",
+   "role": "Servo GROS",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {
+    "1": "SERVO_GROS_SIG",
+    "2": "LDO_IN",
+    "3": "GND"
+   },
+   "hauteur_mm_estimee": 8.5,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": false,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "J16",
+   "etape": 3,
+   "valeur": "Header servo",
+   "empreinte": "PinHeader_1x03_P2.54mm_Vertical",
+   "role": "Servo PETITS",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {
+    "1": "SERVO_PETITS_SIG",
+    "2": "LDO_IN",
+    "3": "GND"
+   },
+   "hauteur_mm_estimee": 8.5,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": false,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "J17",
+   "etape": 3,
+   "valeur": "Header service",
+   "empreinte": "PinHeader_1x06_P2.54mm_Vertical",
+   "role": "Header service",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {
+    "1": "+3V3",
+    "2": "GND",
+    "3": "EN",
+    "4": "SPARE_RX0",
+    "5": "SPARE_TX0",
+    "6": "+5V"
+   },
+   "hauteur_mm_estimee": 8.5,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": false,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "J18",
+   "etape": 5,
+   "valeur": "Bornier_5.08",
+   "empreinte": "TerminalBlock_bornier-2_P5.08mm",
+   "role": "Distribution 5V",
+   "polarise": false,
+   "orientation": {
+    "type": "orientation",
+    "pad1": "1",
+    "marque": "entrée des fils vers le bord de la carte"
+   },
+   "nets_pastilles": {
+    "1": "+5V",
+    "2": "GND"
+   },
+   "hauteur_mm_estimee": 10.0,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": false,
+   "modele_3d": "substitut : bornier Phoenix MKDS-1,5 au pas de 5,08 mm (aucun modèle KF301/KF128 dans KiCad) — forme approchée [à vérifier sur pièce]",
+   "remarque": ""
+  },
+  {
+   "ref": "J19",
+   "etape": 5,
+   "valeur": "Bornier_5.08",
+   "empreinte": "TerminalBlock_bornier-2_P5.08mm",
+   "role": "Distribution 3V3 capteurs",
+   "polarise": false,
+   "orientation": {
+    "type": "orientation",
+    "pad1": "1",
+    "marque": "entrée des fils vers le bord de la carte"
+   },
+   "nets_pastilles": {
+    "1": "+3V3_SW",
+    "2": "GND"
+   },
+   "hauteur_mm_estimee": 10.0,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": false,
+   "modele_3d": "substitut : bornier Phoenix MKDS-1,5 au pas de 5,08 mm (aucun modèle KF301/KF128 dans KiCad) — forme approchée [à vérifier sur pièce]",
+   "remarque": ""
+  },
+  {
+   "ref": "J20",
+   "etape": 3,
+   "valeur": "Header alim",
+   "empreinte": "PinHeader_1x06_P2.54mm_Vertical",
+   "role": "Rail Dupont",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {
+    "1": "+5V",
+    "2": "+5V",
+    "3": "GND",
+    "4": "GND",
+    "5": "+3V3_SW",
+    "6": "+3V3_SW"
+   },
+   "hauteur_mm_estimee": 8.5,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": false,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "J39",
+   "etape": 5,
+   "valeur": "Bornier_5.08",
+   "empreinte": "TerminalBlock_bornier-3_P5.08mm",
+   "role": "Commande du module relais K1",
+   "polarise": false,
+   "orientation": {
+    "type": "orientation",
+    "pad1": "1",
+    "marque": "entrée des fils vers le bord de la carte"
+   },
+   "nets_pastilles": {
+    "1": "GND",
+    "2": "+5V",
+    "3": "CMD1"
+   },
+   "hauteur_mm_estimee": 10.0,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": false,
+   "modele_3d": "substitut : bornier Phoenix MKDS-1,5 au pas de 5,08 mm (aucun modèle KF301/KF128 dans KiCad) — forme approchée [à vérifier sur pièce]",
+   "remarque": ""
+  },
+  {
+   "ref": "J40",
+   "etape": 5,
+   "valeur": "Bornier_5.08",
+   "empreinte": "TerminalBlock_bornier-3_P5.08mm",
+   "role": "Commande du module relais K2",
+   "polarise": false,
+   "orientation": {
+    "type": "orientation",
+    "pad1": "1",
+    "marque": "entrée des fils vers le bord de la carte"
+   },
+   "nets_pastilles": {
+    "1": "GND",
+    "2": "+5V",
+    "3": "CMD2"
+   },
+   "hauteur_mm_estimee": 10.0,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": false,
+   "modele_3d": "substitut : bornier Phoenix MKDS-1,5 au pas de 5,08 mm (aucun modèle KF301/KF128 dans KiCad) — forme approchée [à vérifier sur pièce]",
+   "remarque": ""
+  },
+  {
+   "ref": "J41",
+   "etape": 5,
+   "valeur": "Bornier_5.08",
+   "empreinte": "TerminalBlock_bornier-3_P5.08mm",
+   "role": "Commande du module relais K3",
+   "polarise": false,
+   "orientation": {
+    "type": "orientation",
+    "pad1": "1",
+    "marque": "entrée des fils vers le bord de la carte"
+   },
+   "nets_pastilles": {
+    "1": "GND",
+    "2": "+5V",
+    "3": "CMD3"
+   },
+   "hauteur_mm_estimee": 10.0,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": false,
+   "modele_3d": "substitut : bornier Phoenix MKDS-1,5 au pas de 5,08 mm (aucun modèle KF301/KF128 dans KiCad) — forme approchée [à vérifier sur pièce]",
+   "remarque": ""
+  },
+  {
+   "ref": "J42",
+   "etape": 5,
+   "valeur": "Bornier_5.08",
+   "empreinte": "TerminalBlock_bornier-3_P5.08mm",
+   "role": "Commande du module relais K4",
+   "polarise": false,
+   "orientation": {
+    "type": "orientation",
+    "pad1": "1",
+    "marque": "entrée des fils vers le bord de la carte"
+   },
+   "nets_pastilles": {
+    "1": "GND",
+    "2": "+5V",
+    "3": "CMD4"
+   },
+   "hauteur_mm_estimee": 10.0,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": false,
+   "modele_3d": "substitut : bornier Phoenix MKDS-1,5 au pas de 5,08 mm (aucun modèle KF301/KF128 dans KiCad) — forme approchée [à vérifier sur pièce]",
+   "remarque": ""
+  },
+  {
+   "ref": "J43",
+   "etape": 5,
+   "valeur": "Bornier_5.08",
+   "empreinte": "TerminalBlock_bornier-3_P5.08mm",
+   "role": "Commande du module relais K5",
+   "polarise": false,
+   "orientation": {
+    "type": "orientation",
+    "pad1": "1",
+    "marque": "entrée des fils vers le bord de la carte"
+   },
+   "nets_pastilles": {
+    "1": "GND",
+    "2": "+5V",
+    "3": "CMD5"
+   },
+   "hauteur_mm_estimee": 10.0,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": false,
+   "modele_3d": "substitut : bornier Phoenix MKDS-1,5 au pas de 5,08 mm (aucun modèle KF301/KF128 dans KiCad) — forme approchée [à vérifier sur pièce]",
+   "remarque": ""
+  },
+  {
+   "ref": "J44",
+   "etape": 5,
+   "valeur": "Bornier_5.08",
+   "empreinte": "TerminalBlock_bornier-3_P5.08mm",
+   "role": "Commande du module relais K6",
+   "polarise": false,
+   "orientation": {
+    "type": "orientation",
+    "pad1": "1",
+    "marque": "entrée des fils vers le bord de la carte"
+   },
+   "nets_pastilles": {
+    "1": "GND",
+    "2": "+5V",
+    "3": "CMD6"
+   },
+   "hauteur_mm_estimee": 10.0,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": false,
+   "modele_3d": "substitut : bornier Phoenix MKDS-1,5 au pas de 5,08 mm (aucun modèle KF301/KF128 dans KiCad) — forme approchée [à vérifier sur pièce]",
+   "remarque": ""
+  },
+  {
+   "ref": "JP1",
+   "etape": 3,
+   "valeur": "Jumper BYPASS",
+   "empreinte": "PinHeader_1x03_P2.54mm_Vertical",
+   "role": "BYPASS gate : cavalier 1-2 FERME par défaut",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {
+    "1": "+5V",
+    "2": "LDO_IN"
+   },
+   "hauteur_mm_estimee": 8.5,
+   "poser_avant": [
+    "Q7",
+    "U1"
+   ],
+   "reprise_genee_par": [
+    "Q7",
+    "U1"
+   ],
+   "touche_alimentation": true,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "JP5",
+   "etape": 3,
+   "valeur": "Jumper ON/OFF",
+   "empreinte": "PinHeader_1x03_P2.54mm_Vertical",
+   "role": "Sélecteur K1 : SANS cavalier = AUTO",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {
+    "1": "+3V3",
+    "2": "CMD1",
+    "3": "GND"
+   },
+   "hauteur_mm_estimee": 8.5,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": false,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "JP6",
+   "etape": 3,
+   "valeur": "Jumper ON/OFF",
+   "empreinte": "PinHeader_1x03_P2.54mm_Vertical",
+   "role": "Sélecteur K2 : SANS cavalier = AUTO",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {
+    "1": "+3V3",
+    "2": "CMD2",
+    "3": "GND"
+   },
+   "hauteur_mm_estimee": 8.5,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": false,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "JP7",
+   "etape": 3,
+   "valeur": "Jumper ON/OFF",
+   "empreinte": "PinHeader_1x03_P2.54mm_Vertical",
+   "role": "Sélecteur K3 : SANS cavalier = AUTO",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {
+    "1": "unconnected-(JP7-Pad1)",
+    "2": "CMD3",
+    "3": "GND"
+   },
+   "hauteur_mm_estimee": 8.5,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": false,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "JP8",
+   "etape": 3,
+   "valeur": "Jumper ON/OFF",
+   "empreinte": "PinHeader_1x03_P2.54mm_Vertical",
+   "role": "Sélecteur K4 : SANS cavalier = AUTO",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {
+    "1": "+3V3",
+    "2": "CMD4",
+    "3": "GND"
+   },
+   "hauteur_mm_estimee": 8.5,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": false,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "JP9",
+   "etape": 3,
+   "valeur": "Jumper ON/OFF",
+   "empreinte": "PinHeader_1x03_P2.54mm_Vertical",
+   "role": "Sélecteur K5 : SANS cavalier = AUTO",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {
+    "1": "+3V3",
+    "2": "CMD5",
+    "3": "GND"
+   },
+   "hauteur_mm_estimee": 8.5,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": false,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "JP10",
+   "etape": 3,
+   "valeur": "Jumper ON/OFF",
+   "empreinte": "PinHeader_1x03_P2.54mm_Vertical",
+   "role": "Sélecteur K6 : SANS cavalier = AUTO",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {
+    "1": "unconnected-(JP10-Pad1)",
+    "2": "CMD6",
+    "3": "GND"
+   },
+   "hauteur_mm_estimee": 8.5,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": false,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "JP13",
+   "etape": 3,
+   "valeur": "Jumper profil",
+   "empreinte": "PinHeader_1x02_P2.54mm_Vertical",
+   "role": "Profil : FERMÉ = pont écho AQUA actif",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {
+    "1": "US_AQUA_DIV",
+    "2": "GND"
+   },
+   "hauteur_mm_estimee": 8.5,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": false,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "JP14",
+   "etape": 3,
+   "valeur": "Jumper profil",
+   "empreinte": "PinHeader_1x02_P2.54mm_Vertical",
+   "role": "Profil : FERMÉ = pont écho TANK actif",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {
+    "1": "US_TANK_DIV",
+    "2": "GND"
+   },
+   "hauteur_mm_estimee": 8.5,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": false,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "JP15",
+   "etape": 3,
+   "valeur": "Jumper profil",
+   "empreinte": "PinHeader_1x02_P2.54mm_Vertical",
+   "role": "Profil : FERMÉ = pont écho POTA actif",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {
+    "1": "US_POTA_DIV",
+    "2": "GND"
+   },
+   "hauteur_mm_estimee": 8.5,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": false,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "JP16",
+   "etape": 3,
+   "valeur": "Jumper profil",
+   "empreinte": "PinHeader_1x02_P2.54mm_Vertical",
+   "role": "Profil : FERMÉ = LDR tracker msp sur J31",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {
+    "1": "ADC_A_DIV",
+    "2": "GND"
+   },
+   "hauteur_mm_estimee": 8.5,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": false,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "JP17",
+   "etape": 3,
+   "valeur": "Jumper profil",
+   "empreinte": "PinHeader_1x02_P2.54mm_Vertical",
+   "role": "Profil : FERMÉ = LDR tracker msp sur J32",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {
+    "1": "ADC_B_DIV",
+    "2": "GND"
+   },
+   "hauteur_mm_estimee": 8.5,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": false,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "JP18",
+   "etape": 3,
+   "valeur": "Jumper profil",
+   "empreinte": "PinHeader_1x02_P2.54mm_Vertical",
+   "role": "Profil : FERMÉ = LDR tracker msp sur J33",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {
+    "1": "ADC_C_DIV",
+    "2": "GND"
+   },
+   "hauteur_mm_estimee": 8.5,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": false,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "JP19",
+   "etape": 3,
+   "valeur": "Jumper profil",
+   "empreinte": "PinHeader_1x02_P2.54mm_Vertical",
+   "role": "Profil : FERMÉ = LDR tracker msp sur J34",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {
+    "1": "ADC_D_DIV",
+    "2": "GND"
+   },
+   "hauteur_mm_estimee": 8.5,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": false,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "JP20",
+   "etape": 3,
+   "valeur": "Jumper profil",
+   "empreinte": "PinHeader_1x02_P2.54mm_Vertical",
+   "role": "Profil : FERMÉ = LDR sur J12",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {
+    "1": "ADC_E_DIV",
+    "2": "GND"
+   },
+   "hauteur_mm_estimee": 8.5,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": false,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "JP21",
+   "etape": 3,
+   "valeur": "Jumper profil",
+   "empreinte": "PinHeader_1x02_P2.54mm_Vertical",
+   "role": "Profil : FERMÉ = pull-up DHT externe sur J30",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {
+    "1": "DHT_EXT_PU",
+    "2": "US2"
+   },
+   "hauteur_mm_estimee": 8.5,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": false,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "JP22",
+   "etape": 3,
+   "valeur": "Jumper USB SEUL",
+   "empreinte": "PinHeader_1x02_P2.54mm_Vertical",
+   "role": "Court-circuit de D5 : OTE = carte seule ou carte + USB",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {
+    "1": "+5V",
+    "2": "VIN_5V"
+   },
+   "hauteur_mm_estimee": 8.5,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": true,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "LED5",
+   "etape": 4,
+   "valeur": "verte",
+   "empreinte": "LED_D5.0mm",
+   "role": "LED présence 5V",
+   "polarise": true,
+   "orientation": {
+    "type": "LED",
+    "pad1": "K",
+    "marque": "méplat et patte courte = cathode, côté pastille 1 (carrée)"
+   },
+   "nets_pastilles": {
+    "1": "GND",
+    "2": "PWR_LED"
+   },
+   "hauteur_mm_estimee": 8.6,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": false,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": "étape 4 proposée (petite pièce polarisée, avec Q8) — à trancher avec le prompt 1"
+  },
+  {
+   "ref": "Q7",
+   "etape": 6,
+   "valeur": "IRF4905",
+   "empreinte": "TO-220-3_Vertical_GDS",
+   "role": "P-MOSFET commutation 5V du LDO capteurs",
+   "polarise": true,
+   "orientation": {
+    "type": "boîtier TO-220",
+    "pad1": "G",
+    "marque": "languette métallique côté trait épais de la sérigraphie ; broches G D S"
+   },
+   "nets_pastilles": {
+    "1": "GATE_G",
+    "2": "LDO_IN",
+    "3": "+5V"
+   },
+   "hauteur_mm_estimee": 19.0,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": true,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "Q8",
+   "etape": 4,
+   "valeur": "BC337-40",
+   "empreinte": "TO-92_Inline_Wide_CBE",
+   "role": "Driver gate",
+   "polarise": true,
+   "orientation": {
+    "type": "transistor TO-92",
+    "pad1": "C",
+    "marque": "face plate imprimée vers la sérigraphie ; broches C B E de gauche à droite"
+   },
+   "nets_pastilles": {
+    "1": "GATE_G",
+    "2": "GATE_B",
+    "3": "GND"
+   },
+   "hauteur_mm_estimee": 7.5,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": true,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "Q12",
+   "etape": 6,
+   "valeur": "IRF4905",
+   "empreinte": "TO-220-3_Vertical_GDS",
+   "role": "Anti-inversion entrée 5V (P-MOSFET 55V, VGS = -5V",
+   "polarise": true,
+   "orientation": {
+    "type": "boîtier TO-220",
+    "pad1": "G",
+    "marque": "languette métallique côté trait épais de la sérigraphie ; broches G D S"
+   },
+   "nets_pastilles": {
+    "1": "Q12_G",
+    "2": "VIN_RAW",
+    "3": "+5V"
+   },
+   "hauteur_mm_estimee": 19.0,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": true,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "R1",
+   "etape": 1,
+   "valeur": "470",
+   "empreinte": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "role": "Série commande K1",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {
+    "1": "K1",
+    "2": "CMD1"
+   },
+   "hauteur_mm_estimee": 2.5,
+   "poser_avant": [
+    "J39"
+   ],
+   "reprise_genee_par": [
+    "J39"
+   ],
+   "touche_alimentation": false,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "R2",
+   "etape": 1,
+   "valeur": "470",
+   "empreinte": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "role": "Série commande K2",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {
+    "1": "K2",
+    "2": "CMD2"
+   },
+   "hauteur_mm_estimee": 2.5,
+   "poser_avant": [
+    "J40",
+    "JP5"
+   ],
+   "reprise_genee_par": [
+    "J40",
+    "JP5"
+   ],
+   "touche_alimentation": false,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "R3",
+   "etape": 1,
+   "valeur": "470",
+   "empreinte": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "role": "Série commande K3",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {
+    "1": "K3",
+    "2": "CMD3"
+   },
+   "hauteur_mm_estimee": 2.5,
+   "poser_avant": [
+    "J41",
+    "JP6"
+   ],
+   "reprise_genee_par": [
+    "J41",
+    "JP6"
+   ],
+   "touche_alimentation": false,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "R4",
+   "etape": 1,
+   "valeur": "470",
+   "empreinte": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "role": "Série commande K4",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {
+    "1": "K4",
+    "2": "CMD4"
+   },
+   "hauteur_mm_estimee": 2.5,
+   "poser_avant": [
+    "J42",
+    "JP7"
+   ],
+   "reprise_genee_par": [
+    "J42",
+    "JP7"
+   ],
+   "touche_alimentation": false,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "R5",
+   "etape": 1,
+   "valeur": "10k",
+   "empreinte": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "role": "Rappel à la masse de la commande K1",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {
+    "1": "CMD1",
+    "2": "GND"
+   },
+   "hauteur_mm_estimee": 2.5,
+   "poser_avant": [
+    "J39"
+   ],
+   "reprise_genee_par": [
+    "J39"
+   ],
+   "touche_alimentation": false,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "R6",
+   "etape": 1,
+   "valeur": "10k",
+   "empreinte": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "role": "Rappel à la masse de la commande K2",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {
+    "1": "CMD2",
+    "2": "GND"
+   },
+   "hauteur_mm_estimee": 2.5,
+   "poser_avant": [
+    "J40",
+    "JP5"
+   ],
+   "reprise_genee_par": [
+    "J40",
+    "JP5"
+   ],
+   "touche_alimentation": false,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "R7",
+   "etape": 1,
+   "valeur": "10k",
+   "empreinte": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "role": "Rappel à la masse de la commande K3",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {
+    "1": "CMD3",
+    "2": "GND"
+   },
+   "hauteur_mm_estimee": 2.5,
+   "poser_avant": [
+    "J41",
+    "JP6"
+   ],
+   "reprise_genee_par": [
+    "J41",
+    "JP6"
+   ],
+   "touche_alimentation": false,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "R8",
+   "etape": 1,
+   "valeur": "10k",
+   "empreinte": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "role": "Rappel à la masse de la commande K4",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {
+    "1": "CMD4",
+    "2": "GND"
+   },
+   "hauteur_mm_estimee": 2.5,
+   "poser_avant": [
+    "J42",
+    "JP7"
+   ],
+   "reprise_genee_par": [
+    "J42",
+    "JP7"
+   ],
+   "touche_alimentation": false,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "R13",
+   "etape": 1,
+   "valeur": "1k",
+   "empreinte": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "role": "Résistance LED présence 5V",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {
+    "1": "+5V",
+    "2": "PWR_LED"
+   },
+   "hauteur_mm_estimee": 2.5,
+   "poser_avant": [
+    "D5",
+    "D12",
+    "LED5"
+   ],
+   "reprise_genee_par": [
+    "LED5"
+   ],
+   "touche_alimentation": false,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "R14",
+   "etape": 1,
+   "valeur": "1k",
+   "empreinte": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "role": "Série écho HC-SR04 AQUA",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {
+    "1": "US_AQUA_ECHO",
+    "2": "US1"
+   },
+   "hauteur_mm_estimee": 2.5,
+   "poser_avant": [
+    "JP13"
+   ],
+   "reprise_genee_par": [
+    "JP13"
+   ],
+   "touche_alimentation": false,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "R15",
+   "etape": 1,
+   "valeur": "1k",
+   "empreinte": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "role": "Série écho HC-SR04 TANK",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {
+    "1": "US_TANK_ECHO",
+    "2": "US2"
+   },
+   "hauteur_mm_estimee": 2.5,
+   "poser_avant": [
+    "JP13",
+    "JP14"
+   ],
+   "reprise_genee_par": [
+    "JP13",
+    "JP14"
+   ],
+   "touche_alimentation": false,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "R16",
+   "etape": 1,
+   "valeur": "1k",
+   "empreinte": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "role": "Série écho HC-SR04 POTA",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {
+    "1": "US_POTA_ECHO",
+    "2": "US3"
+   },
+   "hauteur_mm_estimee": 2.5,
+   "poser_avant": [
+    "JP14",
+    "JP15"
+   ],
+   "reprise_genee_par": [
+    "JP14",
+    "JP15"
+   ],
+   "touche_alimentation": false,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "R17",
+   "etape": 1,
+   "valeur": "2k",
+   "empreinte": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "role": "Pont diviseur écho AQUA",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {
+    "1": "US1",
+    "2": "US_AQUA_DIV"
+   },
+   "hauteur_mm_estimee": 2.5,
+   "poser_avant": [
+    "JP13"
+   ],
+   "reprise_genee_par": [
+    "JP13"
+   ],
+   "touche_alimentation": false,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "R18",
+   "etape": 1,
+   "valeur": "2k",
+   "empreinte": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "role": "Pont diviseur écho TANK",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {
+    "1": "US2",
+    "2": "US_TANK_DIV"
+   },
+   "hauteur_mm_estimee": 2.5,
+   "poser_avant": [
+    "JP13",
+    "JP14"
+   ],
+   "reprise_genee_par": [
+    "JP13",
+    "JP14"
+   ],
+   "touche_alimentation": false,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "R19",
+   "etape": 1,
+   "valeur": "2k",
+   "empreinte": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "role": "Pont diviseur écho POTA",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {
+    "1": "US3",
+    "2": "US_POTA_DIV"
+   },
+   "hauteur_mm_estimee": 2.5,
+   "poser_avant": [
+    "JP14",
+    "JP15"
+   ],
+   "reprise_genee_par": [
+    "JP14",
+    "JP15"
+   ],
+   "touche_alimentation": false,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "R20",
+   "etape": 1,
+   "valeur": "220",
+   "empreinte": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "role": "Série signal servo gros",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {
+    "1": "SERVO1",
+    "2": "SERVO_GROS_SIG"
+   },
+   "hauteur_mm_estimee": 2.5,
+   "poser_avant": [
+    "J15"
+   ],
+   "reprise_genee_par": [
+    "J15"
+   ],
+   "touche_alimentation": false,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "R21",
+   "etape": 1,
+   "valeur": "220",
+   "empreinte": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "role": "Série signal servo petits",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {
+    "1": "SERVO2",
+    "2": "SERVO_PETITS_SIG"
+   },
+   "hauteur_mm_estimee": 2.5,
+   "poser_avant": [
+    "C2",
+    "J15"
+   ],
+   "reprise_genee_par": [
+    "C2",
+    "J15"
+   ],
+   "touche_alimentation": false,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "R23",
+   "etape": 1,
+   "valeur": "10k",
+   "empreinte": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "role": "Pull-up data DHT11",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {
+    "1": "+3V3_SW",
+    "2": "DHT_INT"
+   },
+   "hauteur_mm_estimee": 2.5,
+   "poser_avant": [
+    "C3"
+   ],
+   "reprise_genee_par": [
+    "C3"
+   ],
+   "touche_alimentation": false,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "R24",
+   "etape": 1,
+   "valeur": "4.7k",
+   "empreinte": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "role": "Pull-up bus 1-Wire DS18B20",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {
+    "1": "+3V3_SW",
+    "2": "ONEWIRE"
+   },
+   "hauteur_mm_estimee": 2.5,
+   "poser_avant": [
+    "J13",
+    "J14"
+   ],
+   "reprise_genee_par": [
+    "J13",
+    "J14"
+   ],
+   "touche_alimentation": false,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "R25",
+   "etape": 1,
+   "valeur": "4.7k",
+   "empreinte": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "role": "Pull-up I2C SDA",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {
+    "1": "+3V3_SW",
+    "2": "I2C_SDA"
+   },
+   "hauteur_mm_estimee": 2.5,
+   "poser_avant": [
+    "JP15",
+    "JP21"
+   ],
+   "reprise_genee_par": [
+    "JP15",
+    "JP21"
+   ],
+   "touche_alimentation": false,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "R26",
+   "etape": 1,
+   "valeur": "4.7k",
+   "empreinte": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "role": "Pull-up I2C SCL",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {
+    "1": "+3V3_SW",
+    "2": "I2C_SCL"
+   },
+   "hauteur_mm_estimee": 2.5,
+   "poser_avant": [
+    "JP21"
+   ],
+   "reprise_genee_par": [
+    "JP21"
+   ],
+   "touche_alimentation": false,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "R27",
+   "etape": 1,
+   "valeur": "10k",
+   "empreinte": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "role": "Bas de pont LDR sur ADC_E",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {
+    "1": "ADC_E_IN",
+    "2": "ADC_E_DIV"
+   },
+   "hauteur_mm_estimee": 2.5,
+   "poser_avant": [
+    "JP19",
+    "JP20"
+   ],
+   "reprise_genee_par": [
+    "JP19",
+    "JP20"
+   ],
+   "touche_alimentation": false,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "R28",
+   "etape": 1,
+   "valeur": "470",
+   "empreinte": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "role": "Série commande K5",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {
+    "1": "K5",
+    "2": "CMD5"
+   },
+   "hauteur_mm_estimee": 2.5,
+   "poser_avant": [
+    "J43",
+    "JP8"
+   ],
+   "reprise_genee_par": [
+    "J43",
+    "JP8"
+   ],
+   "touche_alimentation": false,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "R29",
+   "etape": 1,
+   "valeur": "10k",
+   "empreinte": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "role": "Rappel à la masse de la commande K5",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {
+    "1": "CMD5",
+    "2": "GND"
+   },
+   "hauteur_mm_estimee": 2.5,
+   "poser_avant": [
+    "J43",
+    "JP8"
+   ],
+   "reprise_genee_par": [
+    "J43",
+    "JP8"
+   ],
+   "touche_alimentation": false,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "R31",
+   "etape": 1,
+   "valeur": "470",
+   "empreinte": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "role": "Série commande K6",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {
+    "1": "K6",
+    "2": "CMD6"
+   },
+   "hauteur_mm_estimee": 2.5,
+   "poser_avant": [
+    "J44",
+    "JP9"
+   ],
+   "reprise_genee_par": [
+    "J44",
+    "JP9"
+   ],
+   "touche_alimentation": false,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "R32",
+   "etape": 1,
+   "valeur": "10k",
+   "empreinte": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "role": "Rappel à la masse de la commande K6",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {
+    "1": "CMD6",
+    "2": "GND"
+   },
+   "hauteur_mm_estimee": 2.5,
+   "poser_avant": [
+    "J44",
+    "JP9"
+   ],
+   "reprise_genee_par": [
+    "J44",
+    "JP9"
+   ],
+   "touche_alimentation": false,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "R34",
+   "etape": 1,
+   "valeur": "1k",
+   "empreinte": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "role": "Base commande gate",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {
+    "1": "GATE",
+    "2": "GATE_B"
+   },
+   "hauteur_mm_estimee": 2.5,
+   "poser_avant": [
+    "C3",
+    "Q8"
+   ],
+   "reprise_genee_par": [
+    "C3",
+    "Q8"
+   ],
+   "touche_alimentation": true,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "R35",
+   "etape": 1,
+   "valeur": "100k",
+   "empreinte": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "role": "Pull-up grille P-MOSFET vers +5V",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {
+    "1": "+5V",
+    "2": "GATE_G"
+   },
+   "hauteur_mm_estimee": 2.5,
+   "poser_avant": [
+    "JP1",
+    "JP15",
+    "JP21",
+    "Q7"
+   ],
+   "reprise_genee_par": [
+    "JP1",
+    "JP15",
+    "JP21",
+    "Q7"
+   ],
+   "touche_alimentation": true,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "R48",
+   "etape": 1,
+   "valeur": "10k",
+   "empreinte": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "role": "Pull-down base Q8",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {
+    "1": "GATE_B",
+    "2": "GND"
+   },
+   "hauteur_mm_estimee": 2.5,
+   "poser_avant": [
+    "JP1",
+    "JP21",
+    "U1"
+   ],
+   "reprise_genee_par": [
+    "JP1",
+    "JP21",
+    "U1"
+   ],
+   "touche_alimentation": true,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "R54",
+   "etape": 1,
+   "valeur": "1k",
+   "empreinte": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "role": "Série ADC_E",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {
+    "1": "ADC_E_IN",
+    "2": "ADC_E"
+   },
+   "hauteur_mm_estimee": 2.5,
+   "poser_avant": [
+    "C10",
+    "JP19",
+    "JP20"
+   ],
+   "reprise_genee_par": [
+    "C10",
+    "JP19",
+    "JP20"
+   ],
+   "touche_alimentation": false,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "R57",
+   "etape": 1,
+   "valeur": "100k",
+   "empreinte": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "role": "Grille de Q12 vers GND",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {
+    "1": "Q12_G",
+    "2": "GND"
+   },
+   "hauteur_mm_estimee": 2.5,
+   "poser_avant": [
+    "D5",
+    "D12",
+    "Q12"
+   ],
+   "reprise_genee_par": [
+    "Q12"
+   ],
+   "touche_alimentation": true,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  },
+  {
+   "ref": "TP1",
+   "etape": 4,
+   "valeur": "GND",
+   "empreinte": "TestPoint_THTPad_D2.0mm_Drill1.0mm",
+   "role": "Point de test GND",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {
+    "1": "GND"
+   },
+   "hauteur_mm_estimee": 3.0,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": true,
+   "modele_3d": "aucun modèle (boucle de fil / trou)",
+   "remarque": ""
+  },
+  {
+   "ref": "TP2",
+   "etape": 4,
+   "valeur": "+5V",
+   "empreinte": "TestPoint_THTPad_D2.0mm_Drill1.0mm",
+   "role": "Point de test +5V",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {
+    "1": "+5V"
+   },
+   "hauteur_mm_estimee": 3.0,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": true,
+   "modele_3d": "aucun modèle (boucle de fil / trou)",
+   "remarque": ""
+  },
+  {
+   "ref": "TP3",
+   "etape": 4,
+   "valeur": "+3V3_SW",
+   "empreinte": "TestPoint_THTPad_D2.0mm_Drill1.0mm",
+   "role": "Point de test +3V3_SW",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {
+    "1": "+3V3_SW"
+   },
+   "hauteur_mm_estimee": 3.0,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": true,
+   "modele_3d": "aucun modèle (boucle de fil / trou)",
+   "remarque": ""
+  },
+  {
+   "ref": "TP4",
+   "etape": 4,
+   "valeur": "+3V3",
+   "empreinte": "TestPoint_THTPad_D2.0mm_Drill1.0mm",
+   "role": "Point de test +3V3",
+   "polarise": false,
+   "orientation": null,
+   "nets_pastilles": {
+    "1": "+3V3"
+   },
+   "hauteur_mm_estimee": 3.0,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": true,
+   "modele_3d": "aucun modèle (boucle de fil / trou)",
+   "remarque": ""
+  },
+  {
+   "ref": "U1",
+   "etape": 6,
+   "valeur": "LD1117V33",
+   "empreinte": "TO-220-3_Vertical_LDO",
+   "role": "Régulateur 3,3V 800mA du rail capteurs (1=GND 2=OUT 3=IN",
+   "polarise": true,
+   "orientation": {
+    "type": "boîtier TO-220",
+    "pad1": "GND",
+    "marque": "languette métallique côté trait épais de la sérigraphie ; broches GND OUT IN"
+   },
+   "nets_pastilles": {
+    "1": "GND",
+    "2": "+3V3_SW",
+    "3": "LDO_IN"
+   },
+   "hauteur_mm_estimee": 19.0,
+   "poser_avant": [],
+   "reprise_genee_par": [],
+   "touche_alimentation": true,
+   "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
+   "remarque": ""
+  }
+ ]
+}
