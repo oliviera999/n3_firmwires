@@ -27,9 +27,11 @@ Guide pour Claude Code (et tout agent) travaillant sur **n3_firmwires** — mono
 | **ffp5cs** (aquaponie) | `ffp5cs/` | ESP32 WROOM / S3 | `wroom-prod`, `wroom-test`, `wroom-s3-*`… | `include/config.h` / `VERSION.md` |
 | **poissonglouton** (recyclage) | `poissonglouton/` | ESP32-S3 | `pgl-s3-headless`, `pgl-s3-display` | `include/config.h` (`PGL_FIRMWARE_VERSION`) |
 | **energie** (banc INA226) | `energie/` | ESP32-S3 | `s3-bench` (→ `/energie-test/`), `s3-bench-https`, `s3-prod` | `include/energie_config.h` (`FIRMWARE_VERSION`) |
+| **rpi** (Raspberry Pi + BME280) | `rpi/` | Raspberry Pi (Python 3) | — (service systemd `n3-rpi-post`, `/rpi-test/` puis `/rpi/`) | `rpi/n3_rpi/__init__.py` (`__version__`) + `rpi/VERSION.md` |
 
 Le catalogue machine de tous les firmwares (chemins, cartes, cibles OTA, source de version,
 envs) est **`firmwares.manifest.json`** — le mettre à jour si on ajoute/déplace un firmware.
+`rpi/` n'y figure pas : ce n'est ni un build PlatformIO ni une cible OTA (tests : `cd rpi && python3 -m unittest discover -s tests`).
 
 > 🏷️ **Nomenclature `ffp3` / `ffp5cs`** : le firmware aquaponie s'appelle **`ffp5cs`**, mais le
 > système supervisé **côté serveur** (tables `ffp3Data*`, routes `/post-data*`, cible OTA) s'appelle

@@ -1,0 +1,3 @@
+smbus2>=0.4,<1
+# Optionnel : publication MQTT pour Home Assistant (MQTT_HOST renseigné)
+paho-mqtt>=2,<3

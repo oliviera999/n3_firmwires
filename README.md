@@ -15,6 +15,7 @@ Dépôt regroupant **plusieurs firmwares** : deux projets principaux ESP32 (serr
 | **FFP5CS (aquaponie)** | `ffp5cs/` | ESP32 / ESP32-S3 | Contrôleur aquaponie (WROOM/S3), modulaire, API FFP3, réseau offline-first. Depuis v14.24, la sync distante WROOM utilise un document JSON dédié 2048 o pour absorber le payload `outputs/state` étendu (GPIO 118-123). Build WROOM plus complexe que n3pp/msp (pioarduino 2 passes) — voir [ffp5cs/docs/technical/COMPILATION_WROOM_PIOARDUINO_ET_ENVS.md](ffp5cs/docs/technical/COMPILATION_WROOM_PIOARDUINO_ET_ENVS.md). |
 | **Poissonglouton (recyclage)** | `poissonglouton/` | ESP32-S3 | Compteur de bouteilles pour poubelle ludique : détection IR + ultrason (simple ou tandem), feedback audio I2S JC4827W543 (sortie speak), mode écran tactile ou headless, upload batch vers `/pgl/post-data`, heartbeat `/pgl/heartbeat` (flag `PGL_ENABLE_SERVER_HEARTBEAT`), deep sleep solaire. |
 | **Banc énergie (INA226)** | `energie/` | ESP32-S3 | Banc d'essai des moniteurs de puissance INA226 du futur module d'aquaponie autonome (carte n3-universal) : panneau solaire / batterie plomb-AGM 12 V / consommation, mesure 1 Hz, POST 10 s vers `/energie-test/post-data` (famille serveur `energie`), SoC + alerte mail batterie basse, console série de calibration. Brique partagée `shared/n3_power`. Voir [energie/README.md](energie/README.md). |
+| **Raspberry Pi + BME280 (rpi)** | `rpi/` | Raspberry Pi | Service Python 3 (pas PlatformIO, pas d'OTA) : moyenne de 3 lectures BME280 I²C + diagnostics du Pi, POST HMAC (corps + en-têtes `X-Sig-*`) toutes les 60 s vers `/rpi-test/post-data` puis `/rpi/post-data` (famille serveur `rpi`, contrat n3_serveur `docs/API_RPI.md`), file locale 24 h, MQTT/Home Assistant optionnel, service systemd `n3-rpi-post`. Voir [rpi/README.md](rpi/README.md). |
 | **LVGL_Widgets** | `à voir/LVGL_Widgets/` | ESP32-S3 | Interface écran tactile ; pas de serveur dédié. Dossier `à voir/` (prototype non maintenu en production). |
 | **Ratata (ZYC0108-EN)** | `à voir/ratata/` | 7× UNO, 1× ESP32-CAM | Huit exemples : déplacement, servo, ultrason, évitement, suivi de ligne, voiture caméra WiFi. Dossier `à voir/`. |
 
@@ -241,6 +242,7 @@ firmwires/
 │   ├── n3_sleep/              # Deep sleep (timer + GPIO ext0)
 │   ├── n3_display/           # OLED SSD1306
 │   └── n3_common/             # OTA (sha256+ECDSA), n3_defaults.h, n3_outputs_json
+├── rpi/                     # Raspberry Pi + BME280 → serveur (Python, service systemd)
 ├── n3pp/                    # N3PhasmesProto (ESP32)
 │   ├── platformio.ini
 │   ├── include/n3pp_config.h   # FIRMWARE_VERSION

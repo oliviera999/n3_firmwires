@@ -1,0 +1,31 @@
+[Unit]
+Description=n3-rpi : envoi des mesures BME280 au serveur n³ (iot.olution.info)
+Documentation=https://github.com/oliviera999/n3_firmwires/tree/master/rpi
+Wants=network-online.target time-sync.target
+After=network-online.target time-sync.target
+
+[Service]
+Type=simple
+User=n3rpi
+Group=n3rpi
+SupplementaryGroups=i2c
+EnvironmentFile=/etc/n3-rpi/config.env
+WorkingDirectory=/opt/n3-rpi/app
+ExecStart=/opt/n3-rpi/venv/bin/python -m n3_rpi
+Restart=always
+RestartSec=15
+# File locale des mesures non envoyées : /var/lib/n3-rpi (variable STATE_DIRECTORY)
+StateDirectory=n3-rpi
+StateDirectoryMode=0700
+# Durcissement
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+
+[Install]
+WantedBy=multi-user.target
