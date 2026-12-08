@@ -306,8 +306,11 @@ class Service:
         if res.ok:
             return
         if res.status in DROP_CODES:
-            LOG.error("%s refusée par le serveur (HTTP %s) : %s — mesure abandonnée, vérifier "
-                      "la configuration (secret, horloge, NONCE_REQUIRED)", what, res.status, res.body)
+            hint = {401: "vérifier API_SIG_SECRET, l'horloge (NTP) et NONCE_REQUIRED",
+                    400: "vérifier les champs envoyés (DEVICE_ID / nom de la machine : [A-Za-z0-9-]{1,30})",
+                    405: "vérifier N3_URL"}.get(res.status, "vérifier la configuration")
+            LOG.error("%s refusée par le serveur (HTTP %s) : %s — mesure abandonnée, %s",
+                      what, res.status, res.body, hint)
         elif res.status is None:
             self.warn_once_per("net", 600, "%s : serveur injoignable (%s), mise en file", what, res.body)
         else:
