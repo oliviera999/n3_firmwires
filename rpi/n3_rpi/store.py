@@ -1,6 +1,7 @@
 """File locale bornée des mesures non envoyées (erreur réseau, 5xx, 429).
 
-Une ligne JSON par mesure : {"t": horodatage de la mesure, "f": champs de données NON signés}.
+Une ligne JSON par mesure : {"t": heure de lecture (measured_at), "f": champs de données NON
+signés, "s": horloge synchronisée à la lecture}.
 Les mesures sont signées au moment de chaque envoi (fenêtre serveur ±300 s).
 Le fichier n'est réécrit que lorsqu'il change (pas d'usure de la carte SD en temps normal).
 """
@@ -13,7 +14,7 @@ import time
 
 
 class Store:
-    def __init__(self, path: str, max_age_s: int = 86400, max_items: int = 1500):
+    def __init__(self, path: str, max_age_s: int = 86000, max_items: int = 1500):
         self.path, self.max_age_s, self.max_items = path, max_age_s, max_items
         self.items: list[dict] = []
         self._load()
@@ -59,9 +60,11 @@ class Store:
             self._save()
         return dropped
 
-    def push(self, fields: dict[str, str], t: float | None = None) -> None:
+    def push(self, fields: dict[str, str], t: float | None = None, synced: bool = True) -> None:
+        """t = heure de la lecture (measured_at) ; synced=False : horloge non synchronisée à la
+        lecture, la mesure sera renvoyée SANS measured_at."""
         t = time.time() if t is None else t
-        self.items.append({"t": t, "f": fields})
+        self.items.append({"t": int(t), "f": fields, "s": bool(synced)})
         self.prune(now=t, save=False)
         self._save()
 

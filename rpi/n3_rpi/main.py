@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+import re
 import signal
 import socket
 import sys
@@ -29,6 +30,13 @@ PLACEHOLDERS = {"", "A_REMPLACER", "CHANGE_ME"}
 RETRY_CODES = {429}            # + 5xx : on garde la mesure et on réessaie
 DROP_CODES = {400, 401, 405}   # pas de boucle : journaliser et abandonner la mesure
 
+# Contrat 6.67.0 (API_RPI.md § 6)
+DEVICE_RE = re.compile(r"^[A-Za-z0-9-]{1,30}$")
+# Le serveur accepte measured_at jusqu'à 86 400 s ; on purge à 86 000 s pour garder une marge
+# (au-delà, la mesure serait datée à la réception, donc fausse).
+MAX_REPLAY_AGE = 86000
+EX_CONFIG = 78                  # sysexits : configuration invalide (RestartPreventExitStatus=78)
+
 
 def _bool(v: str | None, default: bool = False) -> bool:
     if v is None or v.strip() == "":
@@ -43,15 +51,15 @@ class Config:
     nonce_required: bool = False
     secret: str = field(default="", repr=False)
     sensor: str = "rpi"
-    device_field: str = ""          # ex. "device" quand le serveur saura distinguer plusieurs Pi
-    device_id: str = ""
-    measure_time_field: str = ""    # ex. "measured_at" quand le serveur l'acceptera (file locale)
+    device_field: str = ""          # "device" (serveur ≥ 6.67.0) ; vide = champ non envoyé
+    device_id: str = ""             # vide = nom de la machine (raspN3-XXXX)
+    measure_time_field: str = ""    # "measured_at" (serveur ≥ 6.67.0) ; vide = champ non envoyé
     i2c_bus: int = 1
     bme_address: int | None = None
     samples: int = 3
     timeout: float = 15.0
     queue_path: str = "/var/lib/n3-rpi/queue.jsonl"
-    queue_max_age: int = 86400
+    queue_max_age: int = MAX_REPLAY_AGE
     queue_flush_per_cycle: int = 10
     check_clock: bool = True
     mqtt_host: str = ""
@@ -71,14 +79,14 @@ class Config:
             secret=e.get("API_SIG_SECRET", "").strip(),
             sensor=(e.get("SENSOR", "rpi").strip() or "rpi")[:30],
             device_field=e.get("DEVICE_FIELD", "").strip(),
-            device_id=(e.get("DEVICE_ID", "").strip() or socket.gethostname())[:30],
+            device_id=e.get("DEVICE_ID", "").strip() or socket.gethostname(),   # vérifié par validate()
             measure_time_field=e.get("MEASURE_TIME_FIELD", "").strip(),
             i2c_bus=int(e.get("I2C_BUS", "1")),
             bme_address=int(addr, 0) if addr else None,
             samples=max(1, int(e.get("SAMPLES", "3"))),
             timeout=float(e.get("HTTP_TIMEOUT", "15")),
             queue_path=os.path.join(e.get("STATE_DIRECTORY", "/var/lib/n3-rpi"), "queue.jsonl"),
-            queue_max_age=int(e.get("QUEUE_MAX_AGE", "86400")),
+            queue_max_age=min(int(e.get("QUEUE_MAX_AGE", str(MAX_REPLAY_AGE))), MAX_REPLAY_AGE),
             check_clock=_bool(e.get("CHECK_CLOCK"), True),
             mqtt_host=e.get("MQTT_HOST", "").strip(),
             mqtt_port=int(e.get("MQTT_PORT", "1883")),
@@ -90,6 +98,17 @@ class Config:
     @property
     def secret_ok(self) -> bool:
         return self.secret not in PLACEHOLDERS
+
+    def validate(self) -> list[str]:
+        """Erreurs de configuration bloquantes (le service refuse alors de démarrer)."""
+        errors = []
+        if self.device_field and not DEVICE_RE.match(self.device_id):
+            errors.append(f"identifiant d'appareil invalide « {self.device_id} » : 1 à 30 caractères "
+                          f"[A-Za-z0-9-] (DEVICE_ID, ou nom de la machine) — le serveur répondrait "
+                          f"400 « device invalide » à chaque mesure")
+        if self.device_field and self.device_field in ("sensor", "version", "timestamp", "signature"):
+            errors.append(f"DEVICE_FIELD={self.device_field} écraserait un champ du contrat")
+        return errors
 
 
 # --------------------------------------------------------------------------- mesures
@@ -157,7 +176,7 @@ class SendResult:
 def post(cfg: Config, fields: dict[str, str], measured_at: float | None = None) -> SendResult:
     data = dict(fields)
     if cfg.measure_time_field and measured_at is not None:
-        data[cfg.measure_time_field] = str(int(measured_at))
+        data[cfg.measure_time_field] = str(int(measured_at))   # heure de LECTURE, gardée au renvoi
     body, headers = auth.sign_request(data, cfg.secret, int(time.time()), cfg.nonce_required)
     headers["User-Agent"] = f"n3-rpi/{__version__}"
     req = urllib.request.Request(cfg.url, data=body.encode("ascii"), headers=headers, method="POST")
@@ -297,8 +316,9 @@ class Service:
 
     def cycle(self) -> None:
         cfg = self.cfg
-        t = time.time()
         bme = self.read_bme()
+        t = int(time.time())                       # heure de la LECTURE (measured_at)
+        synced = clock_synchronized() if cfg.check_clock else True
         if self.mqtt:
             self.mqtt.publish(bme)
         fields = build_fields(cfg, bme, self.i2c_errors, diag.cpu_temperature(), diag.load_1min(),
@@ -308,9 +328,11 @@ class Service:
             self.warn_once_per("secret", 3600, "API_SIG_SECRET non renseigné dans /etc/n3-rpi/config.env : "
                                "aucun envoi au serveur (lecture et MQTT actifs)")
             return
-        if cfg.check_clock and not clock_synchronized():
-            self.warn_once_per("clock", 600, "horloge non synchronisée (NTP) : mesure mise en file")
-            self.store.push(fields, t)
+        if not synced:
+            # pas de measured_at (heure douteuse) ; HMAC refusé tant que l'horloge est fausse
+            self.warn_once_per("clock", 600, "horloge non synchronisée (NTP) : mesure mise en file, "
+                               "sans measured_at")
+            self.store.push(fields, t, synced=False)
             return
 
         res = post(cfg, fields, t)
@@ -321,7 +343,7 @@ class Service:
                 LOG.info("première mesure acceptée par %s", cfg.url)
             self.flush_queue()
         elif res.retry:
-            self.store.push(fields, t)
+            self.store.push(fields, t, synced=True)
 
         dropped = self.store.prune()
         if dropped:
@@ -332,11 +354,16 @@ class Service:
             self.last_summary = time.monotonic()
 
     def flush_queue(self) -> None:
+        dropped = self.store.prune()               # rien de plus vieux que MAX_REPLAY_AGE
+        if dropped:
+            LOG.warning("file locale : %d mesure(s) trop anciennes abandonnée(s)", dropped)
         for _ in range(self.cfg.queue_flush_per_cycle):
             item = self.store.peek()
             if item is None:
                 return
-            res = post(self.cfg, item["f"], item.get("t"))
+            # nouvelle signature (timestamp, nonce) à chaque renvoi ; measured_at d'origine gardé,
+            # sauf si la mesure a été prise avant la synchronisation de l'horloge
+            res = post(self.cfg, item["f"], item.get("t") if item.get("s", True) else None)
             if res.ok:
                 self.store.pop()
                 self.sent += 1
@@ -350,8 +377,11 @@ class Service:
 
     def run(self) -> None:
         cfg = self.cfg
-        LOG.info("n3-rpi %s : %s toutes les %d s, sensor=%s, nonce=%s, secret %s, MQTT %s, file %d",
-                 __version__, cfg.url, cfg.interval, cfg.sensor, "oui" if cfg.nonce_required else "non",
+        LOG.info("n3-rpi %s : %s toutes les %d s, sensor=%s, %s, %s, nonce=%s, secret %s, MQTT %s, file %d",
+                 __version__, cfg.url, cfg.interval, cfg.sensor,
+                 f"{cfg.device_field}={cfg.device_id}" if cfg.device_field else "sans device",
+                 f"{cfg.measure_time_field} actif" if cfg.measure_time_field else "sans measured_at",
+                 "oui" if cfg.nonce_required else "non",
                  "présent" if cfg.secret_ok else "ABSENT", cfg.mqtt_host or "désactivé", len(self.store))
         self.open_bus()
         if cfg.mqtt_host:
@@ -382,12 +412,35 @@ def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(level=os.environ.get("LOG_LEVEL", "INFO"), format="%(levelname)s %(message)s",
                         stream=sys.stdout)
     cfg = Config.from_env()
+    errors = cfg.validate()
+    if errors:
+        for err in errors:
+            LOG.error("configuration refusée : %s", err)
+        LOG.error("arrêt : corriger /etc/n3-rpi/config.env puis « systemctl restart n3-rpi-post »")
+        return EX_CONFIG
     if "--once" in argv:                      # une mesure + un envoi, pour la mise au point
         svc = Service(cfg)
         svc.open_bus()
         svc.cycle()
         LOG.info("envoyées : %d, en file : %d", svc.sent, len(svc.store))
         return 0 if (svc.sent or not cfg.secret_ok) else 1
+    if "--replay-test" in argv:               # mise au point : une mesure rejouée, datée de N s plus tôt
+        i = argv.index("--replay-test")
+        age = int(argv[i + 1]) if len(argv) > i + 1 else 600
+        if not cfg.secret_ok:
+            LOG.error("API_SIG_SECRET non renseigné")
+            return 1
+        svc = Service(cfg)
+        svc.open_bus()
+        bme = svc.read_bme()
+        fields = build_fields(cfg, bme, svc.i2c_errors, diag.cpu_temperature(), diag.load_1min(),
+                              diag.wifi_rssi(), diag.uptime_seconds())
+        measured_at = int(time.time()) - age
+        res = post(cfg, fields, measured_at)
+        print(json.dumps({"status": res.status, "body": res.body, "measured_at": measured_at,
+                          "device": fields.get(cfg.device_field) if cfg.device_field else None,
+                          "TempAir": fields.get("TempAir")}, ensure_ascii=False))
+        return 0 if res.ok else 1
     if "--read" in argv:                      # lecture locale seule, rien n'est envoyé
         svc = Service(cfg)
         svc.open_bus()

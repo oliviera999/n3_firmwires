@@ -3,4 +3,4 @@
 Contrat serveur : n3_serveur docs/API_RPI.md (famille « rpi », serveur ≥ 6.66.0).
 """
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
