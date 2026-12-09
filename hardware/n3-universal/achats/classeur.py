@@ -1,5 +1,6 @@
 """Construit le classeur d'achats n3-universal (4 projets + global + prix) — appelé par build_achats.py."""
 import sys
+from collections import OrderedDict
 from pathlib import Path
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
@@ -29,6 +30,9 @@ fill_cat = [PatternFill("solid", fgColor=c) for c in ("FFFFFF", "F4F6F9")]
 fill_opt = PatternFill("solid", fgColor="FFF6E0")
 fill_own = PatternFill("solid", fgColor="EAF5EA")
 fill_imp = PatternFill("solid", fgColor="FBE9E7")
+# Classe de tolérance : rouge pâle = PRÉCIS, vert pâle = TOLÉRANT (le texte dit aussi la classe).
+fill_precis = PatternFill("solid", fgColor="F8D7D7")
+fill_tolerant = PatternFill("solid", fgColor="D9F0D9")
 thin = Side(style="thin", color="C9D1DC")
 border = Border(bottom=thin)
 wrap = Alignment(wrap_text=True, vertical="top")
@@ -36,6 +40,7 @@ top = Alignment(vertical="top")
 MONEY = '#,##0.00;-#,##0.00;"-"'
 
 A, O, P = I.A, I.O, I.P
+T_PRECIS, T_TOL = I.TOL.PRECIS, I.TOL.TOLERANT
 
 # ------------------------------------------------------------------ remarques d'usage carte
 USE = {
@@ -57,8 +62,23 @@ def roles_text(lst, n=4):
     return s + (" ; …" if len(lst) > n else "")
 
 
-def profile_rows(prof):
-    """Liste ordonnée de dicts : id, cat, article, refs, role, qty, statut, remarque."""
+def tol_cells(prof, ref):
+    """(classe, plage texte, tag) d'un repère R/C posé, pour le profil ; ('', '', '') sinon."""
+    t = I.tolerance(prof, ref)
+    if not t:
+        return "", "", ""
+    plage = t["plage"] + (f" ({t['condition']})" if t["condition"] else "")
+    return t["classe"], plage, t["tag"]
+
+
+def profile_rows(prof, split=False):
+    """Liste ordonnée de dicts : id, cat, article, refs, role, qty, statut, remarque.
+
+    split=False : une ligne par article (photographie des quantités : build_achats --check).
+    split=True  : les résistances et condensateurs d'un même article sont séparés par classe /
+    plage de tolérance (feuilles du classeur : une ligne PRÉCIS et une ligne TOLÉRANT, par ex.,
+    pour les 10k), avec les colonnes classe, plage et bagues. Les quantités totales par article
+    sont inchangées."""
     rows = []
     board = I.board_items(prof)
     notes = I.POSE_NOTE.get(prof, {})
@@ -78,11 +98,29 @@ def profile_rows(prof):
             rem = "R17-R19 : ponts écho HC-SR04, uniquement sur ffp5cs."
         if aid == "LED_V":
             rem = "LED5 posée (présence 5 V)."
-        refs = ", ".join(e["refs"]) if len(e["refs"]) <= 14 else ", ".join(e["refs"][:14]) + ", …"
-        rows.append(dict(id=aid, refs=refs, role=roles_text(e["roles"]), qty=e["qty"], statut=A,
-                         remarque=rem))
+        groups = [((("", "", ""), ""), e["refs"], e["roles"])]
+        if split and aid[:2] in ("R_", "C_"):
+            g = OrderedDict()
+            for ref in e["refs"]:
+                g.setdefault(tol_cells(prof, ref), []).append(ref)
+            groups = []
+            for (cl, pl, tg), refs in g.items():
+                roles = []
+                for ref in refs:
+                    r = I.short(I.bom[ref]["desc"])
+                    if r not in roles:
+                        roles.append(r)
+                groups.append((((cl, pl, tg), I.bagues(prof, refs[0])), refs, roles))
+        for ((cl, pl, tg), bag), grefs, groles in groups:
+            refs = ", ".join(grefs) if len(grefs) <= 14 else ", ".join(grefs[:14]) + ", …"
+            row = dict(id=aid, refs=refs, role=roles_text(groles), qty=len(grefs) if split and aid[:2] in ("R_", "C_") else e["qty"],
+                       statut=A, remarque=rem)
+            if split:
+                row.update(classe=cl, plage=(pl + " " + tg).strip(), bagues=bag)
+            rows.append(row)
     for aid, q, st, role, rem in I.OFF[prof]:
-        rows.append(dict(id=aid, refs="hors carte", role=role, qty=q, statut=st, remarque=rem))
+        rows.append(dict(id=aid, refs="hors carte", role=role, qty=q, statut=st, remarque=rem,
+                         **(dict(classe="", plage="", bagues="") if split else {})))
     for r in rows:
         ci, des, _ = K.CAT[r["id"]]
         r["cat"], r["article"], r["ci"] = K.CATS[ci], des, ci
@@ -146,6 +184,84 @@ def fill_for(statut, source=None):
     return None
 
 
+def build_codes_couleurs(wb):
+    """Feuille « Code couleurs » : lecture des bagues, valeurs de la carte, remplacements E12.
+    Tout vient de tools/couleurs_resistances.py (bagues calculées) et generator/tolerances.py."""
+    C = I.COUL
+    ws = wb.create_sheet("Code couleurs")
+    res = C.bom_resistances()
+
+    def swatch(cell, nom):
+        cell.value = nom
+        cell.fill = PatternFill("solid", fgColor=C.HEX[nom].lstrip("#"))
+        cell.font = Font(name=F, size=10, bold=True, color=C.INK[nom].lstrip("#"))
+        cell.alignment = Alignment(horizontal="center", vertical="center")
+        cell.border = Border(left=thin, right=thin, top=thin, bottom=thin)
+
+    ws["A1"] = "Code des couleurs des résistances — n3-universal rev 0.3.0"
+    ws["A1"].font = f_title
+    ws["A2"] = ("Bagues CALCULÉES (code CEI 60062) par tools/couleurs_resistances.py à partir de la BOM ; plages de tolérance : "
+                "generator/tolerances.py. Le nom de chaque couleur est écrit dans la cellule (daltonisme, impression en gris). "
+                "Même contenu : COULEURS_RESISTANCES.md et exports/couleurs-resistances.svg.")
+    ws["A2"].font = f_sub
+    r = 4
+    ws.cell(row=r, column=1, value="Tableau de lecture").font = f_bold
+    r += 1
+    header(ws, r, ["Couleur", "Chiffre", "Multiplicateur", "Tolérance"])
+    mult = {-2: "×0,01", -1: "×0,1", 0: "×1", 1: "×10", 2: "×100", 3: "×1 k", 4: "×10 k", 5: "×100 k",
+            6: "×1 M", 7: "×10 M", 8: "×100 M", 9: "×1 G"}
+    for nom, dig, e, tol, _, _ in C.COULEURS:
+        r += 1
+        swatch(ws.cell(row=r, column=1), nom)
+        for j, v in enumerate(("—" if dig is None else dig, mult[e], tol or "—"), 2):
+            c = ws.cell(row=r, column=j, value=v)
+            c.font, c.alignment, c.border = f_base, Alignment(horizontal="center"), border
+    r += 2
+    ws.cell(row=r, column=1, value="Mode d'emploi").font = f_bold
+    for line in ("1. Tenir la résistance avec la bague de tolérance (or, un peu plus écartée) à droite ; lire de gauche à droite.",
+                 "2. 4 bagues = 2 chiffres, multiplicateur, tolérance ; 5 bagues = 3 chiffres, multiplicateur, tolérance. "
+                 "Stock actuel (1/4 W, 5 %) : 4 bagues ; résistances 1 % : 5 bagues.",
+                 "3. Vérification conseillée : mesurer au multimètre en mode ohm (marron et rouge, orange et rouge se confondent sous un mauvais éclairage)."):
+        r += 1
+        ws.cell(row=r, column=1, value=line).font = f_base
+    r += 2
+    ws.cell(row=r, column=1, value="Valeurs de la carte (une ligne par valeur du BOM)").font = f_bold
+    r += 1
+    header(ws, r, ["Valeur", "4 bagues (5 %) : 1", "2", "3", "4", "5 bagues (1 %) : 1", "2", "3", "4", "5", "Références"])
+    for row in C.valeurs_carte(res):
+        r += 1
+        ws.cell(row=r, column=1, value=row["texte"]).font = f_bold
+        for k, nom in enumerate(row["b4"]):
+            swatch(ws.cell(row=r, column=2 + k), nom)
+        for k, nom in enumerate(row["b5"]):
+            swatch(ws.cell(row=r, column=6 + k), nom)
+        ws.cell(row=r, column=11, value=C.compress_refs(row["refs"])).font = f_base
+        ws.row_dimensions[r].height = 20
+    r += 2
+    ws.cell(row=r, column=1, value="Valeurs de remplacement (série E12, 4 bagues, 5 %)").font = f_bold
+    r += 1
+    header(ws, r, ["Références", "Classe", "Valeur", "1", "2", "3", "4", "Plage"])
+    for g in C.remplacements(res):
+        refs = C.compress_refs(g["refs"]) + (f" ({I.TOL.profils_label(g['profs'])})" if g["profs"] else "")
+        plage = g["plage"] + (f" ({g['condition']})" if g["condition"] else "") + " " + g["tag"]
+        lignes = g["liste"] if g["liste"] is not None else [(None, None)]
+        for v, bands in lignes:
+            r += 1
+            ws.cell(row=r, column=1, value=refs).font = f_base
+            c = ws.cell(row=r, column=2, value=g["classe"])
+            c.font = f_bold
+            c.fill = fill_precis if g["classe"] == T_PRECIS else fill_tolerant
+            ws.cell(row=r, column=3, value=C.ohms_txt(v) if v is not None else "toute valeur").font = f_bold
+            for k, nom in enumerate(bands or []):
+                swatch(ws.cell(row=r, column=4 + k), nom)
+            ws.cell(row=r, column=8, value=plage).font = f_base
+    r += 2
+    ws.cell(row=r, column=1, value="Condensateurs : un électrolytique a un sens de pose imposé (+ sérigraphié). Sur un céramique, « 104 » = 100 nF "
+                                   "(10 × 10⁴ pF) [à vérifier] sur la pièce d'Oliv.").font = f_sub
+    widths(ws, [26, 12, 15, 11, 11, 13, 11, 11, 11, 11, 40])
+    ws.freeze_panes = "A4"
+
+
 def build(OUT):
     wb = Workbook()
 
@@ -194,12 +310,12 @@ def build(OUT):
 
     # ================================================================== feuilles projet
     PCOLS = ["ID", "Catégorie", "Article", "Réf. carte", "Rôle", "Qté", "Statut", "Fournisseur", "Prix unitaire (DH)",
-             "Coût (DH)", "Remarques", "Lien"]
+             "Coût (DH)", "Remarques", "Lien", "Classe", "Plage ou valeur imposée", "Bagues (4, 5 %)"]
     proj_total_cells = {}
     proj_rows = {}
     for prof, title in I.PROFILES.items():
         ws = wb.create_sheet(I.SHEET[prof])
-        rows = profile_rows(prof)
+        rows = profile_rows(prof, split=True)
         proj_rows[prof] = rows
         ws["A1"] = title
         ws["A1"].font = f_title
@@ -260,6 +376,13 @@ def build(OUT):
                 c.alignment = wrap if j in (3, 4, 5, 11) else top
                 c.border = border
                 c.fill = fl
+            # classe de tolérance (R et C seulement) : couleur ET texte
+            for j, v in ((13, row["classe"]), (14, row["plage"]), (15, row["bagues"])):
+                c = ws.cell(row=rr, column=j, value=v)
+                c.font = f_bold if j == 13 else f_base
+                c.alignment = wrap
+                c.border = border
+                c.fill = {T_PRECIS: fill_precis, T_TOL: fill_tolerant}.get(row["classe"], fl)
             ws.cell(row=rr, column=1).font = Font(name=F, size=8, color="888888")
             ws.cell(row=rr, column=6).font = f_input
             ws.cell(row=rr, column=8).font = f_link_sheet
@@ -271,9 +394,9 @@ def build(OUT):
                 ws.cell(row=rr, column=12).font = f_link
             if rem and any(w in rem for w in ("NE PAS", "OBLIGATOIRE", "JAMAIS", "ATTENTION", "INTERDIT")):
                 ws.cell(row=rr, column=11).font = f_warn
-        widths(ws, [13, 22, 34, 22, 40, 6, 12, 15, 11, 11, 58, 6])
+        widths(ws, [13, 22, 34, 22, 40, 6, 12, 15, 11, 11, 58, 6, 11, 40, 24])
         ws.freeze_panes = ws.cell(row=hdr + 1, column=4)
-        ws.auto_filter.ref = f"A{hdr}:L{last}"
+        ws.auto_filter.ref = f"A{hdr}:O{last}"
         ws.sheet_view.zoomScale = 90
 
     # ================================================================== feuille Global
@@ -407,6 +530,7 @@ def build(OUT):
         ("Global — tout ce qu'il faut acheter pour les 4 unités, rechange comprise, arrondi aux lots vendus, avec le coût total.", f_base),
         ("msp1, n3pp, ffp5cs 230V, ffp5cs 12V — une feuille par projet : consignes de pose, composants à poser sur la carte et ce qui se branche autour, coût d'une unité.", f_base),
         ("Prix — catalogue unique (fournisseur, prix, lien). Changer un prix ici met tout le classeur à jour.", f_base),
+        ("Code couleurs — lecture des bagues des résistances, bagues de chaque valeur de la carte, valeurs de remplacement (série E12).", f_base),
         ("", None),
         ("Cellules modifiables (texte bleu)", f_bold),
         ("Qté dans les feuilles projet ; Rechange dans Global ; Prix du lot et Taille du lot dans Prix. Le reste est calculé.", f_base),
@@ -415,6 +539,9 @@ def build(OUT):
         ("À acheter — compté dans les totaux. Fond rose = introuvable au Maroc, à mettre dans le colis LCSC combiné avec la commande JLCPCB (COMMANDE.md §2).", f_base),
         ("Option — fond jaune : utile mais pas indispensable (BME280, INA226 supplémentaires, microSD). Total séparé.", f_base),
         ("Déjà possédé — fond vert : TP4056, batterie AGM, régulateur PWM, panneau 12 V. Valeur indicative, hors total.", f_base),
+        ("Résistances et condensateurs (colonnes Classe, Plage, Bagues, à droite des feuilles projet) : PRÉCIS (cellule rouge pâle) = valeur ou rapport imposé ; "
+         "TOLÉRANT (cellule verte pâle) = toute valeur de la plage convient. La classe est aussi écrite en toutes lettres. Source : generator/tolerances.py. "
+         "Le sens de pose d'un condensateur polarisé reste imposé.", f_base),
         ("", None),
         ("Points à retenir avant d'acheter", f_bold),
         ("1. Trois pièces ne se trouvent pas au Maroc : les deux TVS (1.5KE6.8A, 1.5KE18A) → LCSC ; prévoir aussi le PCB (JLCPCB). Les ajouter au même colis.", f_warn),
@@ -445,6 +572,8 @@ def build(OUT):
     for i, (t, _) in enumerate(L, 1):
         if len(t) > 150:
             wl.row_dimensions[i].height = 30
+
+    build_codes_couleurs(wb)
 
     for ws in wb.worksheets:
         ws.page_setup.orientation = "landscape"

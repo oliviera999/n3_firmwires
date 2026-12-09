@@ -1,0 +1,154 @@
+profil;reperes;valeur_posee;classe;plage;condition;tag;bagues_4_5pc;note
+msp1;C1;1000u/16V;TOLÉRANT;470–1000 µF;≥ 16 V, Ø 10 mm max, pas 5 mm;[estimé];;Sens de pose imposé (polarité, + sérigraphié).
+msp1;C2;100u/16V;PRÉCIS;100 µF;ne pas augmenter;[simulé];;"validé le 07/12/2026 : Q7 se ferme sur C2 vide à chaque réveil, 3V3 du DevKit à 3,30 V avec 100 µF contre 2,9 V avec 470 µF [simulé] ; la sérigraphie dit « 470u/16V » sur msp1 : poser 100 µF quand même. Sens de pose imposé (polarité, + sérigraphié)."
+msp1;C3;100n;TOLÉRANT;47 nF–1 µF;≥ 16 V, pas 5 mm;[estimé];;
+msp1;C4;100n;TOLÉRANT;47 nF–1 µF;≥ 16 V, pas 5 mm;[estimé];;
+msp1;C6;100n;TOLÉRANT;100–470 nF;≥ 16 V, pas 5 mm;[estimé];;filtre ADC : 100 nF + 1k → coupure ≈ 1,6 kHz [calculé]
+msp1;C7;100n;TOLÉRANT;100–470 nF;≥ 16 V, pas 5 mm;[estimé];;filtre ADC : 100 nF + 1k → coupure ≈ 1,6 kHz [calculé]
+msp1;C8;100n;TOLÉRANT;100–470 nF;≥ 16 V, pas 5 mm;[estimé];;filtre ADC : 100 nF + 1k → coupure ≈ 1,6 kHz [calculé]
+msp1;C9;100n;TOLÉRANT;100–470 nF;≥ 16 V, pas 5 mm;[estimé];;filtre ADC : 100 nF + 1k → coupure ≈ 1,6 kHz [calculé]
+msp1;C10;100n;TOLÉRANT;100–470 nF;≥ 16 V, pas 5 mm;[estimé];;filtre ADC : 100 nF + 1k → coupure ≈ 1,6 kHz [calculé]
+msp1;C11;10u/25V;TOLÉRANT;10–100 µF;≥ 10 V, Ø 5 mm, pas 2,5 mm;[estimé];;Sens de pose imposé (polarité, + sérigraphié).
+msp1;C12;100u/16V;TOLÉRANT;22–470 µF, ≥ 10 µF imposé;≥ 10 V, Ø 6,3 mm, électrolytique ou tantale;[estimé];;stabilité du LD1117 (≥ 10 µF en sortie). Sens de pose imposé (polarité, + sérigraphié).
+msp1;C13;100n;TOLÉRANT;100–470 nF;≥ 16 V, pas 5 mm;[estimé];;filtre ADC : 100 nF + 1k → coupure ≈ 1,6 kHz [calculé]
+msp1;C14;220u/16V;TOLÉRANT;100–470 µF;≥ 16 V, Ø 8 mm, pas 3,5 mm;[estimé];;écartement des pattes à confirmer sur la pièce réelle [à vérifier]. Sens de pose imposé (polarité, + sérigraphié).
+msp1;R20;220;TOLÉRANT;100–470 Ω;;[estimé];rouge-rouge-marron-or;
+msp1;R21;220;TOLÉRANT;100–470 Ω;;[estimé];rouge-rouge-marron-or;
+msp1;R23;10k;TOLÉRANT;4,7k–10k;;[estimé];marron-noir-orange-or;
+msp1;R24;4.7k;TOLÉRANT;2,2k–4,7k;;[estimé];jaune-violet-rouge-or;
+msp1;R25;4.7k;TOLÉRANT;2,2k–10k;ne pas descendre sous 2,2k;[estimé];jaune-violet-rouge-or;plusieurs modules I2C en parallèle chargent le bus
+msp1;R26;4.7k;TOLÉRANT;2,2k–10k;ne pas descendre sous 2,2k;[estimé];jaune-violet-rouge-or;plusieurs modules I2C en parallèle chargent le bus
+msp1;R34;1k;TOLÉRANT;470 Ω–4,7k;;[estimé];marron-noir-rouge-or;
+msp1;R35;100k;TOLÉRANT;47k–220k;;[estimé];marron-noir-jaune-or;
+msp1;R38;100k;PRÉCIS;100k ±1 % conseillé;;[calculé];marron-noir-jaune-or;rapport du pont VBAT fixé par le firmware [calculé]
+msp1;R39;18k;TOLÉRANT;toute valeur, hors circuit;JP12 en 2-3;[calculé];marron-gris-orange-or;"seul R58 compte quand JP12 est en 2-3 ; si JP12 passe en 1-2, 18k ±1 % devient obligatoire"
+msp1;R43;10k;PRÉCIS;10k;5 % suffit;[à vérifier];marron-noir-orange-or;seuils du firmware [à vérifier côté firmware]
+msp1;R44;10k;PRÉCIS;10k;5 % suffit;[à vérifier];marron-noir-orange-or;seuils du firmware [à vérifier côté firmware]
+msp1;R45;10k;PRÉCIS;10k;5 % suffit;[à vérifier];marron-noir-orange-or;seuils du firmware [à vérifier côté firmware]
+msp1;R46;10k;PRÉCIS;10k;5 % suffit;[à vérifier];marron-noir-orange-or;seuils du firmware [à vérifier côté firmware]
+msp1;R47;10k;TOLÉRANT;4,7k–10k;;[estimé];marron-noir-orange-or;
+msp1;R48;10k;TOLÉRANT;4,7k–47k;;[estimé];marron-noir-orange-or;
+msp1;R49;1k;TOLÉRANT;470 Ω–2,2k;;[estimé];marron-noir-rouge-or;
+msp1;R50;1k;TOLÉRANT;470 Ω–2,2k;;[estimé];marron-noir-rouge-or;
+msp1;R51;1k;TOLÉRANT;470 Ω–2,2k;;[estimé];marron-noir-rouge-or;
+msp1;R52;1k;TOLÉRANT;470 Ω–2,2k;;[estimé];marron-noir-rouge-or;
+msp1;R53;1k;TOLÉRANT;470 Ω–2,2k;;[estimé];marron-noir-rouge-or;
+msp1;R54;1k;TOLÉRANT;470 Ω–2,2k;;[estimé];marron-noir-rouge-or;
+msp1;R57;100k;TOLÉRANT;47k–470k;;[estimé];marron-noir-jaune-or;rôle de Q12 non relu [à vérifier]
+msp1;R58;100k;PRÉCIS;100k ±1 % conseillé;JP12 en 2-3;[calculé];marron-noir-jaune-or;pont VBAT 1S 100k/100k, ratio fixé par le firmware [calculé]
+n3pp;C1;1000u/16V;TOLÉRANT;470–1000 µF;≥ 16 V, Ø 10 mm max, pas 5 mm;[estimé];;Sens de pose imposé (polarité, + sérigraphié).
+n3pp;C3;100n;TOLÉRANT;47 nF–1 µF;≥ 16 V, pas 5 mm;[estimé];;
+n3pp;C4;100n;TOLÉRANT;47 nF–1 µF;≥ 16 V, pas 5 mm;[estimé];;
+n3pp;C6;100n;TOLÉRANT;100–470 nF;≥ 16 V, pas 5 mm;[estimé];;filtre ADC : 100 nF + 1k → coupure ≈ 1,6 kHz [calculé]
+n3pp;C7;100n;TOLÉRANT;100–470 nF;≥ 16 V, pas 5 mm;[estimé];;filtre ADC : 100 nF + 1k → coupure ≈ 1,6 kHz [calculé]
+n3pp;C8;100n;TOLÉRANT;100–470 nF;≥ 16 V, pas 5 mm;[estimé];;filtre ADC : 100 nF + 1k → coupure ≈ 1,6 kHz [calculé]
+n3pp;C9;100n;TOLÉRANT;100–470 nF;≥ 16 V, pas 5 mm;[estimé];;filtre ADC : 100 nF + 1k → coupure ≈ 1,6 kHz [calculé]
+n3pp;C10;100n;TOLÉRANT;100–470 nF;≥ 16 V, pas 5 mm;[estimé];;filtre ADC : 100 nF + 1k → coupure ≈ 1,6 kHz [calculé]
+n3pp;C11;10u/25V;TOLÉRANT;10–100 µF;≥ 10 V, Ø 5 mm, pas 2,5 mm;[estimé];;Sens de pose imposé (polarité, + sérigraphié).
+n3pp;C12;100u/16V;TOLÉRANT;22–470 µF, ≥ 10 µF imposé;≥ 10 V, Ø 6,3 mm, électrolytique ou tantale;[estimé];;stabilité du LD1117 (≥ 10 µF en sortie). Sens de pose imposé (polarité, + sérigraphié).
+n3pp;C13;100n;TOLÉRANT;100–470 nF;≥ 16 V, pas 5 mm;[estimé];;filtre ADC : 100 nF + 1k → coupure ≈ 1,6 kHz [calculé]
+n3pp;C14;220u/16V;TOLÉRANT;100–470 µF;≥ 16 V, Ø 8 mm, pas 3,5 mm;[estimé];;écartement des pattes à confirmer sur la pièce réelle [à vérifier]. Sens de pose imposé (polarité, + sérigraphié).
+n3pp;R1;470;TOLÉRANT;330–560 Ω;jamais ≥ 1k;[estimé];jaune-violet-marron-or;"470 Ω retenu d'après la simulation [simulé] ; à partir de 1k le transistor du module relais ne sature plus [simulé]"
+n3pp;R5;10k;TOLÉRANT;4,7k–22k;;[estimé];marron-noir-orange-or;
+n3pp;R23;10k;TOLÉRANT;4,7k–10k;;[estimé];marron-noir-orange-or;
+n3pp;R25;4.7k;TOLÉRANT;2,2k–10k;ne pas descendre sous 2,2k;[estimé];jaune-violet-rouge-or;plusieurs modules I2C en parallèle chargent le bus
+n3pp;R26;4.7k;TOLÉRANT;2,2k–10k;ne pas descendre sous 2,2k;[estimé];jaune-violet-rouge-or;plusieurs modules I2C en parallèle chargent le bus
+n3pp;R27;10k;PRÉCIS;10k;5 % suffit;[à vérifier];marron-noir-orange-or;seuils du firmware [à vérifier côté firmware]
+n3pp;R34;1k;TOLÉRANT;470 Ω–4,7k;;[estimé];marron-noir-rouge-or;
+n3pp;R35;100k;TOLÉRANT;47k–220k;;[estimé];marron-noir-jaune-or;
+n3pp;R38;100k;PRÉCIS;100k ±1 % conseillé;;[calculé];marron-noir-jaune-or;rapport du pont VBAT fixé par le firmware [calculé]
+n3pp;R39;18k;TOLÉRANT;toute valeur, hors circuit;JP12 en 2-3;[calculé];marron-gris-orange-or;"seul R58 compte quand JP12 est en 2-3 ; si JP12 passe en 1-2, 18k ±1 % devient obligatoire"
+n3pp;R48;10k;TOLÉRANT;4,7k–47k;;[estimé];marron-noir-orange-or;
+n3pp;R49;1k;TOLÉRANT;470 Ω–2,2k;;[estimé];marron-noir-rouge-or;
+n3pp;R50;1k;TOLÉRANT;470 Ω–2,2k;;[estimé];marron-noir-rouge-or;
+n3pp;R51;1k;TOLÉRANT;470 Ω–2,2k;;[estimé];marron-noir-rouge-or;
+n3pp;R52;1k;TOLÉRANT;470 Ω–2,2k;;[estimé];marron-noir-rouge-or;
+n3pp;R53;1k;TOLÉRANT;470 Ω–2,2k;;[estimé];marron-noir-rouge-or;
+n3pp;R54;1k;TOLÉRANT;470 Ω–2,2k;;[estimé];marron-noir-rouge-or;
+n3pp;R57;100k;TOLÉRANT;47k–470k;;[estimé];marron-noir-jaune-or;rôle de Q12 non relu [à vérifier]
+n3pp;R58;100k;PRÉCIS;100k ±1 % conseillé;JP12 en 2-3;[calculé];marron-noir-jaune-or;pont VBAT 1S 100k/100k, ratio fixé par le firmware [calculé]
+ffp_230;C1;1000u/16V;TOLÉRANT;470–1000 µF;≥ 16 V, Ø 10 mm max, pas 5 mm;[estimé];;Sens de pose imposé (polarité, + sérigraphié).
+ffp_230;C2;470u/16V;TOLÉRANT;220–680 µF;≥ 16 V, Ø 8 mm, pas 3,5 mm;[estimé];;écartement des pattes à confirmer sur la pièce réelle [à vérifier]. Sens de pose imposé (polarité, + sérigraphié).
+ffp_230;C3;100n;TOLÉRANT;47 nF–1 µF;≥ 16 V, pas 5 mm;[estimé];;
+ffp_230;C4;100n;TOLÉRANT;47 nF–1 µF;≥ 16 V, pas 5 mm;[estimé];;
+ffp_230;C10;100n;TOLÉRANT;100–470 nF;≥ 16 V, pas 5 mm;[estimé];;filtre ADC : 100 nF + 1k → coupure ≈ 1,6 kHz [calculé]
+ffp_230;C11;10u/25V;TOLÉRANT;10–100 µF;≥ 10 V, Ø 5 mm, pas 2,5 mm;[estimé];;Sens de pose imposé (polarité, + sérigraphié).
+ffp_230;C12;100u/16V;TOLÉRANT;22–470 µF, ≥ 10 µF imposé;≥ 10 V, Ø 6,3 mm, électrolytique ou tantale;[estimé];;stabilité du LD1117 (≥ 10 µF en sortie). Sens de pose imposé (polarité, + sérigraphié).
+ffp_230;C14;220u/16V;TOLÉRANT;100–470 µF;≥ 16 V, Ø 8 mm, pas 3,5 mm;[estimé];;écartement des pattes à confirmer sur la pièce réelle [à vérifier]. Sens de pose imposé (polarité, + sérigraphié).
+ffp_230;R1;470;TOLÉRANT;330–560 Ω;jamais ≥ 1k;[estimé];jaune-violet-marron-or;"470 Ω retenu d'après la simulation [simulé] ; à partir de 1k le transistor du module relais ne sature plus [simulé]"
+ffp_230;R2;470;TOLÉRANT;330–560 Ω;jamais ≥ 1k;[estimé];jaune-violet-marron-or;"470 Ω retenu d'après la simulation [simulé] ; à partir de 1k le transistor du module relais ne sature plus [simulé]"
+ffp_230;R3;470;TOLÉRANT;330–560 Ω;jamais ≥ 1k;[estimé];jaune-violet-marron-or;"470 Ω retenu d'après la simulation [simulé] ; à partir de 1k le transistor du module relais ne sature plus [simulé]"
+ffp_230;R4;470;TOLÉRANT;330–560 Ω;jamais ≥ 1k;[estimé];jaune-violet-marron-or;"470 Ω retenu d'après la simulation [simulé] ; à partir de 1k le transistor du module relais ne sature plus [simulé]"
+ffp_230;R5;10k;TOLÉRANT;4,7k–22k;;[estimé];marron-noir-orange-or;
+ffp_230;R6;10k;TOLÉRANT;4,7k–22k;;[estimé];marron-noir-orange-or;
+ffp_230;R7;10k;TOLÉRANT;4,7k–22k;;[estimé];marron-noir-orange-or;
+ffp_230;R8;10k;TOLÉRANT;4,7k–22k;;[estimé];marron-noir-orange-or;
+ffp_230;R13;1k;TOLÉRANT;470 Ω–2,2k;;[estimé];marron-noir-rouge-or;fixe la luminosité de la LED5
+ffp_230;R14;1k;PRÉCIS;rapport R17-19 / R14-16 entre 1,2 et 2,0;;[calculé];marron-noir-rouge-or;"1k + 2k = 3,33 V pour 5 V [calculé] ; montage vérifié dans generator/generate.py (us_channel) : R14-16 en série sur l'écho, R17-19 vers la masse par JP13-15"
+ffp_230;R15;1k;PRÉCIS;rapport R17-19 / R14-16 entre 1,2 et 2,0;;[calculé];marron-noir-rouge-or;"1k + 2k = 3,33 V pour 5 V [calculé] ; montage vérifié dans generator/generate.py (us_channel) : R14-16 en série sur l'écho, R17-19 vers la masse par JP13-15"
+ffp_230;R16;1k;PRÉCIS;rapport R17-19 / R14-16 entre 1,2 et 2,0;;[calculé];marron-noir-rouge-or;"1k + 2k = 3,33 V pour 5 V [calculé] ; montage vérifié dans generator/generate.py (us_channel) : R14-16 en série sur l'écho, R17-19 vers la masse par JP13-15"
+ffp_230;R17;2k;PRÉCIS;2k (pas 2,2k);;[calculé];rouge-noir-rouge-or;2,2k donnerait ≈ 3,57 V à 5,2 V [calculé]
+ffp_230;R18;2k;PRÉCIS;2k (pas 2,2k);;[calculé];rouge-noir-rouge-or;2,2k donnerait ≈ 3,57 V à 5,2 V [calculé]
+ffp_230;R19;2k;PRÉCIS;2k (pas 2,2k);;[calculé];rouge-noir-rouge-or;2,2k donnerait ≈ 3,57 V à 5,2 V [calculé]
+ffp_230;R20;220;TOLÉRANT;100–470 Ω;;[estimé];rouge-rouge-marron-or;
+ffp_230;R21;220;TOLÉRANT;100–470 Ω;;[estimé];rouge-rouge-marron-or;
+ffp_230;R23;10k;TOLÉRANT;4,7k–10k;;[estimé];marron-noir-orange-or;
+ffp_230;R24;4.7k;TOLÉRANT;2,2k–4,7k;;[estimé];jaune-violet-rouge-or;
+ffp_230;R25;4.7k;TOLÉRANT;2,2k–10k;ne pas descendre sous 2,2k;[estimé];jaune-violet-rouge-or;plusieurs modules I2C en parallèle chargent le bus
+ffp_230;R26;4.7k;TOLÉRANT;2,2k–10k;ne pas descendre sous 2,2k;[estimé];jaune-violet-rouge-or;plusieurs modules I2C en parallèle chargent le bus
+ffp_230;R27;10k;PRÉCIS;10k;5 % suffit;[à vérifier];marron-noir-orange-or;seuils du firmware [à vérifier côté firmware]
+ffp_230;R28;470;TOLÉRANT;330–560 Ω;jamais ≥ 1k;[estimé];jaune-violet-marron-or;"470 Ω retenu d'après la simulation [simulé] ; à partir de 1k le transistor du module relais ne sature plus [simulé]"
+ffp_230;R29;10k;TOLÉRANT;4,7k–22k;;[estimé];marron-noir-orange-or;
+ffp_230;R31;470;TOLÉRANT;330–560 Ω;jamais ≥ 1k;[estimé];jaune-violet-marron-or;"470 Ω retenu d'après la simulation [simulé] ; à partir de 1k le transistor du module relais ne sature plus [simulé]"
+ffp_230;R32;10k;TOLÉRANT;4,7k–22k;;[estimé];marron-noir-orange-or;
+ffp_230;R34;1k;TOLÉRANT;470 Ω–4,7k;;[estimé];marron-noir-rouge-or;
+ffp_230;R35;100k;TOLÉRANT;47k–220k;;[estimé];marron-noir-jaune-or;
+ffp_230;R48;10k;TOLÉRANT;4,7k–47k;;[estimé];marron-noir-orange-or;
+ffp_230;R54;1k;TOLÉRANT;470 Ω–2,2k;;[estimé];marron-noir-rouge-or;
+ffp_230;R57;100k;TOLÉRANT;47k–470k;;[estimé];marron-noir-jaune-or;rôle de Q12 non relu [à vérifier]
+ffp_12v;C1;1000u/16V;TOLÉRANT;470–1000 µF;≥ 16 V, Ø 10 mm max, pas 5 mm;[estimé];;Sens de pose imposé (polarité, + sérigraphié).
+ffp_12v;C2;470u/16V;TOLÉRANT;220–680 µF;≥ 16 V, Ø 8 mm, pas 3,5 mm;[estimé];;écartement des pattes à confirmer sur la pièce réelle [à vérifier]. Sens de pose imposé (polarité, + sérigraphié).
+ffp_12v;C3;100n;TOLÉRANT;47 nF–1 µF;≥ 16 V, pas 5 mm;[estimé];;
+ffp_12v;C4;100n;TOLÉRANT;47 nF–1 µF;≥ 16 V, pas 5 mm;[estimé];;
+ffp_12v;C5;470u/25V;TOLÉRANT;220–1000 µF, ≥ 25 V obligatoire;Ø 10 mm, pas 5 mm;[estimé];;Sens de pose imposé (polarité, + sérigraphié).
+ffp_12v;C10;100n;TOLÉRANT;100–470 nF;≥ 16 V, pas 5 mm;[estimé];;filtre ADC : 100 nF + 1k → coupure ≈ 1,6 kHz [calculé]
+ffp_12v;C11;10u/25V;TOLÉRANT;10–100 µF;≥ 10 V, Ø 5 mm, pas 2,5 mm;[estimé];;Sens de pose imposé (polarité, + sérigraphié).
+ffp_12v;C12;100u/16V;TOLÉRANT;22–470 µF, ≥ 10 µF imposé;≥ 10 V, Ø 6,3 mm, électrolytique ou tantale;[estimé];;stabilité du LD1117 (≥ 10 µF en sortie). Sens de pose imposé (polarité, + sérigraphié).
+ffp_12v;C13;100n;TOLÉRANT;100–470 nF;≥ 16 V, pas 5 mm;[estimé];;filtre ADC : 100 nF + 1k → coupure ≈ 1,6 kHz [calculé]
+ffp_12v;C14;220u/16V;TOLÉRANT;100–470 µF;≥ 16 V, Ø 8 mm, pas 3,5 mm;[estimé];;écartement des pattes à confirmer sur la pièce réelle [à vérifier]. Sens de pose imposé (polarité, + sérigraphié).
+ffp_12v;R1;470;TOLÉRANT;330–560 Ω;jamais ≥ 1k;[estimé];jaune-violet-marron-or;"470 Ω retenu d'après la simulation [simulé] ; à partir de 1k le transistor du module relais ne sature plus [simulé]"
+ffp_12v;R2;470;TOLÉRANT;330–560 Ω;jamais ≥ 1k;[estimé];jaune-violet-marron-or;"470 Ω retenu d'après la simulation [simulé] ; à partir de 1k le transistor du module relais ne sature plus [simulé]"
+ffp_12v;R3;470;TOLÉRANT;330–560 Ω;jamais ≥ 1k;[estimé];jaune-violet-marron-or;"470 Ω retenu d'après la simulation [simulé] ; à partir de 1k le transistor du module relais ne sature plus [simulé]"
+ffp_12v;R4;470;TOLÉRANT;330–560 Ω;jamais ≥ 1k;[estimé];jaune-violet-marron-or;"470 Ω retenu d'après la simulation [simulé] ; à partir de 1k le transistor du module relais ne sature plus [simulé]"
+ffp_12v;R5;10k;TOLÉRANT;4,7k–22k;;[estimé];marron-noir-orange-or;
+ffp_12v;R6;10k;TOLÉRANT;4,7k–22k;;[estimé];marron-noir-orange-or;
+ffp_12v;R7;10k;TOLÉRANT;4,7k–22k;;[estimé];marron-noir-orange-or;
+ffp_12v;R8;10k;TOLÉRANT;4,7k–22k;;[estimé];marron-noir-orange-or;
+ffp_12v;R13;1k;TOLÉRANT;470 Ω–2,2k;;[estimé];marron-noir-rouge-or;fixe la luminosité de la LED5
+ffp_12v;R14;1k;PRÉCIS;rapport R17-19 / R14-16 entre 1,2 et 2,0;;[calculé];marron-noir-rouge-or;"1k + 2k = 3,33 V pour 5 V [calculé] ; montage vérifié dans generator/generate.py (us_channel) : R14-16 en série sur l'écho, R17-19 vers la masse par JP13-15"
+ffp_12v;R15;1k;PRÉCIS;rapport R17-19 / R14-16 entre 1,2 et 2,0;;[calculé];marron-noir-rouge-or;"1k + 2k = 3,33 V pour 5 V [calculé] ; montage vérifié dans generator/generate.py (us_channel) : R14-16 en série sur l'écho, R17-19 vers la masse par JP13-15"
+ffp_12v;R16;1k;PRÉCIS;rapport R17-19 / R14-16 entre 1,2 et 2,0;;[calculé];marron-noir-rouge-or;"1k + 2k = 3,33 V pour 5 V [calculé] ; montage vérifié dans generator/generate.py (us_channel) : R14-16 en série sur l'écho, R17-19 vers la masse par JP13-15"
+ffp_12v;R17;2k;PRÉCIS;2k (pas 2,2k);;[calculé];rouge-noir-rouge-or;2,2k donnerait ≈ 3,57 V à 5,2 V [calculé]
+ffp_12v;R18;2k;PRÉCIS;2k (pas 2,2k);;[calculé];rouge-noir-rouge-or;2,2k donnerait ≈ 3,57 V à 5,2 V [calculé]
+ffp_12v;R19;2k;PRÉCIS;2k (pas 2,2k);;[calculé];rouge-noir-rouge-or;2,2k donnerait ≈ 3,57 V à 5,2 V [calculé]
+ffp_12v;R20;220;TOLÉRANT;100–470 Ω;;[estimé];rouge-rouge-marron-or;
+ffp_12v;R21;220;TOLÉRANT;100–470 Ω;;[estimé];rouge-rouge-marron-or;
+ffp_12v;R23;10k;TOLÉRANT;4,7k–10k;;[estimé];marron-noir-orange-or;
+ffp_12v;R24;4.7k;TOLÉRANT;2,2k–4,7k;;[estimé];jaune-violet-rouge-or;
+ffp_12v;R25;4.7k;TOLÉRANT;2,2k–10k;ne pas descendre sous 2,2k;[estimé];jaune-violet-rouge-or;plusieurs modules I2C en parallèle chargent le bus
+ffp_12v;R26;4.7k;TOLÉRANT;2,2k–10k;ne pas descendre sous 2,2k;[estimé];jaune-violet-rouge-or;plusieurs modules I2C en parallèle chargent le bus
+ffp_12v;R27;10k;PRÉCIS;10k;5 % suffit;[à vérifier];marron-noir-orange-or;seuils du firmware [à vérifier côté firmware]
+ffp_12v;R28;470;TOLÉRANT;330–560 Ω;jamais ≥ 1k;[estimé];jaune-violet-marron-or;"470 Ω retenu d'après la simulation [simulé] ; à partir de 1k le transistor du module relais ne sature plus [simulé]"
+ffp_12v;R29;10k;TOLÉRANT;4,7k–22k;;[estimé];marron-noir-orange-or;
+ffp_12v;R31;470;TOLÉRANT;330–560 Ω;jamais ≥ 1k;[estimé];jaune-violet-marron-or;"470 Ω retenu d'après la simulation [simulé] ; à partir de 1k le transistor du module relais ne sature plus [simulé]"
+ffp_12v;R32;10k;TOLÉRANT;4,7k–22k;;[estimé];marron-noir-orange-or;
+ffp_12v;R34;1k;TOLÉRANT;470 Ω–4,7k;;[estimé];marron-noir-rouge-or;
+ffp_12v;R35;100k;TOLÉRANT;47k–220k;;[estimé];marron-noir-jaune-or;
+ffp_12v;R38;100k;PRÉCIS;100k ±1 % conseillé;;[calculé];marron-noir-jaune-or;rapport du pont VBAT fixé par le firmware [calculé]
+ffp_12v;R39;18k;PRÉCIS;18k ±1 %;jamais plus que 18k;[calculé];marron-gris-orange-or;"14,5 V → ≈ 2,2 V sur l'ADC [calculé] ; 22k sortirait de la zone linéaire de l'ADC [calculé]"
+ffp_12v;R40;100k;TOLÉRANT;47k–220k;;[estimé];marron-noir-jaune-or;
+ffp_12v;R48;10k;TOLÉRANT;4,7k–47k;;[estimé];marron-noir-orange-or;
+ffp_12v;R49;1k;TOLÉRANT;470 Ω–2,2k;;[estimé];marron-noir-rouge-or;
+ffp_12v;R54;1k;TOLÉRANT;470 Ω–2,2k;;[estimé];marron-noir-rouge-or;
+ffp_12v;R57;100k;TOLÉRANT;47k–470k;;[estimé];marron-noir-jaune-or;rôle de Q12 non relu [à vérifier]
+ffp_12v;R58;100k;TOLÉRANT;toute valeur, hors circuit;JP12 en 1-2;[calculé];marron-noir-jaune-or;"seul R39 compte quand JP12 est en 1-2 ; si JP12 passe en 2-3, 100k ±1 % devient obligatoire"

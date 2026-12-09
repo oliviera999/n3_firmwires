@@ -7,6 +7,7 @@ name: Hardware CI (n3-universal)
 #   liste d'achats synchronisée avec la BOM (achats/build_achats.py --check), vues Fritzing
 #   synchronisées avec le PCB et l'inventaire (fritzing/generate_fritzing.py --check).
 #   Guides de soudure : listes par étape et polarités (tools/guide_soudure_visuels.py --check).
+#   Tolérances des R/C (tools/check_tolerances.py) et code des couleurs (tools/couleurs_resistances.py --check).
 # Job 2 (KiCad 10 via PPA, ~15 min) : ERC, DRC avec parité schéma (0 erreur exigée),
 #   champs Sim.* sur les empreintes, capacités JLCPCB 1 oz, régénération des gerbers
 #   (vérifie que l'export passe le DRC bloquant d'export_fab.py).
@@ -59,6 +60,12 @@ jobs:
       - name: Guides de soudure — listes par étape synchronisées avec POP, polarités PCB, images présentes
         working-directory: hardware/n3-universal
         run: python3 tools/guide_soudure_visuels.py --check
+      - name: Tolérances R/C (PRÉCIS / TOLÉRANT) — BOM préfixée, valeurs posées dans leur plage, COMPOSANTS_FFP5CS.csv
+        working-directory: hardware/n3-universal
+        run: python3 tools/check_tolerances.py
+      - name: Code des couleurs des résistances — bagues décodées, colonne Bagues du BOM, documents à jour
+        working-directory: hardware/n3-universal
+        run: python3 tools/couleurs_resistances.py --check
       - name: Banc SPICE — rail capteurs sur la netlist KiCad (rail coupé GPIO13 bas)
         working-directory: hardware/n3-universal
         run: python3 simulation/bench_kicad_netlist.py

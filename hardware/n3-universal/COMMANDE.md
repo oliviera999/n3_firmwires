@@ -146,11 +146,18 @@ Codes LCSC lus sur la page produit le **2026-10-06** (stock à ce jour) :
 | Barrette mâle 2,54 1×40 (JP1-JP22, TP) | 10 | **C2337** | sécable |
 | Barrette femelle 2,54 1×40 (supports A1/A2) | 10 | **C9811** | 2 × 19 (A1, rev 0.2.3) + 2 × 22 par carte ; ou Moussasoft |
 | Cavaliers 2,54 | 100 | **C2689176** | 19 par carte + rechange |
-| Condensateurs 10 µF / 100 µF / 220 µF radiaux (C11, C12, C2, C5, **C14 220 µF**) | 5 + 15 + 5 | — | locaux ou LCSC (Basic) |
+| Condensateurs 10 µF / 100 µF / 220 µF radiaux (C11, C12, C2, C5, **C14 220 µF**) | 5 + 15 + 5 | — | locaux ou LCSC (Basic) ; **C2 = 100 µF PRÉCIS sur msp1**, C5 ≥ 25 V obligatoire, les autres TOLÉRANTS (plages : `BOM.csv`) |
 
 Tout le reste (résistances 1/4 W, 100 nF, LED 5 mm, borniers KF301/KF128 5,08 à 2, 3 et
 4 pôles, jack DC-005, visserie M3, fil, **modules relais actifs à l'état haut**, bloc 5 V) :
 **achat local** (§3). Rev 0.3 : le nylon n'est plus imposé (H1-H4, H6, H7).
+
+**Résistances et condensateurs : valeur imposée ou plage ?** Chaque ligne R / C de `BOM.csv` commence
+par **PRÉCIS** (valeur imposée) ou **TOLÉRANT a–b** (toute valeur de la plage convient) ; mêmes
+indications dans les feuilles de l'Excel d'achats (colonnes Classe, Plage, Bagues) et dans
+`COULEURS_RESISTANCES.md` (lecture des bagues, valeurs de remplacement). À ne pas confondre : pont
+d'écho **1k + 2k (pas 2,2k)**, **10k** (R27, R43-R46), **100k** (R38, R58), **18k ±1 %** (R39). Aucune
+quantité ni référence LCSC ne change : le colis LCSC reste celui du §2.
 
 ## 3. Achats au Maroc (référence) — et ailleurs en Afrique
 

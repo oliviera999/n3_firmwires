@@ -29,12 +29,18 @@ import csv
 import json
 import math
 import re
+import sys
 import unicodedata
 import uuid
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
+# Tolérances des R et C (source unique) et calcul des bagues de couleur des résistances.
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(ROOT / "tools"))
+import tolerances as TOL  # noqa: E402
+from couleurs_resistances import bagues as _bagues, tiret as _tiret  # noqa: E402
 KICAD_DIR = ROOT / "kicad"
 FP_DIR = HERE / "footprints"
 PROJECT = "n3-universal"
@@ -1850,10 +1856,29 @@ def gen_bom():
     for c in COMPONENTS:
         key = (c["value"], c["fp"], c["desc"])
         rows.setdefault(key, []).append(c["ref"])
-    out = [["Refs", "Qte", "Valeur", "Empreinte", "Description", "Source", "LCSC", "Note achat"]]
+    missing = TOL.check_complete(c["ref"] for c in COMPONENTS)
+    if missing:
+        raise SystemExit("ECHEC : résistances / condensateurs sans entrée dans generator/tolerances.py : "
+                         + ", ".join(missing))
+    out = [["Refs", "Qte", "Valeur", "Empreinte", "Description", "Source", "LCSC", "Note achat",
+            "Bagues", "Tolérance / plage"]]
     for (value, fp, desc), refs in sorted(rows.items(), key=lambda kv: kv[1][0]):
         src, lcsc, note = source_of(value, fp)
-        out.append([" ".join(sorted(refs)), str(len(refs)), value, fp, desc, src, lcsc, note])
+        bag, tolcol = "", ""
+        rc = [r for r in refs if TOL.is_rc(r)]
+        if rc:
+            # classe et plage EN TÊTE de la description (lisible même cellule tronquée) ; le texte
+            # d'origine suit la barre verticale. Une ligne regroupant plusieurs repères prend la
+            # variante la plus prudente du premier (toutes ont la même entrée aujourd'hui).
+            ref0 = sorted(rc, key=lambda r: (r[0], int(r[1:])))[0]
+            if any(TOL.TOLERANCES[r] != TOL.TOLERANCES[ref0] for r in rc):
+                raise SystemExit(f"ECHEC : la ligne BOM {' '.join(sorted(refs))} regroupe des repères aux "
+                                 "tolérances différentes (séparer leurs descriptions)")
+            desc = f"{TOL.prefix(ref0)} | {desc}"
+            tolcol = TOL.column(ref0)
+            if ref0.startswith("R"):
+                bag = _tiret(_bagues(TOL.parse_ohms(value), 4))
+        out.append([" ".join(sorted(refs)), str(len(refs)), value, fp, desc, src, lcsc, note, bag, tolcol])
     # Pièces sans empreinte propre (montées sur une empreinte existante) :
     # les supports du DevKit doivent apparaître pour être commandés.
     extra = [
@@ -1898,7 +1923,7 @@ def gen_bom():
          "après montage et test", "Pulvériser hors borniers, supports et cavaliers (masquer)", "Maroc / import", "",
          "Moussasoft Relife 70 (précommande) ou Kontakt Plastik 70"],
     ]
-    out += extra
+    out += [row + ["", ""] for row in extra]
     return out
 
 

@@ -12,7 +12,9 @@ Deux parties :
    `exports/guide-soudure/<profil>/etapes.json` et `etapes.csv` — par étape, références,
    valeurs (valeur posée du profil, pas la BOM brute : C2 = 100 µF sur msp1), quantités,
    polarité (pastille 1 et son net lus dans le .kicad_pcb), hauteur [estimé], pièces à poser
-   avant une voisine plus haute, pièces qui touchent à l'alimentation, modèle 3D utilisé.
+   avant une voisine plus haute, pièces qui touchent à l'alimentation, modèle 3D utilisé, et pour
+   chaque résistance / condensateur : `classe` (PRÉCIS / TOLÉRANT), `plage`, `bagues` (résistances),
+   lues dans generator/tolerances.py.
    `exports/guide-soudure/INDEX.md` : index lisible des images par étape.
 
 2. Rendus (`--render`, KiCad 10 `kicad-cli pcb render`) : une copie du .kicad_pcb par état de
@@ -270,6 +272,20 @@ def ordering(prof):
 
 
 # ------------------------------------------------------------------ métadonnées
+def tolerance_fields(prof, ref):
+    """Classe (PRÉCIS / TOLÉRANT), plage, bagues d'une résistance ou d'un condensateur, pour le
+    profil — lues dans generator/tolerances.py (source unique), jamais saisies ici. Vide pour les
+    autres pièces (les clés sont alors absentes)."""
+    t = inv.tolerance(prof, ref)
+    if not t:
+        return []
+    out = [("classe", t["classe"]), ("plage", t["plage"]), ("plage_condition", t["condition"]),
+           ("plage_tag", t["tag"]), ("plage_note", t["note"])]
+    if ref.startswith("R"):
+        out.append(("bagues", inv.bagues(prof, ref)))
+    return out
+
+
 def build_meta(prof):
     nets = pad_nets()
     before, conflicts = ordering(prof)
@@ -292,7 +308,7 @@ def build_meta(prof):
             ("touche_alimentation", alim),
             ("modele_3d", model_status(ref)),
             ("remarque", STEP_PROPOSEE.get(ref, "")),
-        ]))
+        ] + tolerance_fields(prof, ref)))
     steps = []
     for n, (slug, title) in STEPS.items():
         ps = [p for p in pieces if p["etape"] == n]
@@ -336,14 +352,17 @@ def meta_csv(meta):
     buf = io.StringIO()
     w = csv.writer(buf, delimiter=";", lineterminator="\n")
     w.writerow(["etape", "titre", "ref", "valeur", "empreinte", "polarise", "marque", "touche_alimentation",
-                "hauteur_mm_estimee", "poser_avant", "reprise_genee_par", "modele_3d", "role"])
+                "hauteur_mm_estimee", "poser_avant", "reprise_genee_par", "modele_3d", "role",
+                "classe", "plage", "plage_condition", "plage_tag", "bagues"])
     titles = {s["etape"]: s["titre"] for s in meta["etapes"]}
     for p in sorted(meta["pieces"], key=lambda p: (p["etape"], inv.natkey(p["ref"]))):
         o = p["orientation"] or {}
         w.writerow([p["etape"], titles[p["etape"]], p["ref"], p["valeur"], p["empreinte"],
                     "oui" if p["polarise"] else "non", o.get("marque", ""),
                     "oui" if p["touche_alimentation"] else "non", str(p["hauteur_mm_estimee"]).replace(".", ","),
-                    " ".join(p["poser_avant"]), " ".join(p["reprise_genee_par"]), p["modele_3d"], p["role"]])
+                    " ".join(p["poser_avant"]), " ".join(p["reprise_genee_par"]), p["modele_3d"], p["role"],
+                    p.get("classe", ""), p.get("plage", ""), p.get("plage_condition", ""),
+                    p.get("plage_tag", ""), p.get("bagues", "")])
     return buf.getvalue()
 
 

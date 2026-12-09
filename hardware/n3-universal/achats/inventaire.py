@@ -8,11 +8,16 @@ Source : BOM.csv (carte), consignes de pose README / COMPOSANTS_FFP5CS.csv / ALI
 firmwares msp / n3pp / ffp5cs (PINMAP_UNIVERSAL). Produit, pour chaque profil, la liste des
 articles (id catalogue) avec quantité, références carte, rôle, statut et remarque.
 """
-import csv, math, re
+import csv, math, re, sys
 from collections import OrderedDict, defaultdict
 from pathlib import Path
 
 BOM = Path(__file__).resolve().parent.parent / "BOM.csv"
+# Tolérances des R et C (source unique) et code des couleurs : generator/ et tools/.
+sys.path.insert(0, str(BOM.parent / "generator"))
+sys.path.insert(0, str(BOM.parent / "tools"))
+import tolerances as TOL  # noqa: E402
+import couleurs_resistances as COUL  # noqa: E402
 
 # Repères de la BOM posés sur AUCUN des quatre profils (site S3 et option microSD) :
 # toute autre référence de la BOM doit appartenir à au moins un profil (garde --check).
@@ -62,8 +67,11 @@ for r in list(csv.reader(BOM.open(encoding="utf-8"), delimiter=";"))[1:]:
     refs = r[0].split()
     if not all(re.fullmatch(r"[A-Z]+\d+", x) for x in refs):
         continue
+    # Description : le préfixe « PRÉCIS … | » / « TOLÉRANT … | » (generate.py) n'est pas le rôle
+    # de la pièce ; il est retiré ici (la classe vient de tolerances.py, par profil).
+    desc = r[4].split(" | ", 1)[1] if r[4].startswith(("PRÉCIS", "TOLÉRANT")) and " | " in r[4] else r[4]
     for ref in refs:
-        bom[ref] = dict(value=r[2], fp=r[3], desc=r[4])
+        bom[ref] = dict(value=r[2], fp=r[3], desc=desc)
 
 
 def article_of(ref):
@@ -257,6 +265,28 @@ JUMPERS = {p: len(v) for p, v in JUMPER_STATE.items()}  # cavaliers posés par p
 # 100 µF sur msp, où Q7 se ferme sur C2 vide à chaque réveil (simulation/SIMULATION.md §13 :
 # 3V3 du DevKit à 3,30 V avec 100 µF, 2,9 V avec 470 µF) ; 470 µF sur ffp5cs (rail permanent).
 VALUE_BY_PROFILE = {("msp1", "C2"): "C_100u16"}
+
+
+def posed_value(prof, ref):
+    """Valeur posée de `ref` sur le profil (texte BOM, ou valeur propre au profil : C2 sur msp1)."""
+    aid = VALUE_BY_PROFILE.get((prof, ref))
+    if aid:  # ex. C_100u16 -> 100u/16V
+        m = re.fullmatch(r"C_(\d+)(u|n)(\d+)", aid)
+        return f"{m.group(1)}{m.group(2)}/{m.group(3)}V" if m else aid
+    return bom[ref]["value"]
+
+
+def tolerance(prof, ref):
+    """Entrée de tolérance (generator/tolerances.py) d'une résistance ou d'un condensateur posé,
+    pour le profil ; None pour les autres pièces."""
+    return TOL.lookup(ref, prof) if ref in TOL.TOLERANCES else None
+
+
+def bagues(prof, ref):
+    """Bagues (4, 5 %) d'une résistance posée, sous forme « jaune-violet-marron-or » ; '' sinon."""
+    if not ref.startswith("R") or ref not in TOL.TOLERANCES:
+        return ""
+    return COUL.tiret(COUL.bagues(TOL.parse_ohms(posed_value(prof, ref)), 4))
 
 
 def board_items(prof):
