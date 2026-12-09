@@ -783,7 +783,12 @@
    "reprise_genee_par": [],
    "touche_alimentation": true,
    "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
-   "remarque": ""
+   "remarque": "",
+   "classe": "TOLÉRANT",
+   "plage": "470–1000 µF",
+   "plage_condition": "≥ 16 V, Ø 10 mm max, pas 5 mm",
+   "plage_tag": "[estimé]",
+   "plage_note": "Sens de pose imposé (polarité, + sérigraphié)."
   },
   {
    "ref": "C2",
@@ -806,7 +811,12 @@
    "reprise_genee_par": [],
    "touche_alimentation": false,
    "modele_3d": "bibliothèque KiCad 10.0.8 ; boîtier de 8 mm dessiné (la pièce de 100 µF est souvent plus petite) [à vérifier]",
-   "remarque": ""
+   "remarque": "",
+   "classe": "TOLÉRANT",
+   "plage": "220–680 µF",
+   "plage_condition": "≥ 16 V, Ø 8 mm, pas 3,5 mm",
+   "plage_tag": "[estimé]",
+   "plage_note": "écartement des pattes à confirmer sur la pièce réelle [à vérifier]. Sens de pose imposé (polarité, + sérigraphié)."
   },
   {
    "ref": "C3",
@@ -825,7 +835,12 @@
    "reprise_genee_par": [],
    "touche_alimentation": false,
    "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
-   "remarque": ""
+   "remarque": "",
+   "classe": "TOLÉRANT",
+   "plage": "47 nF–1 µF",
+   "plage_condition": "≥ 16 V, pas 5 mm",
+   "plage_tag": "[estimé]",
+   "plage_note": ""
   },
   {
    "ref": "C4",
@@ -844,7 +859,12 @@
    "reprise_genee_par": [],
    "touche_alimentation": false,
    "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
-   "remarque": ""
+   "remarque": "",
+   "classe": "TOLÉRANT",
+   "plage": "47 nF–1 µF",
+   "plage_condition": "≥ 16 V, pas 5 mm",
+   "plage_tag": "[estimé]",
+   "plage_note": ""
   },
   {
    "ref": "C10",
@@ -863,7 +883,12 @@
    "reprise_genee_par": [],
    "touche_alimentation": false,
    "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
-   "remarque": ""
+   "remarque": "",
+   "classe": "TOLÉRANT",
+   "plage": "100–470 nF",
+   "plage_condition": "≥ 16 V, pas 5 mm",
+   "plage_tag": "[estimé]",
+   "plage_note": "filtre ADC : 100 nF + 1k → coupure ≈ 1,6 kHz [calculé]"
   },
   {
    "ref": "C11",
@@ -886,7 +911,12 @@
    "reprise_genee_par": [],
    "touche_alimentation": true,
    "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
-   "remarque": ""
+   "remarque": "",
+   "classe": "TOLÉRANT",
+   "plage": "10–100 µF",
+   "plage_condition": "≥ 10 V, Ø 5 mm, pas 2,5 mm",
+   "plage_tag": "[estimé]",
+   "plage_note": "Sens de pose imposé (polarité, + sérigraphié)."
   },
   {
    "ref": "C12",
@@ -909,7 +939,12 @@
    "reprise_genee_par": [],
    "touche_alimentation": true,
    "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
-   "remarque": ""
+   "remarque": "",
+   "classe": "TOLÉRANT",
+   "plage": "22–470 µF, ≥ 10 µF imposé",
+   "plage_condition": "≥ 10 V, Ø 6,3 mm, électrolytique ou tantale",
+   "plage_tag": "[estimé]",
+   "plage_note": "stabilité du LD1117 (≥ 10 µF en sortie). Sens de pose imposé (polarité, + sérigraphié)."
   },
   {
    "ref": "C14",
@@ -932,7 +967,12 @@
    "reprise_genee_par": [],
    "touche_alimentation": true,
    "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
-   "remarque": ""
+   "remarque": "",
+   "classe": "TOLÉRANT",
+   "plage": "100–470 µF",
+   "plage_condition": "≥ 16 V, Ø 8 mm, pas 3,5 mm",
+   "plage_tag": "[estimé]",
+   "plage_note": "écartement des pattes à confirmer sur la pièce réelle [à vérifier]. Sens de pose imposé (polarité, + sérigraphié)."
   },
   {
    "ref": "D5",
@@ -2042,7 +2082,13 @@
    ],
    "touche_alimentation": false,
    "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
-   "remarque": ""
+   "remarque": "",
+   "classe": "TOLÉRANT",
+   "plage": "330–560 Ω",
+   "plage_condition": "jamais ≥ 1k",
+   "plage_tag": "[estimé]",
+   "plage_note": "470 Ω retenu d'après la simulation [simulé] ; à partir de 1k le transistor du module relais ne sature plus [simulé]",
+   "bagues": "jaune-violet-marron-or"
   },
   {
    "ref": "R2",
@@ -2067,7 +2113,13 @@
    ],
    "touche_alimentation": false,
    "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
-   "remarque": ""
+   "remarque": "",
+   "classe": "TOLÉRANT",
+   "plage": "330–560 Ω",
+   "plage_condition": "jamais ≥ 1k",
+   "plage_tag": "[estimé]",
+   "plage_note": "470 Ω retenu d'après la simulation [simulé] ; à partir de 1k le transistor du module relais ne sature plus [simulé]",
+   "bagues": "jaune-violet-marron-or"
   },
   {
    "ref": "R3",
@@ -2092,7 +2144,13 @@
    ],
    "touche_alimentation": false,
    "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
-   "remarque": ""
+   "remarque": "",
+   "classe": "TOLÉRANT",
+   "plage": "330–560 Ω",
+   "plage_condition": "jamais ≥ 1k",
+   "plage_tag": "[estimé]",
+   "plage_note": "470 Ω retenu d'après la simulation [simulé] ; à partir de 1k le transistor du module relais ne sature plus [simulé]",
+   "bagues": "jaune-violet-marron-or"
   },
   {
    "ref": "R4",
@@ -2117,7 +2175,13 @@
    ],
    "touche_alimentation": false,
    "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
-   "remarque": ""
+   "remarque": "",
+   "classe": "TOLÉRANT",
+   "plage": "330–560 Ω",
+   "plage_condition": "jamais ≥ 1k",
+   "plage_tag": "[estimé]",
+   "plage_note": "470 Ω retenu d'après la simulation [simulé] ; à partir de 1k le transistor du module relais ne sature plus [simulé]",
+   "bagues": "jaune-violet-marron-or"
   },
   {
    "ref": "R5",
@@ -2140,7 +2204,13 @@
    ],
    "touche_alimentation": false,
    "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
-   "remarque": ""
+   "remarque": "",
+   "classe": "TOLÉRANT",
+   "plage": "4,7k–22k",
+   "plage_condition": "",
+   "plage_tag": "[estimé]",
+   "plage_note": "",
+   "bagues": "marron-noir-orange-or"
   },
   {
    "ref": "R6",
@@ -2165,7 +2235,13 @@
    ],
    "touche_alimentation": false,
    "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
-   "remarque": ""
+   "remarque": "",
+   "classe": "TOLÉRANT",
+   "plage": "4,7k–22k",
+   "plage_condition": "",
+   "plage_tag": "[estimé]",
+   "plage_note": "",
+   "bagues": "marron-noir-orange-or"
   },
   {
    "ref": "R7",
@@ -2190,7 +2266,13 @@
    ],
    "touche_alimentation": false,
    "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
-   "remarque": ""
+   "remarque": "",
+   "classe": "TOLÉRANT",
+   "plage": "4,7k–22k",
+   "plage_condition": "",
+   "plage_tag": "[estimé]",
+   "plage_note": "",
+   "bagues": "marron-noir-orange-or"
   },
   {
    "ref": "R8",
@@ -2215,7 +2297,13 @@
    ],
    "touche_alimentation": false,
    "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
-   "remarque": ""
+   "remarque": "",
+   "classe": "TOLÉRANT",
+   "plage": "4,7k–22k",
+   "plage_condition": "",
+   "plage_tag": "[estimé]",
+   "plage_note": "",
+   "bagues": "marron-noir-orange-or"
   },
   {
    "ref": "R13",
@@ -2240,7 +2328,13 @@
    ],
    "touche_alimentation": false,
    "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
-   "remarque": ""
+   "remarque": "",
+   "classe": "TOLÉRANT",
+   "plage": "470 Ω–2,2k",
+   "plage_condition": "",
+   "plage_tag": "[estimé]",
+   "plage_note": "fixe la luminosité de la LED5",
+   "bagues": "marron-noir-rouge-or"
   },
   {
    "ref": "R14",
@@ -2263,7 +2357,13 @@
    ],
    "touche_alimentation": false,
    "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
-   "remarque": ""
+   "remarque": "",
+   "classe": "PRÉCIS",
+   "plage": "rapport R17-19 / R14-16 entre 1,2 et 2,0",
+   "plage_condition": "",
+   "plage_tag": "[calculé]",
+   "plage_note": "1k + 2k = 3,33 V pour 5 V [calculé] ; montage vérifié dans generator/generate.py (us_channel) : R14-16 en série sur l'écho, R17-19 vers la masse par JP13-15",
+   "bagues": "marron-noir-rouge-or"
   },
   {
    "ref": "R15",
@@ -2288,7 +2388,13 @@
    ],
    "touche_alimentation": false,
    "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
-   "remarque": ""
+   "remarque": "",
+   "classe": "PRÉCIS",
+   "plage": "rapport R17-19 / R14-16 entre 1,2 et 2,0",
+   "plage_condition": "",
+   "plage_tag": "[calculé]",
+   "plage_note": "1k + 2k = 3,33 V pour 5 V [calculé] ; montage vérifié dans generator/generate.py (us_channel) : R14-16 en série sur l'écho, R17-19 vers la masse par JP13-15",
+   "bagues": "marron-noir-rouge-or"
   },
   {
    "ref": "R16",
@@ -2313,7 +2419,13 @@
    ],
    "touche_alimentation": false,
    "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
-   "remarque": ""
+   "remarque": "",
+   "classe": "PRÉCIS",
+   "plage": "rapport R17-19 / R14-16 entre 1,2 et 2,0",
+   "plage_condition": "",
+   "plage_tag": "[calculé]",
+   "plage_note": "1k + 2k = 3,33 V pour 5 V [calculé] ; montage vérifié dans generator/generate.py (us_channel) : R14-16 en série sur l'écho, R17-19 vers la masse par JP13-15",
+   "bagues": "marron-noir-rouge-or"
   },
   {
    "ref": "R17",
@@ -2336,7 +2448,13 @@
    ],
    "touche_alimentation": false,
    "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
-   "remarque": ""
+   "remarque": "",
+   "classe": "PRÉCIS",
+   "plage": "2k (pas 2,2k)",
+   "plage_condition": "",
+   "plage_tag": "[calculé]",
+   "plage_note": "2,2k donnerait ≈ 3,57 V à 5,2 V [calculé]",
+   "bagues": "rouge-noir-rouge-or"
   },
   {
    "ref": "R18",
@@ -2361,7 +2479,13 @@
    ],
    "touche_alimentation": false,
    "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
-   "remarque": ""
+   "remarque": "",
+   "classe": "PRÉCIS",
+   "plage": "2k (pas 2,2k)",
+   "plage_condition": "",
+   "plage_tag": "[calculé]",
+   "plage_note": "2,2k donnerait ≈ 3,57 V à 5,2 V [calculé]",
+   "bagues": "rouge-noir-rouge-or"
   },
   {
    "ref": "R19",
@@ -2386,7 +2510,13 @@
    ],
    "touche_alimentation": false,
    "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
-   "remarque": ""
+   "remarque": "",
+   "classe": "PRÉCIS",
+   "plage": "2k (pas 2,2k)",
+   "plage_condition": "",
+   "plage_tag": "[calculé]",
+   "plage_note": "2,2k donnerait ≈ 3,57 V à 5,2 V [calculé]",
+   "bagues": "rouge-noir-rouge-or"
   },
   {
    "ref": "R20",
@@ -2409,7 +2539,13 @@
    ],
    "touche_alimentation": false,
    "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
-   "remarque": ""
+   "remarque": "",
+   "classe": "TOLÉRANT",
+   "plage": "100–470 Ω",
+   "plage_condition": "",
+   "plage_tag": "[estimé]",
+   "plage_note": "",
+   "bagues": "rouge-rouge-marron-or"
   },
   {
    "ref": "R21",
@@ -2434,7 +2570,13 @@
    ],
    "touche_alimentation": false,
    "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
-   "remarque": ""
+   "remarque": "",
+   "classe": "TOLÉRANT",
+   "plage": "100–470 Ω",
+   "plage_condition": "",
+   "plage_tag": "[estimé]",
+   "plage_note": "",
+   "bagues": "rouge-rouge-marron-or"
   },
   {
    "ref": "R23",
@@ -2457,7 +2599,13 @@
    ],
    "touche_alimentation": false,
    "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
-   "remarque": ""
+   "remarque": "",
+   "classe": "TOLÉRANT",
+   "plage": "4,7k–10k",
+   "plage_condition": "",
+   "plage_tag": "[estimé]",
+   "plage_note": "",
+   "bagues": "marron-noir-orange-or"
   },
   {
    "ref": "R24",
@@ -2482,7 +2630,13 @@
    ],
    "touche_alimentation": false,
    "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
-   "remarque": ""
+   "remarque": "",
+   "classe": "TOLÉRANT",
+   "plage": "2,2k–4,7k",
+   "plage_condition": "",
+   "plage_tag": "[estimé]",
+   "plage_note": "",
+   "bagues": "jaune-violet-rouge-or"
   },
   {
    "ref": "R25",
@@ -2507,7 +2661,13 @@
    ],
    "touche_alimentation": false,
    "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
-   "remarque": ""
+   "remarque": "",
+   "classe": "TOLÉRANT",
+   "plage": "2,2k–10k",
+   "plage_condition": "ne pas descendre sous 2,2k",
+   "plage_tag": "[estimé]",
+   "plage_note": "plusieurs modules I2C en parallèle chargent le bus",
+   "bagues": "jaune-violet-rouge-or"
   },
   {
    "ref": "R26",
@@ -2530,7 +2690,13 @@
    ],
    "touche_alimentation": false,
    "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
-   "remarque": ""
+   "remarque": "",
+   "classe": "TOLÉRANT",
+   "plage": "2,2k–10k",
+   "plage_condition": "ne pas descendre sous 2,2k",
+   "plage_tag": "[estimé]",
+   "plage_note": "plusieurs modules I2C en parallèle chargent le bus",
+   "bagues": "jaune-violet-rouge-or"
   },
   {
    "ref": "R27",
@@ -2555,7 +2721,13 @@
    ],
    "touche_alimentation": false,
    "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
-   "remarque": ""
+   "remarque": "",
+   "classe": "PRÉCIS",
+   "plage": "10k",
+   "plage_condition": "5 % suffit",
+   "plage_tag": "[à vérifier]",
+   "plage_note": "seuils du firmware [à vérifier côté firmware]",
+   "bagues": "marron-noir-orange-or"
   },
   {
    "ref": "R28",
@@ -2580,7 +2752,13 @@
    ],
    "touche_alimentation": false,
    "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
-   "remarque": ""
+   "remarque": "",
+   "classe": "TOLÉRANT",
+   "plage": "330–560 Ω",
+   "plage_condition": "jamais ≥ 1k",
+   "plage_tag": "[estimé]",
+   "plage_note": "470 Ω retenu d'après la simulation [simulé] ; à partir de 1k le transistor du module relais ne sature plus [simulé]",
+   "bagues": "jaune-violet-marron-or"
   },
   {
    "ref": "R29",
@@ -2605,7 +2783,13 @@
    ],
    "touche_alimentation": false,
    "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
-   "remarque": ""
+   "remarque": "",
+   "classe": "TOLÉRANT",
+   "plage": "4,7k–22k",
+   "plage_condition": "",
+   "plage_tag": "[estimé]",
+   "plage_note": "",
+   "bagues": "marron-noir-orange-or"
   },
   {
    "ref": "R31",
@@ -2630,7 +2814,13 @@
    ],
    "touche_alimentation": false,
    "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
-   "remarque": ""
+   "remarque": "",
+   "classe": "TOLÉRANT",
+   "plage": "330–560 Ω",
+   "plage_condition": "jamais ≥ 1k",
+   "plage_tag": "[estimé]",
+   "plage_note": "470 Ω retenu d'après la simulation [simulé] ; à partir de 1k le transistor du module relais ne sature plus [simulé]",
+   "bagues": "jaune-violet-marron-or"
   },
   {
    "ref": "R32",
@@ -2655,7 +2845,13 @@
    ],
    "touche_alimentation": false,
    "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
-   "remarque": ""
+   "remarque": "",
+   "classe": "TOLÉRANT",
+   "plage": "4,7k–22k",
+   "plage_condition": "",
+   "plage_tag": "[estimé]",
+   "plage_note": "",
+   "bagues": "marron-noir-orange-or"
   },
   {
    "ref": "R34",
@@ -2680,7 +2876,13 @@
    ],
    "touche_alimentation": true,
    "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
-   "remarque": ""
+   "remarque": "",
+   "classe": "TOLÉRANT",
+   "plage": "470 Ω–4,7k",
+   "plage_condition": "",
+   "plage_tag": "[estimé]",
+   "plage_note": "",
+   "bagues": "marron-noir-rouge-or"
   },
   {
    "ref": "R35",
@@ -2709,7 +2911,13 @@
    ],
    "touche_alimentation": true,
    "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
-   "remarque": ""
+   "remarque": "",
+   "classe": "TOLÉRANT",
+   "plage": "47k–220k",
+   "plage_condition": "",
+   "plage_tag": "[estimé]",
+   "plage_note": "",
+   "bagues": "marron-noir-jaune-or"
   },
   {
    "ref": "R48",
@@ -2736,7 +2944,13 @@
    ],
    "touche_alimentation": true,
    "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
-   "remarque": ""
+   "remarque": "",
+   "classe": "TOLÉRANT",
+   "plage": "4,7k–47k",
+   "plage_condition": "",
+   "plage_tag": "[estimé]",
+   "plage_note": "",
+   "bagues": "marron-noir-orange-or"
   },
   {
    "ref": "R54",
@@ -2763,7 +2977,13 @@
    ],
    "touche_alimentation": false,
    "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
-   "remarque": ""
+   "remarque": "",
+   "classe": "TOLÉRANT",
+   "plage": "470 Ω–2,2k",
+   "plage_condition": "",
+   "plage_tag": "[estimé]",
+   "plage_note": "",
+   "bagues": "marron-noir-rouge-or"
   },
   {
    "ref": "R57",
@@ -2788,7 +3008,13 @@
    ],
    "touche_alimentation": true,
    "modele_3d": "bibliothèque KiCad 10.0.8 (.step)",
-   "remarque": ""
+   "remarque": "",
+   "classe": "TOLÉRANT",
+   "plage": "47k–470k",
+   "plage_condition": "",
+   "plage_tag": "[estimé]",
+   "plage_note": "rôle de Q12 non relu [à vérifier]",
+   "bagues": "marron-noir-jaune-or"
   },
   {
    "ref": "TP1",
