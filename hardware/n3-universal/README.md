@@ -99,7 +99,7 @@ n'est pas modifié. Mode d'emploi, câblage par profil et essai sur table :
 Écarts par rapport au cahier des charges du chantier (`PROMPT_REV_0.3.md`), tous arbitrés ou
 signalés : hauteur 91 mm au lieu de 85-90 (sérigraphie des borniers) ; six borniers 3 points au
 lieu d'un bornier 8 points (choix B du 2026-11-19) ; JP10 sans ON ; C14 ajouté ; H5 supprimé et
-H2 déplacé au coin haut droit ; C2 = 100 µF proposé sur msp (à confirmer).
+H2 déplacé au coin haut droit ; C2 = 100 µF proposé sur msp (à confirmer → validé le 07/12/2026 : **PRÉCIS 100 µF** sur msp1, voir « Tolérances » ci-dessous).
 
 **Routage 0.3** : parti du **cuivre validé de la 0.2.3** (`route_universal.py --seed`) : 2 368
 éléments repris, 362 retirés avec les nets disparus, 22 hors du nouveau contour, 62 en conflit
@@ -118,6 +118,41 @@ morts retirés, 14 vias de couture. Bilan : 2 244 segments, 151 vias, 12,7 m de 
 
 Non fait par le dépôt, à faire avant de payer : JLCDFM sur le zip 0.3.0, essai sur table d'un
 module relais, devis PCB Maroc (`COMMANDE.md` §0 et §4).
+
+### Tolérances des résistances et condensateurs, bagues de couleur (2026-12-09)
+
+Pour acheter ou poser une résistance ou un condensateur sans hésiter, chacune des **59 lignes R / C**
+de `BOM.csv` dit d'un coup d'œil si la valeur est imposée ou si une plage convient. **Aucune valeur,
+empreinte, quantité, référence LCSC, aucun schéma ni PCB ne change** ; `bom-jlcpcb.csv` et
+`exports/pcba/` sont identiques octet pour octet.
+
+- **PRÉCIS** : la valeur (ou le rapport entre deux résistances) est imposée par le firmware, la
+  sécurité ou le comportement mesuré. **TOLÉRANT a–b** : n'importe quelle valeur de la plage convient
+  (tension minimale et taille ajoutées en condition). Les plages sont **[estimé]es** sauf mention.
+- La classe et la plage sont **en tête de la description** (`PRÉCIS 18k ±1 % | Bas du pont VBAT…`),
+  la colonne `Tolérance / plage` (dernière de `BOM.csv`) donne le détail et les notes, la colonne
+  `Bagues` les 4 bagues (5 %) des résistances. Une pièce qui diffère selon le profil porte les deux
+  variantes (C2 : **PRÉCIS 100 µF sur msp1**, ne pas augmenter [simulé] — la sérigraphie dit
+  « 470u/16V » —, **TOLÉRANT 220–680 µF** sur ffp5cs ; R39 / R58 : hors circuit selon la position
+  de JP12, donc TOLÉRANT sur le profil où elles ne servent pas).
+- **Valeur imposée** (à ne pas confondre) : R14-R16 / R17-R19 (pont d'écho 1k + **2k, pas 2,2k** :
+  rapport entre 1,2 et 2,0), R27 et R43-R46 (**10k**, seuils du firmware [à vérifier]), R38 et R58
+  (**100k**, 1 % conseillé), R39 (**18k ±1 %**, jamais plus), C2 sur msp1. Le sens de pose d'un
+  condensateur polarisé reste imposé : ce n'est pas une plage.
+- **Source unique** : `generator/tolerances.py` (classe, plage, condition, tag, note, variantes par
+  profil) ; elle alimente `BOM.csv`, l'Excel d'achats (colonnes `Classe` rouge pâle / verte pâle **et**
+  texte, `Plage`, `Bagues`, par profil), `exports/guide-soudure/<profil>/etapes.json` et `etapes.csv`
+  (`classe`, `plage`, `bagues`), `COMPOSANTS_FFP5CS.csv` (lignes « Tolérance R/C ») et
+  `achats/tolerances_par_profil.csv` (photographie versionnée).
+- **Bagues de couleur** : [`COULEURS_RESISTANCES.md`](COULEURS_RESISTANCES.md) (tableau de lecture, mode
+  d'emploi, bagues 4 et 5 pour chaque valeur de la carte, valeurs de remplacement de la série E12),
+  planche A4 imprimable `exports/couleurs-resistances.svg` (vraies couleurs **et** noms en toutes
+  lettres), feuille « Code couleurs » de l'Excel. Les bagues sont calculées par
+  `tools/couleurs_resistances.py`, jamais saisies. Mesurer au multimètre avant de souder.
+- **Gardes (CI matérielle)** : `tools/check_tolerances.py` (59 lignes préfixées, valeurs posées dans leur
+  plage, chiffres des notes refaits) ; `tools/couleurs_resistances.py --check` (décodage des bagues,
+  colonne `Bagues`, documents à jour) ; `achats/build_achats.py --check` (compare aussi
+  `tolerances_par_profil.csv`) ; `tools/guide_soudure_visuels.py --check`.
 
 ## Rev 0.2.3 — site A1 en DevKitC 38 broches (2026-10-31) : carte reroutée
 
@@ -387,7 +422,13 @@ les fentes, textes serrés), sans effet électrique. Détail et tableau : audit 
 - `pinmap_universel_propose.json` — affectations proposées, consommables par un
   futur générateur et par les sections `PINMAP_UNIVERSAL` des trois firmwares.
 - `COMPOSANTS_FFP5CS.csv` — tableau annoté du **rôle ffp5cs** (connecteurs,
-  GPIO WROOM/S3, constantes `Pins::`, clés serveur, pose / DNP).
+  GPIO WROOM/S3, constantes `Pins::`, clés serveur, pose / DNP ; en fin de fichier, une ligne
+  « Tolérance R/C » par résistance / condensateur posé : classe et plage, tenues par
+  `tools/check_tolerances.py --write`).
+- `generator/tolerances.py` — **tolérances des R et C** (PRÉCIS / TOLÉRANT, plage, tag, variantes
+  par profil), source unique de la colonne `Tolérance / plage` de `BOM.csv`, de l'Excel d'achats et
+  des guides de soudure. `COULEURS_RESISTANCES.md` et `exports/couleurs-resistances.svg` : code des
+  couleurs (`tools/couleurs_resistances.py`).
 - `MODULES_RELAIS.md` — **rev 0.3** : quel module relais acheter, câblage par profil, cavalier
   JP22, sécurité 230 V, fiche d'essai sur table à faire avant de payer.
 - `achats/` — **liste d'achats des 4 projets** (msp1, n3pp, ffp5cs 230 V, ffp5cs 12 V) :
@@ -417,6 +458,8 @@ schéma, PCB (reroutage si le cuivre change), `BOM.csv`, `kicad/n3u_sim.lib`, ch
 gerbers/exports, `achats/` (inventaire, prix, classeur), `fritzing/` (vues de câblage), `COMMANDE.md` (colis LCSC),
 `COMPOSANTS_FFP5CS.csv`, `ALIMENTATION.md`, `simulation/`, `pinmap_universel_propose.json` et
 les sections `PINMAP_UNIVERSAL` des firmwares ; puis les gardes (`tools/`, `achats --check`, `fritzing --check`).
+Une résistance ou un condensateur ajouté, retiré ou changé de valeur exige aussi son entrée dans
+`generator/tolerances.py` (le générateur refuse de continuer sans elle).
 
 ### Connaître le rôle d'un composant depuis KiCad
 

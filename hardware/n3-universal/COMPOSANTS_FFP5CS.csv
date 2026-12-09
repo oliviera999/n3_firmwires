@@ -51,3 +51,49 @@ Inutilisé msp/n3pp;J33;Bornier 3 pts;ADC_C — LDR msp / sonde sol n3pp;1=3V3_S
 Inutilisé msp/n3pp;J34;Bornier 3 pts;ADC_D — LDR msp / sonde sol n3pp;1=3V3_SW 2=SIG 3=GND;ADC_D;35;5;—;—;Ne pas poser;R46 10k* (DNP);
 Mécanique;H1;Trou M3;Fixation carte (rev 0.3 : plus de vis nylon imposée);—;—;—;—;—;—;Oui;—;Plus de 230 V sur la carte.
 Mécanique;H2 H3 H4 H6 H7;Trous M3;Fixation carte;—;—;—;—;—;—;Oui;—;
+Tolérance R/C;C1;1000u/16V;Réservoir rail 5V;;;;;;;ffp5cs 230 V et 12 V;;TOLÉRANT 470–1000 µF (≥ 16 V, Ø 10 mm max, pas 5 mm) [estimé] — Sens de pose imposé (polarité, + sérigraphié).
+Tolérance R/C;C2;470u/16V;Réservoir du rail 5 V commuté LDO_IN côté servos;;;;;;;ffp5cs 230 V et 12 V;;TOLÉRANT 220–680 µF (≥ 16 V, Ø 8 mm, pas 3,5 mm) [estimé] — écartement des pattes à confirmer sur la pièce réelle [à vérifier]. Sens de pose imposé (polarité, + sérigraphié).
+Tolérance R/C;C3;100n;Découplage 3V3 capteurs;;;;;;;ffp5cs 230 V et 12 V;;TOLÉRANT 47 nF–1 µF (≥ 16 V, pas 5 mm) [estimé]
+Tolérance R/C;C4;100n;Découplage 3V3 I2C;;;;;;;ffp5cs 230 V et 12 V;;TOLÉRANT 47 nF–1 µF (≥ 16 V, pas 5 mm) [estimé]
+Tolérance R/C;C5;470u/25V;Réservoir bus 12V protégé;;;;;;;ffp5cs ffp5cs 12 V seulement;;TOLÉRANT 220–1000 µF, ≥ 25 V obligatoire (Ø 10 mm, pas 5 mm) [estimé] — Sens de pose imposé (polarité, + sérigraphié).
+Tolérance R/C;C10;100n;Filtre ADC_E;;;;;;;ffp5cs 230 V et 12 V;;TOLÉRANT 100–470 nF (≥ 16 V, pas 5 mm) [estimé] — filtre ADC : 100 nF + 1k → coupure ≈ 1,6 kHz [calculé]
+Tolérance R/C;C11;10u/25V;Entrée LDO;;;;;;;ffp5cs 230 V et 12 V;;TOLÉRANT 10–100 µF (≥ 10 V, Ø 5 mm, pas 2,5 mm) [estimé] — Sens de pose imposé (polarité, + sérigraphié).
+Tolérance R/C;C12;100u/16V;Sortie LDO;;;;;;;ffp5cs 230 V et 12 V;;TOLÉRANT 22–470 µF, ≥ 10 µF imposé (≥ 10 V, Ø 6,3 mm, électrolytique ou tantale) [estimé] — stabilité du LD1117 (≥ 10 µF en sortie). Sens de pose imposé (polarité, + sérigraphié).
+Tolérance R/C;C13;100n;Filtre ADC_VBAT;;;;;;;ffp5cs ffp5cs 12 V seulement;;TOLÉRANT 100–470 nF (≥ 16 V, pas 5 mm) [estimé] — filtre ADC : 100 nF + 1k → coupure ≈ 1,6 kHz [calculé]
+Tolérance R/C;C14;220u/16V;Réservoir de VIN_5V derrière D5;;;;;;;ffp5cs 230 V et 12 V;;TOLÉRANT 100–470 µF (≥ 16 V, Ø 8 mm, pas 3,5 mm) [estimé] — écartement des pattes à confirmer sur la pièce réelle [à vérifier]. Sens de pose imposé (polarité, + sérigraphié).
+Tolérance R/C;R1;470;Série commande K1;;;;;;;ffp5cs 230 V et 12 V;;"TOLÉRANT 330–560 Ω (jamais ≥ 1k) [estimé] — 470 Ω retenu d'après la simulation [simulé] ; à partir de 1k le transistor du module relais ne sature plus [simulé]"
+Tolérance R/C;R2;470;Série commande K2;;;;;;;ffp5cs 230 V et 12 V;;"TOLÉRANT 330–560 Ω (jamais ≥ 1k) [estimé] — 470 Ω retenu d'après la simulation [simulé] ; à partir de 1k le transistor du module relais ne sature plus [simulé]"
+Tolérance R/C;R3;470;Série commande K3;;;;;;;ffp5cs 230 V et 12 V;;"TOLÉRANT 330–560 Ω (jamais ≥ 1k) [estimé] — 470 Ω retenu d'après la simulation [simulé] ; à partir de 1k le transistor du module relais ne sature plus [simulé]"
+Tolérance R/C;R4;470;Série commande K4;;;;;;;ffp5cs 230 V et 12 V;;"TOLÉRANT 330–560 Ω (jamais ≥ 1k) [estimé] — 470 Ω retenu d'après la simulation [simulé] ; à partir de 1k le transistor du module relais ne sature plus [simulé]"
+Tolérance R/C;R5;10k;Rappel à la masse de la commande K1;;;;;;;ffp5cs 230 V et 12 V;;TOLÉRANT 4,7k–22k [estimé]
+Tolérance R/C;R6;10k;Rappel à la masse de la commande K2;;;;;;;ffp5cs 230 V et 12 V;;TOLÉRANT 4,7k–22k [estimé]
+Tolérance R/C;R7;10k;Rappel à la masse de la commande K3;;;;;;;ffp5cs 230 V et 12 V;;TOLÉRANT 4,7k–22k [estimé]
+Tolérance R/C;R8;10k;Rappel à la masse de la commande K4;;;;;;;ffp5cs 230 V et 12 V;;TOLÉRANT 4,7k–22k [estimé]
+Tolérance R/C;R13;1k;Résistance LED présence 5V;;;;;;;ffp5cs 230 V et 12 V;;TOLÉRANT 470 Ω–2,2k [estimé] — fixe la luminosité de la LED5
+Tolérance R/C;R14;1k;Série écho HC-SR04 AQUA;;;;;;;ffp5cs 230 V et 12 V;;"PRÉCIS rapport R17-19 / R14-16 entre 1,2 et 2,0 [calculé] — 1k + 2k = 3,33 V pour 5 V [calculé] ; montage vérifié dans generator/generate.py (us_channel) : R14-16 en série sur l'écho, R17-19 vers la masse par JP13-15"
+Tolérance R/C;R15;1k;Série écho HC-SR04 TANK;;;;;;;ffp5cs 230 V et 12 V;;"PRÉCIS rapport R17-19 / R14-16 entre 1,2 et 2,0 [calculé] — 1k + 2k = 3,33 V pour 5 V [calculé] ; montage vérifié dans generator/generate.py (us_channel) : R14-16 en série sur l'écho, R17-19 vers la masse par JP13-15"
+Tolérance R/C;R16;1k;Série écho HC-SR04 POTA;;;;;;;ffp5cs 230 V et 12 V;;"PRÉCIS rapport R17-19 / R14-16 entre 1,2 et 2,0 [calculé] — 1k + 2k = 3,33 V pour 5 V [calculé] ; montage vérifié dans generator/generate.py (us_channel) : R14-16 en série sur l'écho, R17-19 vers la masse par JP13-15"
+Tolérance R/C;R17;2k;Pont diviseur écho AQUA;;;;;;;ffp5cs 230 V et 12 V;;PRÉCIS 2k (pas 2,2k) [calculé] — 2,2k donnerait ≈ 3,57 V à 5,2 V [calculé]
+Tolérance R/C;R18;2k;Pont diviseur écho TANK;;;;;;;ffp5cs 230 V et 12 V;;PRÉCIS 2k (pas 2,2k) [calculé] — 2,2k donnerait ≈ 3,57 V à 5,2 V [calculé]
+Tolérance R/C;R19;2k;Pont diviseur écho POTA;;;;;;;ffp5cs 230 V et 12 V;;PRÉCIS 2k (pas 2,2k) [calculé] — 2,2k donnerait ≈ 3,57 V à 5,2 V [calculé]
+Tolérance R/C;R20;220;Série signal servo gros;;;;;;;ffp5cs 230 V et 12 V;;TOLÉRANT 100–470 Ω [estimé]
+Tolérance R/C;R21;220;Série signal servo petits;;;;;;;ffp5cs 230 V et 12 V;;TOLÉRANT 100–470 Ω [estimé]
+Tolérance R/C;R23;10k;Pull-up data DHT11;;;;;;;ffp5cs 230 V et 12 V;;TOLÉRANT 4,7k–10k [estimé]
+Tolérance R/C;R24;4.7k;Pull-up bus 1-Wire DS18B20;;;;;;;ffp5cs 230 V et 12 V;;TOLÉRANT 2,2k–4,7k [estimé]
+Tolérance R/C;R25;4.7k;Pull-up I2C SDA;;;;;;;ffp5cs 230 V et 12 V;;TOLÉRANT 2,2k–10k (ne pas descendre sous 2,2k) [estimé] — plusieurs modules I2C en parallèle chargent le bus
+Tolérance R/C;R26;4.7k;Pull-up I2C SCL;;;;;;;ffp5cs 230 V et 12 V;;TOLÉRANT 2,2k–10k (ne pas descendre sous 2,2k) [estimé] — plusieurs modules I2C en parallèle chargent le bus
+Tolérance R/C;R27;10k;Bas de pont LDR sur ADC_E;;;;;;;ffp5cs 230 V et 12 V;;PRÉCIS 10k (5 % suffit) [à vérifier] — seuils du firmware [à vérifier côté firmware]
+Tolérance R/C;R28;470;Série commande K5;;;;;;;ffp5cs 230 V et 12 V;;"TOLÉRANT 330–560 Ω (jamais ≥ 1k) [estimé] — 470 Ω retenu d'après la simulation [simulé] ; à partir de 1k le transistor du module relais ne sature plus [simulé]"
+Tolérance R/C;R29;10k;Rappel à la masse de la commande K5;;;;;;;ffp5cs 230 V et 12 V;;TOLÉRANT 4,7k–22k [estimé]
+Tolérance R/C;R31;470;Série commande K6;;;;;;;ffp5cs 230 V et 12 V;;"TOLÉRANT 330–560 Ω (jamais ≥ 1k) [estimé] — 470 Ω retenu d'après la simulation [simulé] ; à partir de 1k le transistor du module relais ne sature plus [simulé]"
+Tolérance R/C;R32;10k;Rappel à la masse de la commande K6;;;;;;;ffp5cs 230 V et 12 V;;TOLÉRANT 4,7k–22k [estimé]
+Tolérance R/C;R34;1k;Base commande gate;;;;;;;ffp5cs 230 V et 12 V;;TOLÉRANT 470 Ω–4,7k [estimé]
+Tolérance R/C;R35;100k;Pull-up grille P-MOSFET vers +5V;;;;;;;ffp5cs 230 V et 12 V;;TOLÉRANT 47k–220k [estimé]
+Tolérance R/C;R38;100k;Haut du pont VBAT;;;;;;;ffp5cs ffp5cs 12 V seulement;;PRÉCIS 100k ±1 % conseillé [calculé] — rapport du pont VBAT fixé par le firmware [calculé]
+Tolérance R/C;R39;18k;Bas du pont VBAT profil bus 12V : 100k/18k;;;;;;;ffp5cs ffp5cs 12 V seulement;;"PRÉCIS 18k ±1 % (jamais plus que 18k) [calculé] — 14,5 V → ≈ 2,2 V sur l'ADC [calculé] ; 22k sortirait de la zone linéaire de l'ADC [calculé]"
+Tolérance R/C;R40;100k;Grille anti-inversion vers GND;;;;;;;ffp5cs ffp5cs 12 V seulement;;TOLÉRANT 47k–220k [estimé]
+Tolérance R/C;R48;10k;Pull-down base Q8;;;;;;;ffp5cs 230 V et 12 V;;TOLÉRANT 4,7k–47k [estimé]
+Tolérance R/C;R49;1k;Série ADC_VBAT;;;;;;;ffp5cs ffp5cs 12 V seulement;;TOLÉRANT 470 Ω–2,2k [estimé]
+Tolérance R/C;R54;1k;Série ADC_E;;;;;;;ffp5cs 230 V et 12 V;;TOLÉRANT 470 Ω–2,2k [estimé]
+Tolérance R/C;R57;100k;Grille de Q12 vers GND;;;;;;;ffp5cs 230 V et 12 V;;TOLÉRANT 47k–470k [estimé] — rôle de Q12 non relu [à vérifier]
+Tolérance R/C;R58;100k;Bas du pont VBAT profil 1S : 100k/100k;;;;;;;ffp5cs ffp5cs 12 V seulement;;"TOLÉRANT toute valeur, hors circuit (JP12 en 1-2) [calculé] — seul R39 compte quand JP12 est en 1-2 ; si JP12 passe en 2-3, 100k ±1 % devient obligatoire"
