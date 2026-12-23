@@ -1,8 +1,10 @@
 #include "camera_sleep.h"
 
 #include <Arduino.h>
+#include "camera_image_settings.h"
 #include "config.h"
 #include "n3_log.h"
+#include "n3_solar_window.h"
 #include "n3_time.h"
 #include <time.h>
 
@@ -46,6 +48,34 @@ const char* resetReasonText(esp_reset_reason_t reason) {
   }
 }
 
+static int s_fixedStartHour = -1;
+static int s_fixedEndHour = -1;
+
+void cameraSetFixedPhotoWindow(int startHour, int endHour) {
+  const bool valid = cameraFixedWindowValid(startHour, endHour);
+  s_fixedStartHour = valid ? startHour : -1;
+  s_fixedEndHour = valid ? endHour : -1;
+}
+
+CameraPhotoWindow cameraPhotoWindowFor(const struct tm& local) {
+  if (s_fixedStartHour >= 0) {
+    return {s_fixedStartHour * 60, s_fixedEndHour * 60};
+  }
+#if CAM_WINDOW_SOLAR
+  const N3SolarDay d = n3SolarDay(local.tm_yday, CAM_SITE_LATITUDE, CAM_SITE_LONGITUDE, GMT_OFFSET_SEC / 60);
+  return {d.sunriseMin - CAM_WINDOW_SOLAR_MARGIN_MIN, d.sunsetMin + CAM_WINDOW_SOLAR_MARGIN_MIN};
+#else
+  (void)local;
+  return {HOUR_START * 60, HOUR_END * 60};
+#endif
+}
+
+bool cameraIsInPhotoWindow(const struct tm& local) {
+  const CameraPhotoWindow w = cameraPhotoWindowFor(local);
+  const int minuteOfDay = local.tm_hour * 60 + local.tm_min;
+  return minuteOfDay >= w.startMin && minuteOfDay < w.endMin;
+}
+
 bool inPhotoWindow() {
   if (!n3TimeHasPlausibleEpoch()) {
     N3_LOGW("[TIME] creneau ignore, horloge non fiable");
@@ -56,8 +86,7 @@ bool inPhotoWindow() {
     N3_LOGW("[TIME] creneau ignore, getLocalTime indisponible");
     return false;
   }
-  const int h = timeinfo.tm_hour;
-  return (h >= HOUR_START && h < HOUR_END);
+  return cameraIsInPhotoWindow(timeinfo);
 }
 
 #if USE_DEEP_SLEEP

@@ -19,11 +19,11 @@
 #endif
 
 /* ========== Commun ========== */
-#define FIRMWARE_VERSION "2.82"
+#define FIRMWARE_VERSION "2.83"
 #define SERVER_NAME     "iot.olution.info"
 
 /* Canal galerie / upload : HTTPS par défaut (USE_HTTPS_ENDPOINTS dans platformio.ini).
- * WiFiClientSecure + setInsecure() ; OTA reste HTTP (/ota/cam/...). Rollback HTTP :
+ * WiFiClientSecure + setInsecure(). OTA : HTTPS aussi, cf. OTA_METADATA_URL. Rollback HTTP :
  * retirer -DUSE_HTTPS_ENDPOINTS de cam-base dans platformio.ini. Cf. docs/HTTPS_MIGRATION.md.
  *
  * ⚠ Caveat heap (U1, à valider on-device) : le handshake TLS + les buffers
@@ -54,9 +54,15 @@
 #define NTP_TZ_STRING        "<+01>-1"
 #define NTP_SYNC_TIMEOUT_MS  5000
 
-/* Créneau horaire (photos entre 6h et 22h) */
+/* Créneau photo par défaut, remplaçable à distance (clés 113-114).
+ * CAM_WINDOW_SOLAR=1 (caméras à la lumière du jour) : du lever au coucher du soleil, avec marge.
+ * CAM_WINDOW_SOLAR=0 : heures fixes HOUR_START-HOUR_END. Constat 12/2026 : avec 6h-22h toute
+ * l'année, un tiers des réveils d'hiver photographiait la nuit (photos mises à la corbeille). */
 #define HOUR_START  6
 #define HOUR_END    22
+#define CAM_WINDOW_SOLAR_MARGIN_MIN 20
+#define CAM_SITE_LATITUDE   33.57   /* Casablanca (ville) */
+#define CAM_SITE_LONGITUDE  -7.59
 
 /* LED statut */
 #define LED_GPIO 33
@@ -101,6 +107,13 @@
 /* Remplissage du tampon JPEG (% de largeur*hauteur/5) au-delà duquel la capture est signalée en WARN. */
 #define CAM_JPEG_BUFFER_WARN_PCT       85
 
+/* Réglages d'image par défaut ; CAM_DEFAULT_AE_LEVEL est défini par cible (bas du fichier). Tous sont
+ * remplaçables à distance (clés 109-112 de outputs_state), sans reflasher. L'exposition se règle en
+ * premier : luminosité et contraste agissent après la capture et ne récupèrent pas un blanc saturé. */
+#define CAM_DEFAULT_BRIGHTNESS 0
+#define CAM_DEFAULT_CONTRAST   0
+#define CAM_DEFAULT_WB_MODE    0   /* balance des blancs automatique */
+
 /* Caméra : seuils SPIRAM pour tenter SXGA + 2 buffers JPEG. Sinon CIF + 1 buffer d’emblée ;
    si l’init haute résolution échoue quand même, repli automatique CIF (voir main.cpp). */
 #define CAM_SPIRAM_MIN_FREE_BYTES    (1536 * 1024)
@@ -120,7 +133,7 @@
 
 /* OTA distant (metadata.json) — toutes cibles : vérif périodique toutes les 2h.
  * HTTPS par défaut (A5, audit 2026-07-05) : ferme la fenêtre de downgrade MITM sur les métadonnées
- * (le binaire reste vérifié sha256 + ECDSA P-256 côté n3_ota). Rollback HTTP documenté : définir
+ * (le binaire reste vérifié sha256 + ECDSA P-521 côté n3_ota). Rollback HTTP documenté : définir
  * -DOTA_METADATA_HTTP_ROLLBACK dans platformio.ini pour repasser en http:// clair. */
 #if defined(OTA_METADATA_HTTP_ROLLBACK)
 #  define OTA_METADATA_URL         "http://iot.olution.info/ota/cam/metadata.json"
@@ -171,6 +184,11 @@
 #define HTTP_RESPONSE_TIMEOUT_MS 15000
 #define UPLOAD_CONNECT_RETRIES   2
 #define UPLOAD_RETRY_DELAY_MS    1000
+/* Envoi direct (sans SD) : essais supplémentaires avant de perdre la photo. L'attente dépasse le
+ * rate-limit serveur (10 s) : un envoi coupé en route peut l'avoir déclenché (HTTP 429 au retry).
+ * Le renvoi est sans risque : le serveur >= 6.71.0 reconnaît une photo déjà reçue. */
+#define UPLOAD_DIRECT_EXTRA_TRIES    1
+#define UPLOAD_DIRECT_EXTRA_DELAY_MS 11000
 
 /* Synchronisation hors-ligne du backlog SD (stratégie hybride, cf. camera_sync) */
 #define SYNC_MAX_UPLOADS_PER_WAKE 10   /* drain incrémental : photos max envoyées par réveil */
@@ -207,6 +225,8 @@
 #  define USE_SD             1
 #  define TIME_TO_SLEEP      600
 #  define CAM_XCLK_HZ        5000000
+#  define CAM_DEFAULT_AE_LEVEL -1
+#  define CAM_WINDOW_SOLAR   1
 #  define CAM_CAPTURE_RECOVERY_ENABLED 1
 
 #elif defined(TARGET_N3PP)
@@ -220,6 +240,8 @@
 #  define USE_SD             1
 #  define TIME_TO_SLEEP      600
 #  define CAM_XCLK_HZ        5000000
+#  define CAM_DEFAULT_AE_LEVEL -2  /* bois sombre en haut du cadre : l'exposition auto surexpose le jardin */
+#  define CAM_WINDOW_SOLAR   1
 #  define CAM_CAPTURE_RECOVERY_ENABLED 1
 
 #elif defined(TARGET_FFP3)
@@ -236,6 +258,8 @@
 #  define USE_SD             1
 #  define TIME_TO_SLEEP      600
 #  define CAM_XCLK_HZ        5000000
+#  define CAM_DEFAULT_AE_LEVEL -1
+#  define CAM_WINDOW_SOLAR   0
 #  define CAM_CAPTURE_RECOVERY_ENABLED 1
 
 #else

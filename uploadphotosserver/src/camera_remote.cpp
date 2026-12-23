@@ -38,12 +38,26 @@ static uint32_t readU32Value(JsonVariantConst value, uint32_t defaultValue) {
   return defaultValue;
 }
 
+/* Valeur JSON (nombre ou chaîne) -> entier signé borné ; sinon défaut. */
+static int readBoundedInt(JsonVariantConst value, int minValue, int maxValue, int defaultValue) {
+  if (value.isNull()) return defaultValue;
+  const String raw = value.as<String>();
+  return cameraParseBoundedInt(raw.c_str(), minValue, maxValue, defaultValue);
+}
+
+CameraImageSettings cameraDefaultImageSettings() {
+  return {CAM_DEFAULT_AE_LEVEL, CAM_DEFAULT_BRIGHTNESS, CAM_DEFAULT_CONTRAST, CAM_DEFAULT_WB_MODE};
+}
+
 bool cameraRemoteFetchConfig(CameraRemoteConfig& outConfig, unsigned int* outHttpCode) {
   outConfig.mail = "";
   outConfig.mailNotif = false;
   outConfig.forceWakeUp = false;
   outConfig.sleepTimeSeconds = TIME_TO_SLEEP;
   outConfig.resetMode = false;
+  outConfig.image = cameraDefaultImageSettings();
+  outConfig.photoStartHour = -1;
+  outConfig.photoEndHour = -1;
 
   N3_LOGI("[REMOTE][GET] URL=%s", REMOTE_OUTPUTS_STATE_URL);
   String payload = n3DataGet(REMOTE_OUTPUTS_STATE_URL, outHttpCode, API_KEY);
@@ -110,15 +124,30 @@ bool cameraRemoteFetchConfig(CameraRemoteConfig& outConfig, unsigned int* outHtt
   if (outConfig.sleepTimeSeconds > REMOTE_SLEEP_MAX_SECONDS) outConfig.sleepTimeSeconds = REMOTE_SLEEP_MAX_SECONDS;
   outConfig.resetMode = readBoolValue(doc["106"], false);
 
+  const CameraImageSettings def = cameraDefaultImageSettings();
+  outConfig.image.aeLevel = readBoundedInt(doc["109"], -2, 2, def.aeLevel);
+  outConfig.image.brightness = readBoundedInt(doc["110"], -2, 2, def.brightness);
+  outConfig.image.contrast = readBoundedInt(doc["111"], -2, 2, def.contrast);
+  outConfig.image.wbMode = readBoundedInt(doc["112"], 0, 4, def.wbMode);
+  outConfig.photoStartHour = readBoundedInt(doc["113"], 0, 23, -1);
+  outConfig.photoEndHour = readBoundedInt(doc["114"], 1, 24, -1);
+
   return true;
 }
 
-int cameraRemotePostFirmwareVersion(const char* targetName) {
+int cameraRemotePostFirmwareVersion(const char* targetName, const CameraRemoteDiag& diag) {
   N3DataField fields[] = {
     {"api_key", API_KEY},
     {"version", FIRMWARE_VERSION},
     {"board", String(REMOTE_BOARD_ID)},
     {"sensor", String(targetName ? targetName : "cam")},
+    {"sd", String(diag.sdState)},
+    {"lost", String(diag.photosLost)},
+    {"camfail", String(diag.camFailStreak)},
+    {"rssi", String(diag.rssi)},
+    {"reset", String(diag.resetReason ? diag.resetReason : "unknown")},
+    {"ae", String(diag.image.aeLevel)},
+    {"wb", String(diag.image.wbMode)},
   };
 
   N3PostConfig cfg = {};
@@ -138,7 +167,9 @@ int cameraRemotePostFirmwareVersion(const char* targetName) {
   String postPreview =
       "api_key=<masque>&version=" + String(FIRMWARE_VERSION) +
       "&board=" + String(REMOTE_BOARD_ID) +
-      "&sensor=" + String(targetName ? targetName : "cam");
+      "&sensor=" + String(targetName ? targetName : "cam") +
+      "&sd=" + String(diag.sdState) + "&lost=" + String(diag.photosLost) +
+      "&camfail=" + String(diag.camFailStreak) + "&rssi=" + String(diag.rssi);
   N3_LOGI("[REMOTE][POST] URL=%s", REMOTE_VERSION_POST_URL);
   N3_LOGD("[REMOTE][POST][PAYLOAD] %s", postPreview.c_str());
 

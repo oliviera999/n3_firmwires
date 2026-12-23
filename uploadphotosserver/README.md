@@ -9,7 +9,7 @@ Un seul code source pour trois cibles (galeries iot.olution.info). **Stack uniqu
 | `ffp3` | ffp3gallery | idem                          | oui   | oui |
 
 - **PSRAM** : `board = esp32cam` → `CONFIG_SPIRAM=y`, `psramFound()`, résolution **SXGA** si la puce répond (~4 Mo).
-- **HTTPS** : `-DUSE_HTTPS_ENDPOINTS` dans `cam-base` → URLs `https://`, `WiFiClientSecure` (galerie, upload, sync). **OTA** reste en **HTTP** (`/ota/cam/metadata.json`).
+- **HTTPS** : `-DUSE_HTTPS_ENDPOINTS` dans `cam-base` → URLs `https://`, `WiFiClientSecure` (galerie, upload, sync). **OTA** en HTTPS également (rollback : `-DOTA_METADATA_HTTP_ROLLBACK`).
 - Anciens envs `*-cam` et `msp1-https` supprimés (redondants depuis v2.54).
 
 ## Compilation
@@ -28,7 +28,7 @@ Au réveil, les logs n’apparaissent que pendant le cycle actif (~30 s). Pour l
 
 ## Configuration
 
-- `include/config.h` : constantes communes et par cible (SERVER_PATH, deep sleep, SD, NTP, créneau 6h–22h).
+- `include/config.h` : constantes communes et par cible (SERVER_PATH, deep sleep, SD, NTP, créneau photo, réglages d'image par défaut).
 - Les build flags `-DTARGET_MSP1`, `-DTARGET_N3PP`, `-DTARGET_FFP3` sont définis par l’env PlatformIO.
 - `FIRMWARE_VERSION` actuelle : voir `include/config.h` et `VERSION.md`.
 
@@ -38,9 +38,10 @@ Au réveil, les logs n’apparaissent que pendant le cycle actif (~30 s). Pour l
 |--------|------|
 | `camera_setup` | Init OV2640, warmup, exposition, diagnostics `[DIAG]` PSRAM et `[DIAG][SCCB]` |
 | `camera_time` | Horloge offline-first (RTC conservée au deep sleep, NVS au cold boot), NTP confirmé, TZ POSIX UTC+1 |
-| `camera_sleep` | Créneau photo 6h–22h (fail-closed si horloge non fiable) |
+| `camera_sleep` | Créneau photo : soleil ± 20 min (msp1, n3pp) ou 6h–22h (ffp3), fail-closed si horloge non fiable |
+| `camera_image_settings.h` | Réglages d'image et bandes d'exposition : logique pure testée en natif |
 | `camera_remote` | Config distante GET + POST version |
-| `camera_uploader` / `camera_upload` | Upload multipart HTTPS (RAM ou streaming SD) |
+| `camera_uploader` | Upload multipart HTTPS (RAM ou streaming SD) |
 | `camera_sync` | Backlog SD, drain hybride, sessions sync serveur |
 | `camera_mail_events` | Mails transitions jour/nuit, OTA |
 
@@ -50,8 +51,27 @@ Au réveil, les logs n’apparaissent que pendant le cycle actif (~30 s). Pour l
   sert qu'au démarrage à froid (ou s'il est plus récent) — **jamais** à reculer l'horloge (v2.77).
 - Sync NTP (`pool.ntp.org`) **confirmée** par le statut SNTP (`n3TimeSyncNtpConfirmed`) : avant v2.77,
   le « NTP ok » était immédiat dès que l'horloge était plausible et l'epoch NVS restait figé.
-- Fuseau POSIX `"<+01>-1"` (UTC+1, cf. `config.h`) : le créneau 6h–22h est en heure locale marocaine.
+- Fuseau POSIX `"<+01>-1"` (UTC+1, cf. `config.h`) : le créneau photo est en heure locale marocaine.
 - Si l’horloge n’est pas fiable, **aucune capture** (fail-closed) ; le drain backlog SD reste possible si WiFi OK (v2.48+).
+
+## Réglages d'image (v2.83+)
+
+Appliqués après chaque init du capteur (le pilote réimpose ses valeurs à l'init). Défauts dans `config.h`,
+remplaçables sans reflasher depuis `https://iot.olution.info/gallery/<slug>/control` (pris en compte au réveil suivant).
+
+| Clé `outputs_state` | Réglage | Valeurs | Défaut |
+|---|---|---|---|
+| `109` | Exposition (`ae_level`) | −2 (sombre) à 2 (clair) | msp1 −1, n3pp −2, ffp3 −1 |
+| `110` | Luminosité | −2 à 2 | 0 |
+| `111` | Contraste | −2 à 2 | 0 |
+| `112` | Balance des blancs | 0 auto, 1 soleil, 2 nuageux, 3 bureau, 4 intérieur | 0 |
+| `113` / `114` | Début / fin du créneau (heures, les deux ensemble) | 0–23 / 1–24 | voir `camera_sleep` |
+
+- Clé absente, vide, « auto » ou hors bornes → défaut de la caméra.
+- Régler **l'exposition d'abord** : luminosité et contraste agissent après la capture et ne récupèrent pas un blanc saturé.
+- Balance des blancs fixe : couleurs stables d'une photo à l'autre, mais teinte fausse si la lumière change de nature.
+- L'OV2640 ne gère ni la netteté ni le débruitage (le pilote renvoie −1). La saturation n'est pas exposée :
+  dans ce pilote, l'activer désactive luminosité et contraste.
 
 ## Synchronisation backlog SD (v2.40+, optimisé v2.48+)
 
@@ -78,8 +98,8 @@ Au réveil, les logs n’apparaissent que pendant le cycle actif (~30 s). Pour l
 À chaque réveil, après connexion WiFi, le firmware :
 
 1. récupère les paramètres distants via `n3_data` (`GET` HTTPS),
-2. poste sa version firmware (`POST` HTTPS) dans la table de contrôle,
-3. applique les paramètres runtime (mail, notifications, `forceWakeUp`, `sleepTime`, `resetMode`).
+2. poste sa version firmware et un diagnostic court (`sd`, `lost`, `camfail`, `rssi`, `reset`, `ae`, `wb`) (`POST` HTTPS),
+3. applique les paramètres runtime (mail, notifications, `forceWakeUp`, `sleepTime`, `resetMode`, réglages d'image, créneau photo).
 
 Endpoints par env (board / sensor) :
 
@@ -106,8 +126,8 @@ Sonde I2C (GPIO 26/27) avant `esp_camera_init` : ping **0x30**, PID **0x2642**, 
 
 ## OTA
 
-- Metadata : `http://iot.olution.info/ota/cam/metadata.json` (HTTP, hors flag TLS)
-- Vérification sha256 + signature ECDSA optionnelle ; périodique toutes les 2 h (cycles deep sleep).
+- Metadata : `https://iot.olution.info/ota/cam/metadata.json`
+- Vérification sha256 + signature ECDSA P-521 ; périodique toutes les 2 h (cycles deep sleep).
 
 ## HTTPS
 

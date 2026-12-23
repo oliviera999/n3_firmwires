@@ -497,13 +497,41 @@ void warmupCamera() {
   }
 }
 
-void initializeCamera() {
+/* Écrit la bande d'exposition visée. set_ae_level tient à jour l'état du pilote ; les registres
+ * AEW/AEB/VV (0x24-0x26, banque capteur = bit 8 de set_reg) reçoivent ensuite notre bande, plus
+ * étroite que celle du pilote au niveau -1 (cf. camera_image_settings.h). OV2640 uniquement. */
+static int applyAeLevel(sensor_t* s, int level) {
+  int err = s->set_ae_level(s, level);
+  if (s->id.PID == OV2640_PID) {
+    constexpr int kSensorBank = 0x100;
+    const CameraAeBand band = cameraAeBandForLevel(level);
+    err |= s->set_reg(s, kSensorBank | 0x24, 0xFF, band.aew);
+    err |= s->set_reg(s, kSensorBank | 0x25, 0xFF, band.aeb);
+    err |= s->set_reg(s, kSensorBank | 0x26, 0xFF, band.vv);
+  }
+  return err;
+}
+
+/* 0 = valeur d'usine déjà en place après l'init : rien à écrire. Contraste AVANT luminosité : les
+ * deux partagent un registre du bloc SDE, dans cet ordre la luminosité demandée est conservée. */
+static void applyImageSettings(sensor_t* s, const CameraImageSettings& cfg) {
+  int err = applyAeLevel(s, cfg.aeLevel);
+  if (cfg.contrast != 0) err |= s->set_contrast(s, cfg.contrast);
+  if (cfg.brightness != 0) err |= s->set_brightness(s, cfg.brightness);
+  if (cfg.wbMode != 0) err |= s->set_wb_mode(s, cfg.wbMode);
+  N3_LOGI("[CAM] image: ae=%d lum=%d contraste=%d wb=%d%s",
+          cfg.aeLevel, cfg.brightness, cfg.contrast, cfg.wbMode,
+          err ? " (ecriture capteur en erreur)" : "");
+}
+
+void initializeCamera(const CameraImageSettings& settings) {
   sensor_t* s = esp_camera_sensor_get();
   if (s) {
     s->set_exposure_ctrl(s, 0);
     s->set_aec_value(s, 300);
     s->set_gain_ctrl(s, 0);
     s->set_agc_gain(s, 0);
+    applyImageSettings(s, settings);  // avant la convergence : l'AEC doit viser la bonne cible
     delay(CAM_AEC_PRELOCK_MS);
     // Réactivation de l'AEC/AGC/AWB MATÉRIEL : c'est lui (et non un réglage logiciel) qui pilote
     // l'exposition à chaque capture. Convergence en lumière stable ≈ CAM_AEC_SETTLE_MS.
