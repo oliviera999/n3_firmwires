@@ -95,6 +95,9 @@ Dans **Settings ▸ Secrets and variables ▸ Actions** du dépôt :
 | `FFP5CS_SECRETS_CONFIG_H` | ffp5 | `ffp5cs/include/secrets_config.h` de prod (`API_KEY`, destinataire). |
 | `N3_SERVEUR_DEPLOY_TOKEN` | tous | PAT avec **Contents: write** sur `n3_serveur`. |
 
+> État au 2026-12-23 : seuls `FFP5CS_SECRETS_H` et `FFP5CS_SECRETS_CONFIG_H` manquent (échecs `ffp5-wroom`
+> de novembre) ; les cibles n3ota se déploient (caméras le 13/10, msp le 17/11).
+>
 > Sans les vrais secrets de prod, le binaire OTA serait hors-ligne (pas de WiFi).
 
 **Variables (facultatives, défauts entre parenthèses) :**

@@ -115,6 +115,16 @@ RTC_DATA_ATTR static uint8_t camFailLastInitAttemptLastRun = 0;
 RTC_DATA_ATTR static bool camFailLastRecoveryTried = false;
 RTC_DATA_ATTR static bool camFailLastPsramDetected = false;
 RTC_DATA_ATTR static uint32_t camFailLastPsramFree = 0;
+/* Réglages distants conservés d'un réveil à l'autre : si le GET config échoue, la caméra garde les
+ * derniers réglages reçus au lieu de revenir aux défauts pour une photo. */
+RTC_DATA_ATTR static CameraImageSettings imageSettings = {CAM_DEFAULT_AE_LEVEL, CAM_DEFAULT_BRIGHTNESS,
+                                                          CAM_DEFAULT_CONTRAST, CAM_DEFAULT_WB_MODE};
+RTC_DATA_ATTR static int photoStartHour = -1;
+RTC_DATA_ATTR static int photoEndHour = -1;
+/* Diagnostic envoyé avec la version : la SD est montée après le POST, on transmet donc l'état du
+ * réveil précédent (-1 tant qu'il est inconnu). */
+RTC_DATA_ATTR static int lastSdState = -1;
+RTC_DATA_ATTR static uint32_t photosLostCount = 0;
 static char activeCameraModeLabel[24] = "non-initialise";
 static uint16_t cameraInitAttemptCountThisWake = 0;
 static uint8_t cameraInitAttemptLastRun = 0;
@@ -448,7 +458,8 @@ static void handlePhotoWindowTransitionMails(bool wifiOk) {
     return;
   }
 
-  bool inWindow = (timeinfo.tm_hour >= HOUR_START && timeinfo.tm_hour < HOUR_END);
+  const bool inWindow = cameraIsInPhotoWindow(timeinfo);
+  const CameraPhotoWindow window = cameraPhotoWindowFor(timeinfo);
   int currentState = inWindow ? 1 : 0;
 
   if (lastPhotoWindowState < 0) {
@@ -487,12 +498,12 @@ static void handlePhotoWindowTransitionMails(bool wifiOk) {
   char extra[MAIL_EXTRA_MAX_LEN];
   if (inWindow) {
     snprintf(extra, sizeof(extra),
-             "Passage en mode jour detecte: la prise de photos reprend (creneau %02d:00-%02d:00).",
-             HOUR_START, HOUR_END);
+             "Passage en mode jour detecte: la prise de photos reprend (creneau %02d:%02d-%02d:%02d).",
+             window.startMin / 60, window.startMin % 60, window.endMin / 60, window.endMin % 60);
   } else {
     snprintf(extra, sizeof(extra),
-             "Passage en mode nuit detecte: les photos sont suspendues entre %02d:00 et %02d:00.",
-             HOUR_END, HOUR_START);
+             "Passage en mode nuit detecte: les photos sont suspendues de %02d:%02d a %02d:%02d.",
+             window.endMin / 60, window.endMin % 60, window.startMin / 60, window.startMin % 60);
   }
   bool attempted = false;
   const bool sent = inWindow
@@ -707,6 +718,14 @@ void capturePhoto(bool wifiOk) {
       fb = nullptr;
       n3CameraPowerDown();
       code = cameraUploadJpegBuffer(up, jpegCopy, jpegLen, String(filename));
+      /* Panne réseau ou rate-limit : la photo est encore en PSRAM, on insiste avant de la perdre. */
+      for (int extra = 1; extra <= UPLOAD_DIRECT_EXTRA_TRIES && (code <= 0 || code == 429); ++extra) {
+        N3_LOGW("[CAPTURE] Upload HTTP=%d : essai supplementaire %d/%d dans %d ms", code, extra,
+                UPLOAD_DIRECT_EXTRA_TRIES, UPLOAD_DIRECT_EXTRA_DELAY_MS);
+        delay(UPLOAD_DIRECT_EXTRA_DELAY_MS);
+        if (WiFi.status() != WL_CONNECTED && !wifiConnectWithRecovery()) continue;
+        code = cameraUploadJpegBuffer(up, jpegCopy, jpegLen, String(filename));
+      }
       free(jpegCopy);
     } else {
       N3_LOGW("[CAPTURE] Copie PSRAM impossible (%u bytes) : upload camera allumee",
@@ -719,6 +738,10 @@ void capturePhoto(bool wifiOk) {
     if (code == 200 || code == 202) {
       cameraSyncMarkDirectUploadConfirmed(directSeq);  // A7 : avance pic_count + curseur ensemble
       ledBlink(1500, 1500, 2);
+    } else {
+      ++photosLostCount;
+      N3_LOGW("[CAPTURE] Photo perdue (HTTP=%d, pas de SD) : %lu depuis la mise sous tension",
+              code, static_cast<unsigned long>(photosLostCount));
     }
   }
 
@@ -747,6 +770,7 @@ static void initSdIfEnabled() {
     sdAvailable = true;
     N3_LOGI("[SD] Carte SD OK");
   }
+  lastSdState = sdAvailable ? 1 : 0;
   logStepDuration("init_sd", millis() - sdInitStartMs, 1000);
   logMonitoringSnapshot("setup:post_sd");
 }
@@ -883,7 +907,7 @@ static bool initCameraPipeline(bool recordInitFailure) {
 
 #if USE_DEEP_SLEEP
   const uint32_t warmupStartMs = millis();
-  initializeCamera();
+  initializeCamera(imageSettings);
   warmupCamera();
   delay(1000);
   logStepDuration("warmup_camera", millis() - warmupStartMs, 15000);
@@ -960,6 +984,9 @@ void setup() {
       remoteMailNotifEnabled = remoteCfg.mailNotif;
       remoteNotifMode = remoteCfg.notifMode;  /* Phase 3 : mode gradue (cle 103) */
       runtimeSleepSeconds = remoteCfg.sleepTimeSeconds;
+      imageSettings = remoteCfg.image;
+      photoStartHour = remoteCfg.photoStartHour;
+      photoEndHour = remoteCfg.photoEndHour;
 
 #if USE_DEEP_SLEEP
       if (remoteCfg.forceWakeUp) {
@@ -997,7 +1024,14 @@ void setup() {
       N3_LOGI("[REMOTE] cfg indisponible (HTTP=%u), valeurs locales conservees.", remoteHttpCode);
     }
 
-    int versionPostCode = cameraRemotePostFirmwareVersion(currentTargetName());
+    CameraRemoteDiag diag = {};
+    diag.sdState = lastSdState;
+    diag.photosLost = photosLostCount;
+    diag.camFailStreak = camFailStreak;
+    diag.rssi = WiFi.RSSI();
+    diag.resetReason = resetReasonText(esp_reset_reason());
+    diag.image = imageSettings;
+    int versionPostCode = cameraRemotePostFirmwareVersion(currentTargetName(), diag);
     N3_LOGI("[REMOTE] post version HTTP=%d", versionPostCode);
     /* Phase 3 arbitrage : proxy « serveur OK » = GET config OK + POST version 2xx. */
     serverExchangeOk = (remoteHttpCode == 200) && versionPostCode >= 200 && versionPostCode < 300;
@@ -1005,6 +1039,7 @@ void setup() {
             serverExchangeOk ? "OK" : "KO",
             serverExchangeOk ? "inactif" : "actif: P1/P2 only");
   }
+  cameraSetFixedPhotoWindow(photoStartHour, photoEndHour);
   logStepDuration("connexion_wifi", millis() - wifiStartMs, WIFI_CONNECT_TIMEOUT_MS + 1500);
   logMonitoringSnapshot("setup:post_wifi");
   ledBlink(100, 100, 1);

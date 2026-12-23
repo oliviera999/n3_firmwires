@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "config.h"
+#include "camera_image_settings.h"
 #include "esp_camera.h"
 #include "esp_err.h"
 
@@ -23,7 +24,9 @@ void n3CameraPowerDown(void);
 camera_fb_t* n3CameraCaptureJpeg(char* failReason, size_t failReasonLen);
 #if USE_DEEP_SLEEP
 void warmupCamera();
-void initializeCamera();
+/** Réglages d'image + convergence de l'exposition automatique ; à rappeler après chaque
+ *  esp_camera_init (le capteur est remis à zéro et le pilote réimpose ses propres valeurs). */
+void initializeCamera(const CameraImageSettings& settings);
 #endif
 
 #endif
