@@ -1,7 +1,7 @@
 #ifndef CAMERA_IMAGE_SETTINGS_H
 #define CAMERA_IMAGE_SETTINGS_H
 
-// Réglages d'image et créneau photo : types et décisions PURS (sans Arduino), testés en natif
+// Réglages d'image, créneau photo et cadence des réveils : types et décisions PURS (sans Arduino), testés en natif
 // (shared/tests_native, test_camera_settings). L'écriture dans le capteur est dans camera_setup.cpp.
 
 #include <cstdint>
@@ -55,6 +55,18 @@ inline CameraAeBand cameraAeBandForLevel(int level) {
  *  (0 <= start < end <= 24), sinon repli sur le créneau par défaut de la caméra. */
 inline bool cameraFixedWindowValid(int startHour, int endHour) {
   return startHour >= 0 && endHour <= 24 && startHour < endHour;
+}
+
+/** Sommeil après un réveil sans config serveur (WiFi ou GET en échec). Les premiers échecs gardent la
+ *  dernière cadence reçue : un raté isolé ne coûte plus dix minutes de photos (repli immédiat à 600 s
+ *  jusqu'à la 2.83, pour une cadence de 60 s). Au-delà, repli sur la valeur longue pour ménager
+ *  l'alimentation, sauf si la SD peut encore enregistrer : la cadence est alors utile sans réseau. */
+inline uint32_t cameraSleepAfterContactFailure(uint32_t lastReceivedSeconds, uint32_t fallbackSeconds,
+                                               uint32_t failStreak, uint32_t maxQuickRetries,
+                                               bool sdAvailable) {
+  if (lastReceivedSeconds == 0) return fallbackSeconds;  // jamais reçu depuis la mise sous tension
+  if (sdAvailable || failStreak <= maxQuickRetries) return lastReceivedSeconds;
+  return lastReceivedSeconds > fallbackSeconds ? lastReceivedSeconds : fallbackSeconds;
 }
 
 #endif /* CAMERA_IMAGE_SETTINGS_H */

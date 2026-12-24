@@ -125,6 +125,10 @@ RTC_DATA_ATTR static int photoEndHour = -1;
  * réveil précédent (-1 tant qu'il est inconnu). */
 RTC_DATA_ATTR static int lastSdState = -1;
 RTC_DATA_ATTR static uint32_t photosLostCount = 0;
+/* Dernière cadence reçue du serveur (0 = aucune depuis la mise sous tension) et réveils consécutifs
+ * sans config : voir cameraSleepAfterContactFailure(). */
+RTC_DATA_ATTR static uint32_t lastRemoteSleepSeconds = 0;
+RTC_DATA_ATTR static uint32_t contactFailStreak = 0;
 static char activeCameraModeLabel[24] = "non-initialise";
 static uint16_t cameraInitAttemptCountThisWake = 0;
 static uint8_t cameraInitAttemptLastRun = 0;
@@ -960,6 +964,7 @@ void setup() {
   #endif
   remoteMailNotifEnabled = MAIL_NOTIFICATIONS_ENABLED;
   runtimeSleepSeconds = TIME_TO_SLEEP;
+  bool remoteCfgOk = false;
   forceWakeupActiveThisBoot = false;
   resetModeActiveThisBoot = false;
 
@@ -984,6 +989,9 @@ void setup() {
       remoteMailNotifEnabled = remoteCfg.mailNotif;
       remoteNotifMode = remoteCfg.notifMode;  /* Phase 3 : mode gradue (cle 103) */
       runtimeSleepSeconds = remoteCfg.sleepTimeSeconds;
+      remoteCfgOk = true;
+      lastRemoteSleepSeconds = remoteCfg.sleepTimeSeconds;
+      contactFailStreak = 0;
       imageSettings = remoteCfg.image;
       photoStartHour = remoteCfg.photoStartHour;
       photoEndHour = remoteCfg.photoEndHour;
@@ -1112,7 +1120,9 @@ void setup() {
     }
     trySendCameraFailureMail(wifiOk);
   } else if (inWindow && !canPersist) {
-    N3_LOGW("[CAPTURE] Photo ignoree: pas de WiFi et pas de SD disponible");
+    ++photosLostCount;
+    N3_LOGW("[CAPTURE] Photo ignoree: pas de WiFi et pas de SD disponible (%lu perdues)",
+            static_cast<unsigned long>(photosLostCount));
   } else if (!inWindow) {
     N3_LOGI("[MON] hors creneau photo, camera non initialisee");
   }
@@ -1120,6 +1130,19 @@ void setup() {
 #if USE_SD
   runSyncDrainIfNeeded(wifiOk);
 #endif
+
+  if (!remoteCfgOk) {
+    /* Apres le montage SD : la decision depend de la possibilite d'enregistrer sans reseau. */
+    bool sdUsable = false;
+#if USE_SD
+    sdUsable = sdAvailable;
+#endif
+    ++contactFailStreak;
+    runtimeSleepSeconds = cameraSleepAfterContactFailure(lastRemoteSleepSeconds, TIME_TO_SLEEP, contactFailStreak,
+                                                         CONTACT_FAIL_QUICK_RETRIES, sdUsable);
+    N3_LOGW("[REMOTE] pas de config serveur (%lu de suite) : prochain reveil dans %lu s",
+            static_cast<unsigned long>(contactFailStreak), static_cast<unsigned long>(runtimeSleepSeconds));
+  }
 
   if (resetModeActiveThisBoot) {
     N3_LOGI("[REMOTE] resetMode actif: redemarrage immediat.");

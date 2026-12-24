@@ -19,7 +19,7 @@
 #endif
 
 /* ========== Commun ========== */
-#define FIRMWARE_VERSION "2.83"
+#define FIRMWARE_VERSION "2.84"
 #define SERVER_NAME     "iot.olution.info"
 
 /* Canal galerie / upload : HTTPS par défaut (USE_HTTPS_ENDPOINTS dans platformio.ini).
@@ -157,6 +157,9 @@
 #define CAM_FAIL_MAIL_MAX_TRIES   3
 
 /* WiFi */
+/* Reveils consecutifs sans config serveur pendant lesquels la derniere cadence recue est gardee avant
+   le repli sur TIME_TO_SLEEP (sans SD ; avec SD la cadence est toujours gardee). */
+#define CONTACT_FAIL_QUICK_RETRIES 5
 #define WIFI_CONNECT_TIMEOUT_MS  5000
 #define WIFI_DELAY_BETWEEN_MS    250
 #define WIFI_PRE_SCAN_DELAY_MS   500
