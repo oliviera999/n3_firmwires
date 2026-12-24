@@ -41,11 +41,24 @@ void test_creneau_fixe() {
   TEST_ASSERT_FALSE(cameraFixedWindowValid(8, 25));
 }
 
+void test_cadence_apres_echec_contact() {
+  // Raté isolé : cadence reçue gardée (60 s), y compris au dernier essai rapide.
+  TEST_ASSERT_EQUAL_UINT32(60, cameraSleepAfterContactFailure(60, 600, 1, 5, false));
+  TEST_ASSERT_EQUAL_UINT32(60, cameraSleepAfterContactFailure(60, 600, 5, 5, false));
+  // Panne qui dure : repli long, sauf si la SD enregistre.
+  TEST_ASSERT_EQUAL_UINT32(600, cameraSleepAfterContactFailure(60, 600, 6, 5, false));
+  TEST_ASSERT_EQUAL_UINT32(60, cameraSleepAfterContactFailure(60, 600, 50, 5, true));
+  // Jamais de réveil plus fréquent que demandé, et défaut si rien n'a été reçu.
+  TEST_ASSERT_EQUAL_UINT32(3600, cameraSleepAfterContactFailure(3600, 600, 6, 5, false));
+  TEST_ASSERT_EQUAL_UINT32(600, cameraSleepAfterContactFailure(0, 600, 1, 5, true));
+}
+
 int main() {
   UNITY_BEGIN();
   RUN_TEST(test_valeurs_valides);
   RUN_TEST(test_repli_sur_defaut);
   RUN_TEST(test_bandes_exposition_ordonnees_et_etroites);
   RUN_TEST(test_creneau_fixe);
+  RUN_TEST(test_cadence_apres_echec_contact);
   return UNITY_END();
 }

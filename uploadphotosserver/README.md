@@ -101,6 +101,9 @@ remplaçables sans reflasher depuis `https://iot.olution.info/gallery/<slug>/con
 2. poste sa version firmware et un diagnostic court (`sd`, `lost`, `camfail`, `rssi`, `reset`, `ae`, `wb`) (`POST` HTTPS),
 3. applique les paramètres runtime (mail, notifications, `forceWakeUp`, `sleepTime`, `resetMode`, réglages d'image, créneau photo).
 
+Sans réponse du serveur (WiFi ou GET en échec), la caméra garde la dernière cadence reçue pendant 5 réveils, puis
+passe à 600 s ; avec une carte SD utilisable, elle garde toujours sa cadence (v2.84+).
+
 Endpoints par env (board / sensor) :
 
 - `msp1` : `/msp1gallery/...` (board 6)
