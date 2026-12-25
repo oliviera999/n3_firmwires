@@ -123,7 +123,7 @@ RTC_DATA_ATTR static int photoStartHour = -1;
 RTC_DATA_ATTR static int photoEndHour = -1;
 /* Diagnostic envoyé avec la version : la SD est montée après le POST, on transmet donc l'état du
  * réveil précédent (-1 tant qu'il est inconnu). */
-RTC_DATA_ATTR static int lastSdState = -1;
+RTC_DATA_ATTR static int lastSdState = CAMERA_SD_UNKNOWN;
 RTC_DATA_ATTR static uint32_t photosLostCount = 0;
 /* Dernière cadence reçue du serveur (0 = aucune depuis la mise sous tension) et réveils consécutifs
  * sans config : voir cameraSleepAfterContactFailure(). */
@@ -593,6 +593,34 @@ static bool captureStampNow(char* out, size_t outSize) {
   return strftime(out, outSize, "%Y-%m-%d_%H-%M-%S", &timeinfo) > 0;
 }
 
+#if USE_SD
+/* Écrit la photo puis relit la taille du fichier : une carte pleine ou fatiguée peut accepter l'écriture
+ * sans rien garder. Un fichier incomplet est effacé pour ne pas être repris comme une vraie photo par
+ * cameraSyncReconcileWithSd() au prochain démarrage à froid. */
+static bool writePhotoToSd(fs::FS& fs, const char* path, const uint8_t* data, size_t len) {
+  File file = fs.open(path, FILE_WRITE);
+  if (!file) {
+    N3_LOGW("[SD] Ouverture impossible: %s", path);
+    return false;
+  }
+  const size_t written = file.write(data, len);
+  file.close();
+  size_t stored = 0;
+  if (written == len) {
+    File check = fs.open(path, FILE_READ);
+    if (check) {
+      stored = check.size();
+      check.close();
+    }
+  }
+  if (stored == len) return true;
+  N3_LOGW("[SD] Ecriture incomplete: %s ecrit=%u relu=%u attendu=%u", path, static_cast<unsigned int>(written),
+          static_cast<unsigned int>(stored), static_cast<unsigned int>(len));
+  fs.remove(path);
+  return false;
+}
+#endif
+
 /* ----- capturePhoto : capture, stockage SD (file d'attente), upload direct si pas de SD -----
  *
  * Renforcement offline : la photo est d'abord PERSISTÉE sur la carte SD (numérotée). L'envoi
@@ -671,21 +699,14 @@ void capturePhoto(bool wifiOk) {
     const uint32_t pictureNumber = cameraSyncPeekNextPictureNumber();
     String path = cameraSyncBuildSdPath(pictureNumber, stampOk ? stamp : nullptr);
     fs::FS& fs = SD_MMC;
-    File file = fs.open(path.c_str(), FILE_WRITE);
-    if (file) {
-      size_t written = file.write(fb->buf, fb->len);
-      file.close();
-      if (written == fb->len) {
-        cameraSyncCommitWrittenCount(pictureNumber);  // persistance confirmée -> on engage le numéro
-        N3_LOGI("[SD] Sauvegarde locale %s (%u bytes) — en file d'attente",
-                path.c_str(), static_cast<unsigned int>(written));
-      } else {
-        N3_LOGW("[SD] Ecriture incomplete, desactivation SD (numero non engage)");
-        sdAvailable = false;
-      }
+    if (writePhotoToSd(fs, path.c_str(), fb->buf, fb->len)) {
+      cameraSyncCommitWrittenCount(pictureNumber);  // persistance confirmée -> on engage le numéro
+      N3_LOGI("[SD] Sauvegarde locale %s (%u bytes) — en file d'attente",
+              path.c_str(), static_cast<unsigned int>(fb->len));
     } else {
-      N3_LOGW("[SD] Ouverture fichier impossible, desactivation SD (numero non engage)");
+      N3_LOGW("[SD] Photo non enregistree (carte pleine, protegee ou defectueuse ?), SD ignoree ce reveil");
       sdAvailable = false;
+      lastSdState = CAMERA_SD_WRITE_FAILED;
     }
   }
   logStepDuration("ecriture_sd", millis() - sdWriteStartMs, 1500);
@@ -749,6 +770,13 @@ void capturePhoto(bool wifiOk) {
     }
   }
 
+  /* Carte montée mais écriture refusée, et pas de WiFi : aucun des deux chemins n'a gardé la photo. */
+  if (!sdAvailable && !wifiOk) {
+    ++photosLostCount;
+    N3_LOGW("[CAPTURE] Photo perdue (ni SD ni WiFi) : %lu depuis la mise sous tension",
+            static_cast<unsigned long>(photosLostCount));
+  }
+
   /* Libérer le framebuffer après usage (évite use-after-free) */
   if (fb) esp_camera_fb_return(fb);
   n3CameraPowerDown();  /* avant mail et drain SD */
@@ -774,7 +802,7 @@ static void initSdIfEnabled() {
     sdAvailable = true;
     N3_LOGI("[SD] Carte SD OK");
   }
-  lastSdState = sdAvailable ? 1 : 0;
+  lastSdState = sdAvailable ? CAMERA_SD_MOUNTED : CAMERA_SD_ABSENT;
   logStepDuration("init_sd", millis() - sdInitStartMs, 1000);
   logMonitoringSnapshot("setup:post_sd");
 }
@@ -801,6 +829,14 @@ static void runSyncDrainIfNeeded(bool wifiOk) {
     N3_LOGI("[SYNC] Bilan reveil: envoyees=%u echecs=%u backlog_initial=%u restant=%u",
             static_cast<unsigned int>(sr.sent), static_cast<unsigned int>(sr.failed),
             static_cast<unsigned int>(sr.pending), static_cast<unsigned int>(cameraSyncPendingCount()));
+  }
+  /* Photos annoncées écrites mais introuvables au réveil : la carte ne les a pas gardées. Au démarrage
+     à froid, c'est plutôt une carte changée ou vidée : on ne compte rien. */
+  if (sr.missing > 0 && esp_reset_reason() == ESP_RST_DEEPSLEEP) {
+    photosLostCount += sr.missing;
+    lastSdState = CAMERA_SD_WRITE_FAILED;
+    N3_LOGW("[SD] %u photo(s) enregistree(s) mais absente(s) de la carte : %lu perdues depuis la mise sous tension",
+            static_cast<unsigned int>(sr.missing), static_cast<unsigned long>(photosLostCount));
   }
 }
 #endif

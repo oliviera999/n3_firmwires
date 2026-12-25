@@ -23,9 +23,17 @@ struct CameraRemoteConfig {
   int photoEndHour;
 };
 
+/** État de la carte SD au dernier réveil (`sd` ; 2 affiché par le serveur >= 6.72.0, ramené à 1 avant). */
+enum CameraSdState {
+  CAMERA_SD_UNKNOWN = -1,
+  CAMERA_SD_ABSENT = 0,        // absente ou illisible
+  CAMERA_SD_MOUNTED = 1,
+  CAMERA_SD_WRITE_FAILED = 2,  // montée, mais la dernière photo n'a pas été enregistrée
+};
+
 /** Diagnostic joint au POST version (serveur >= 6.71.0 ; ignoré par les versions antérieures). */
 struct CameraRemoteDiag {
-  int sdState;              // -1 inconnu, 0 absente/illisible, 1 montée (dernier réveil avec capture)
+  int sdState;              // CameraSdState, dernier réveil avec montage SD
   uint32_t photosLost;      // photos prises mais non livrées depuis la mise sous tension
   uint16_t camFailStreak;   // échecs caméra consécutifs
   int rssi;

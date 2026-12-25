@@ -441,6 +441,7 @@ CameraSyncResult cameraSyncDrain(const CameraSyncConfig& cfg) {
   r.pending = pending;
   if (pending == 0) {
     /* NVS annonce un backlog mais aucun fichier présent (carte changée/effacée) : on recale. */
+    r.missing = realBacklog;
     nvsSet(kKeyCursor, count);
     N3_LOGI("[SYNC] Backlog NVS mais aucun fichier present; curseur recale.");
     return r;

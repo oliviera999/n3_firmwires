@@ -23,6 +23,7 @@
 struct CameraSyncResult {
   bool ran;          // true si une session de sync a été tentée ce réveil
   uint32_t pending;  // taille du backlog au démarrage
+  uint32_t missing;  // photos numérotées comme écrites mais introuvables sur la carte
   uint32_t planned;  // nombre de photos prévues ce réveil (selon la stratégie hybride)
   uint32_t sent;     // photos envoyées avec succès
   uint32_t failed;   // échecs
