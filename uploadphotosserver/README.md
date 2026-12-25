@@ -101,6 +101,10 @@ remplaçables sans reflasher depuis `https://iot.olution.info/gallery/<slug>/con
 2. poste sa version firmware et un diagnostic court (`sd`, `lost`, `camfail`, `rssi`, `reset`, `ae`, `wb`) (`POST` HTTPS),
 3. applique les paramètres runtime (mail, notifications, `forceWakeUp`, `sleepTime`, `resetMode`, réglages d'image, créneau photo).
 
+`sd` vaut -1 (inconnu), 0 (absente ou illisible), 1 (montée) ou 2 (montée, mais la dernière photo n'a pas été
+enregistrée : carte pleine, protégée ou défectueuse ; v2.85+). `lost` compte les photos non livrées depuis la mise
+sous tension. Les photos envoyées restent sur la carte : la vider quand elle est pleine.
+
 Sans réponse du serveur (WiFi ou GET en échec), la caméra garde la dernière cadence reçue pendant 5 réveils, puis
 passe à 600 s ; avec une carte SD utilisable, elle garde toujours sa cadence (v2.84+).
 
