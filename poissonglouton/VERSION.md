@@ -1,5 +1,9 @@
 # Poissonglouton - Historique versions
 
+## 0.5.23 - 2026-12-31
+
+- **Bibliothèque d'écran `GFX Library for Arduino` 1.6.5 → 1.6.9** (envs `pgl-s3-display*` et `pgl-s3-jc3248*`). La 1.6.5 a disparu du registre PlatformIO (restent 1.4.9, 1.5.9, 1.6.9 et 1.7.0) : les builds avec écran échouaient en `UnknownPackageError`. Choix de la 1.6.9 plutôt que la 1.7.0 pour rester sur la même branche mineure. Aucun changement de code. **À vérifier sur l'écran avant une publication OTA** : compilé seulement.
+
 ## 0.5.22 - 2026-07-27
 
 - **Correctif OTA (audit `docs/AUDIT_BUGS_2026-07.md`, constat F3)** — `n3_common` 1.8.4. `compareVersions` ignorait le retour de `sscanf` : une version distante illisible etait parsee en `0.0.0`, donc toujours <= la version locale -> « Deja a jour ». Une metadata malformee immobilisait silencieusement la flotte. Nouveau `parseVersion()` (echec sous deux composantes lisibles) et garde explicite dans `n3OtaCheck` : la cause est desormais journalisee en ERREUR et remontee a `onUpdateEnd`.
