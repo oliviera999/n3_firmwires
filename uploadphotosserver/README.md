@@ -131,6 +131,15 @@ Sonde I2C (GPIO 26/27) avant `esp_camera_init` : ping **0x30**, PID **0x2642**, 
 - **NACK** + échec caméra → nappe FFC, alim 5 V.
 - **NACK** mais **SXGA/psram OK** → faux négatif possible (sonde `Wire` vs `esp_camera`).
 
+Depuis la v2.86, le mail « Camera en echec » reprend cette sonde et l'erreur du pilote :
+
+| Dans le mail | Piste |
+|---|---|
+| `sonde capteur: muet` + `0x105 capteur non detecte` | nappe mal enfichée, capteur non alimenté ou hors service |
+| `sonde capteur: repond` + `0x105` | contact ou alimentation instable (le capteur a répondu, puis plus) |
+| `sonde capteur: repond, id 0x2642 (OV2640)` + autre erreur | capteur joignable : regarder l'erreur (mémoire, configuration) |
+| `init: ok` | capteur initialisé, c'est la capture qui échoue |
+
 ## OTA
 
 - Metadata : `https://iot.olution.info/ota/cam/metadata.json`

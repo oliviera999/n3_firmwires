@@ -133,7 +133,8 @@ static esp_err_t n3TryCameraInit(camera_config_t& config, const CameraInitPlan& 
 }
 
 esp_err_t n3CameraInitWithFallback(camera_config_t* config, char* activeModeLabel,
-                                   size_t activeModeLabelLen, uint8_t* outAttemptCount) {
+                                   size_t activeModeLabelLen, uint8_t* outAttemptCount,
+                                   CameraFailDiag* outDiag) {
   if (!config || !activeModeLabel || activeModeLabelLen == 0) {
     return ESP_ERR_INVALID_ARG;
   }
@@ -163,6 +164,7 @@ esp_err_t n3CameraInitWithFallback(camera_config_t* config, char* activeModeLabe
 
   n3CameraHardwareReset(false);
 
+  esp_err_t firstErr = ESP_OK;
   for (size_t i = startIdx; i < (sizeof(kPlans) / sizeof(kPlans[0])); ++i) {
     if (outAttemptCount && *outAttemptCount < 0xFF) {
       ++(*outAttemptCount);
@@ -174,11 +176,13 @@ esp_err_t n3CameraInitWithFallback(camera_config_t* config, char* activeModeLabe
       return ESP_OK;
     }
     N3_LOGW("[CAM] Echec %s (0x%x)", kPlans[i].label, static_cast<unsigned>(err));
+    if (firstErr == ESP_OK) firstErr = err;
+    if (outDiag) cameraFailDiagNoteInitError(*outDiag, err);
     esp_camera_deinit();
     delay(CAM_DEINIT_SETTLE_MS);
     n3CameraHardwareReset(false);
   }
-  return ESP_FAIL;
+  return firstErr;
 }
 
 /* Capteur alimenté pendant le trafic réseau : upload TLS et SMTP en échec sur ESP32-CAM alors que
@@ -392,7 +396,8 @@ static int n3SccbPingWithRetries(uint8_t addr7, bool* usedSlowClock) {
   return lastErr;
 }
 
-void n3LogCameraSccbDiagnostics(void) {
+CameraProbeResult n3LogCameraSccbDiagnostics(void) {
+  CameraProbeResult result = {};
   static constexpr uint8_t kOv2640Addr = 0x30;
   static constexpr uint8_t kRegPidHigh = 0x0A;
   static constexpr uint8_t kRegPidLow = 0x0B;
@@ -426,6 +431,8 @@ void n3LogCameraSccbDiagnostics(void) {
     const bool gotHigh = sccbReadReg8(kOv2640Addr, kRegPidHigh, &pidHigh);
     const bool gotLow = sccbReadReg8(kOv2640Addr, kRegPidLow, &pidLow);
     if (gotHigh && gotLow) {
+      result.state = CameraProbeState::Identified;
+      result.pid = static_cast<uint16_t>((pidHigh << 8) | pidLow);
       /* Ligne d'origine construite en plusieurs appels (printf sans \n + println du
          suffixe) : chaque macro n3_log ajoute prefixe + \n, donc on fusionne le PID
          et son interpretation en UN SEUL N3_LOGD (le suffixe passe en argument %s). */
@@ -441,10 +448,13 @@ void n3LogCameraSccbDiagnostics(void) {
       }
       N3_LOGD("[DIAG][SCCB] PID lu: 0x%02X%02X%s", pidHigh, pidLow, pidHint);
     } else {
+      result.state = CameraProbeState::AckNoId;
       N3_LOGW("[DIAG][SCCB] ACK adresse mais lecture PID impossible "
               "(nappe, alim ou timing)");
     }
   } else {
+    result.state = CameraProbeState::NoAck;
+    result.i2cErr = static_cast<uint8_t>(ping);
     N3_LOGW("[DIAG][SCCB] Pas de reponse a 0x30 : verifier nappe FFC, "
             "alim 5V, contacts vers la carte");
   }
@@ -473,6 +483,7 @@ void n3LogCameraSccbDiagnostics(void) {
 
   n3CameraReleaseProbeBus();
   N3_LOGD("[DIAG][SCCB] ---------------------------------------------");
+  return result;
 }
 
 #if USE_DEEP_SLEEP

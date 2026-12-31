@@ -19,7 +19,7 @@
 #endif
 
 /* ========== Commun ========== */
-#define FIRMWARE_VERSION "2.85"
+#define FIRMWARE_VERSION "2.87"
 #define SERVER_NAME     "iot.olution.info"
 
 /* Canal galerie / upload : HTTPS par défaut (USE_HTTPS_ENDPOINTS dans platformio.ini).
@@ -144,7 +144,7 @@
 /* Notifications mail */
 #define MAIL_NOTIFICATIONS_ENABLED 1
 #define MAIL_SUBJECT_MAX_LEN      128
-#define MAIL_BODY_MAX_LEN         1200
+#define MAIL_BODY_MAX_LEN         1400
 #define MAIL_EXTRA_MAX_LEN        512
 #define MAIL_PENDING_EVENING      0x01
 #define MAIL_PENDING_MORNING      0x02
@@ -155,6 +155,7 @@
    re-arme par une capture reussie) ; tentatives SMTP max pour cette alerte. */
 #define CAM_FAIL_ALERT_THRESHOLD  3
 #define CAM_FAIL_MAIL_MAX_TRIES   3
+#define CAM_FAIL_MAIL_EXTRA_LEN   768
 
 /* WiFi */
 /* Reveils consecutifs sans config serveur pendant lesquels la derniere cadence recue est gardee avant
