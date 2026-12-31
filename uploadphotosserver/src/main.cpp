@@ -115,6 +115,7 @@ RTC_DATA_ATTR static uint8_t camFailLastInitAttemptLastRun = 0;
 RTC_DATA_ATTR static bool camFailLastRecoveryTried = false;
 RTC_DATA_ATTR static bool camFailLastPsramDetected = false;
 RTC_DATA_ATTR static uint32_t camFailLastPsramFree = 0;
+RTC_DATA_ATTR static CameraFailDiag camFailLastDiag = {};
 /* Réglages distants conservés d'un réveil à l'autre : si le GET config échoue, la caméra garde les
  * derniers réglages reçus au lieu de revenir aux défauts pour une photo. */
 RTC_DATA_ATTR static CameraImageSettings imageSettings = {CAM_DEFAULT_AE_LEVEL, CAM_DEFAULT_BRIGHTNESS,
@@ -132,6 +133,7 @@ RTC_DATA_ATTR static uint32_t contactFailStreak = 0;
 static char activeCameraModeLabel[24] = "non-initialise";
 static uint16_t cameraInitAttemptCountThisWake = 0;
 static uint8_t cameraInitAttemptLastRun = 0;
+static CameraFailDiag cameraDiagLastRun = {};  /* sonde et erreurs du dernier initCameraPipeline() */
 
 #if USE_SD
 bool sdAvailable = false;  /* true seulement si SD montée au boot */
@@ -350,7 +352,9 @@ static bool sendDebugEventMail(const char* subjectEvent, const char* eventName, 
   dbgInfo.minFreeHeap = ESP.getMinFreeHeap();
   dbgInfo.extraInfo = extraInfo;
 
-  char body[MAIL_BODY_MAX_LEN];
+  /* static : la pile de loopTask fait 8 Ko (le -DCONFIG_ARDUINO_LOOP_STACK_SIZE du platformio.ini est
+   * ecrase par sdkconfig.h) et le SMTP TLS qui suit en consomme l'essentiel. Une seule tache appelle ici. */
+  static char body[MAIL_BODY_MAX_LEN];
   if (!n3MailBuildDebugBody(dbgInfo, body, sizeof(body))) {
     N3_LOGW("[MAIL] Echec generation corps mail.");
     return false;
@@ -846,6 +850,7 @@ static void rememberCameraFailureDiagnostics(bool recoveryTried) {
            activeCameraModeLabel[0] ? activeCameraModeLabel : "non-initialise");
   camFailLastInitAttemptCount = cameraInitAttemptCountThisWake;
   camFailLastInitAttemptLastRun = cameraInitAttemptLastRun;
+  camFailLastDiag = cameraDiagLastRun;
   camFailLastRecoveryTried = recoveryTried;
   camFailLastPsramDetected = psramFound();
   camFailLastPsramFree = static_cast<uint32_t>(heap_caps_get_free_size(MALLOC_CAP_SPIRAM));
@@ -877,11 +882,14 @@ static void trySendCameraFailureMail(bool wifiOk) {
     camFailMailDone = true;
     return;
   }
-  char extra[MAIL_EXTRA_MAX_LEN];
+  /* static : hors de la pile pendant le SMTP TLS (cf. sendDebugEventMail). */
+  static char diagText[CAMERA_FAIL_DIAG_TEXT_LEN];
+  cameraFailDiagFormat(camFailLastDiag, diagText, sizeof(diagText));
+  static char extra[CAM_FAIL_MAIL_EXTRA_LEN];
   snprintf(extra, sizeof(extra),
            "%u echecs camera consecutifs (derniere cause: %s) : aucune photo prise depuis. "
            "Diag: mode=%s, psram=%s, psram_libre=%lu, init_tentatives_reveil=%u "
-           "(derniere_init=%u), recovery_capture=%s. "
+           "(derniere_init=%u), recovery_capture=%s, %s. "
            "Verifier la nappe OV2640, l'alimentation 5V et la PSRAM (logs [DIAG]/[SCCB]). "
            "Les photos deja sur la carte SD continuent d'etre envoyees.",
            static_cast<unsigned int>(camFailStreak), camFailLastReason,
@@ -890,7 +898,8 @@ static void trySendCameraFailureMail(bool wifiOk) {
            static_cast<unsigned long>(camFailLastPsramFree),
            static_cast<unsigned int>(camFailLastInitAttemptCount),
            static_cast<unsigned int>(camFailLastInitAttemptLastRun),
-           camFailLastRecoveryTried ? "oui" : "non");
+           camFailLastRecoveryTried ? "oui" : "non",
+           diagText);
   bool attempted = false;
   const bool sent = sendDebugEventMail("Camera en echec", "camera-failure", extra, N3Severity::Alert, &attempted);
   if (attempted) ++camFailMailTries;
@@ -920,13 +929,14 @@ static bool initCameraPipeline(bool recordInitFailure) {
   config.xclk_freq_hz = CAM_XCLK_HZ;
   config.pixel_format = PIXFORMAT_JPEG;
 
-  n3LogCameraSccbDiagnostics();
+  cameraDiagLastRun = {};
+  cameraDiagLastRun.probe = n3LogCameraSccbDiagnostics();
 
   const uint32_t camInitStartMs = millis();
   char camModeLabel[24] = {};
   uint8_t initAttempts = 0;
   const esp_err_t err = n3CameraInitWithFallback(&config, camModeLabel, sizeof camModeLabel,
-                                                 &initAttempts);
+                                                 &initAttempts, &cameraDiagLastRun);
   cameraInitAttemptLastRun = initAttempts;
   cameraInitAttemptCountThisWake += initAttempts;
   if (err != ESP_OK) {
