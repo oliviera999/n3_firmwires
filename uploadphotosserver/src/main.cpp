@@ -352,8 +352,7 @@ static bool sendDebugEventMail(const char* subjectEvent, const char* eventName, 
   dbgInfo.minFreeHeap = ESP.getMinFreeHeap();
   dbgInfo.extraInfo = extraInfo;
 
-  /* static : la pile de loopTask fait 8 Ko (le -DCONFIG_ARDUINO_LOOP_STACK_SIZE du platformio.ini est
-   * ecrase par sdkconfig.h) et le SMTP TLS qui suit en consomme l'essentiel. Une seule tache appelle ici. */
+  /* static : hors de la pile pendant le SMTP TLS qui suit. Une seule tache appelle ici. */
   static char body[MAIL_BODY_MAX_LEN];
   if (!n3MailBuildDebugBody(dbgInfo, body, sizeof(body))) {
     N3_LOGW("[MAIL] Echec generation corps mail.");
@@ -397,7 +396,7 @@ static void otaMailStartCallback(const char* currentVersion,
   snprintf(otaFirmwareUrl, sizeof(otaFirmwareUrl), "%s", firmwareUrl ? firmwareUrl : "inconnue");
 
   /* Pas de SMTP ici : TLS (ESP Mail Client) + verification sha256 OTA sur la meme
-   * pile loopTask (~8 Ko par defaut) provoquent stack canary panic sur ESP32-CAM sans PSRAM. */
+   * pile loopTask (8 Ko jusqu'en v2.86) provoquent stack canary panic sur ESP32-CAM sans PSRAM. */
   N3_LOGI("[OTA][MAIL] demarrage %s -> %s (notification SMTP reportee, heap=%u)",
           currentVersion ? currentVersion : FIRMWARE_VERSION,
           otaRemoteVersion,
@@ -413,7 +412,7 @@ static void otaMailEndCallback(bool success, const char* details, void* userData
           otaRemoteVersion,
           details ? details : "n/a",
           static_cast<unsigned int>(ESP.getFreeHeap()));
-  /* Echec OTA : ne jamais appeler SMTP ici (TLS + mbedtls OTA sur loopTask ~32 Ko
+  /* Echec OTA : ne jamais appeler SMTP ici (TLS + mbedtls OTA sur loopTask
    * provoquent stack canary panic — cf. v2.51). Memorisation RTC ; envoi differe
    * via trySendPendingOtaFailMail() apres la pile OTA degonflee. */
   if (!success && remoteMailNotifEnabled) {
